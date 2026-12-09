@@ -1,0 +1,160 @@
+\documentclass[12pt]{article}
+% ============================================================
+%  FULL COVER — Dark Geometry, Book Two: Informational Geometry
+%  153 pages, KDP colour interior (0.002347 in/page) => spine 0.3591"
+%  Total width = 0.125 + 6 + 0.3591 + 6 + 0.125 = 12.6091"
+%  Total height = 9 + 2*0.125 = 9.25"
+% ============================================================
+\usepackage[paperwidth=12.6091in, paperheight=9.25in, margin=0pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+
+% Colours: deep blue background, gold and silver text
+\definecolor{deepblue}{RGB}{12,18,45}
+\definecolor{gold}{RGB}{198,170,100}
+\definecolor{lightgold}{RGB}{218,195,140}
+\definecolor{dimgold}{RGB}{150,135,88}
+\definecolor{silvergray}{RGB}{178,183,193}
+\definecolor{faintline}{RGB}{60,66,90}
+
+\pagestyle{empty}
+
+\begin{document}
+\noindent%
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+\pgfmathsetmacro{\PW}{12.6091*2.54}
+\pgfmathsetmacro{\PH}{9.25*2.54}
+\pgfmathsetmacro{\spW}{0.3591*2.54}
+\pgfmathsetmacro{\pgW}{6*2.54}
+\pgfmathsetmacro{\bl}{0.125*2.54}
+
+\fill[deepblue] (0,0) rectangle (\PW,\PH);
+
+\pgfmathsetmacro{\BCX}{\bl + \pgW/2}
+\pgfmathsetmacro{\SCX}{\bl + \pgW + \spW/2}
+\pgfmathsetmacro{\FCX}{\bl + \pgW + \spW + \pgW/2}
+\pgfmathsetmacro{\BL}{\bl + 1.2}
+\pgfmathsetmacro{\BR}{\bl + \pgW - 1.2}
+\pgfmathsetmacro{\FL}{\bl + \pgW + \spW + 1.2}
+\pgfmathsetmacro{\FR}{\bl + \pgW + \spW + \pgW - 1.2}
+
+% ==========================================================================
+% FRONT COVER
+% ==========================================================================
+\draw[gold, line width=0.4pt] (\FL,{0.90*\PH}) -- (\FR,{0.90*\PH});
+
+\node[text=gold, font=\fontsize{34}{40}\selectfont\bfseries, text width=13cm, align=center]
+  at (\FCX, {0.80*\PH}) {\textsc{Informational}\\[4pt]\textsc{Geometry}};
+
+\node[text=lightgold, font=\fontsize{15}{18}\selectfont\itshape]
+  at (\FCX, {0.70*\PH}) {Dark Geometry};
+\node[text=silvergray, font=\fontsize{10}{13}\selectfont\itshape]
+  at (\FCX, {0.665*\PH}) {Book Two $\cdot$ Matter in the Trace};
+
+\draw[gold, line width=0.3pt] ({\FCX-4},{0.62*\PH}) -- ({\FCX+4},{0.62*\PH});
+
+\node[text=lightgold, font=\fontsize{17}{21}\selectfont]
+  at (\FCX, {0.52*\PH})
+  {$\displaystyle \Theta \,=\, \frac{\beta(g)}{2g}\,G^2 \,+\, (1+\gamma_m)\,m\bar\psi\psi$};
+
+\node[text=silvergray, font=\fontsize{11}{14}\selectfont]
+  at (\FCX, {0.42*\PH})
+  {light leaves no trace $\;\cdot\;$ mass and the anomaly do};
+
+\draw[gold, line width=0.3pt] ({\FCX-4},{0.35*\PH}) -- ({\FCX+4},{0.35*\PH});
+
+\node[text=dimgold, font=\fontsize{9}{12}\selectfont\itshape, text width=11.5cm, align=center]
+  at (\FCX, {0.27*\PH})
+  {The conformal mode sees matter only through its trace.\\[2pt]
+   What the Standard Model puts there, and what it cannot};
+
+\node[text=gold, font=\fontsize{16}{19}\selectfont\bfseries]
+  at (\FCX, {0.14*\PH}) {Hugo Hertault};
+
+\draw[gold, line width=0.4pt] (\FL,{0.07*\PH}) -- (\FR,{0.07*\PH});
+
+% ==========================================================================
+% SPINE
+% ==========================================================================
+\pgfmathsetmacro{\SL}{\bl + \pgW}
+\pgfmathsetmacro{\SR}{\bl + \pgW + \spW}
+
+\draw[gold, line width=0.4pt] ({\SL+0.12}, {0.05*\PH}) -- ({\SL+0.12}, {0.95*\PH});
+\draw[gold, line width=0.4pt] ({\SR-0.12}, {0.05*\PH}) -- ({\SR-0.12}, {0.95*\PH});
+
+\node[text=gold, font=\fontsize{10}{12}\selectfont\bfseries, rotate=90]
+  at (\SCX, {0.55*\PH}) {\textsc{Informational Geometry}};
+
+\node[text=lightgold, font=\fontsize{8}{10}\selectfont, rotate=90]
+  at (\SCX, {0.13*\PH}) {Hugo Hertault};
+
+\node[text=gold, font=\fontsize{8}{10}\selectfont\bfseries, rotate=90]
+  at (\SCX, {0.90*\PH}) {II};
+
+% ==========================================================================
+% BACK COVER
+% ==========================================================================
+\draw[gold, line width=0.4pt] (\BL, {0.90*\PH}) -- (\BR, {0.90*\PH});
+
+\node[text=gold, font=\fontsize{14}{17}\selectfont\bfseries, text width=11cm, align=center]
+  at (\BCX, {0.855*\PH}) {\textsc{Informational Geometry}};
+
+\node[text=dimgold, font=\fontsize{8}{10}\selectfont\itshape]
+  at (\BCX, {0.82*\PH}) {Book Two of the Dark Geometry series};
+
+\node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
+  at (\BCX, {0.725*\PH}) {%
+Light leaves no mark on the volume of spacetime. A field without a scale does
+not notice when every length is rescaled, and its stress tensor has zero trace.
+What notices is what breaks scale invariance: the masses, set by one parameter
+of the Higgs, and the trace anomaly of QCD, which makes nine tenths of the mass
+of the proton. \textcolor{lightgold}{\textbf{The dark clock}} of the previous
+books sees ordinary matter only through this trace. This book asks what matter
+puts there.
+};
+
+\node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
+  at (\BCX, {0.575*\PH}) {%
+It starts with the geometry of information of Fisher, \v{C}encov and Petz:
+conformal matter carries no information along the conformal direction, and
+massive matter weighs $5/4$ of its conformal value in the first law of
+entanglement. It then follows the trace through the Standard Model, the thermal
+history of the universe, an electron mass that may follow the horizon, neutron
+stars, neutrinos, anomalies and gauge groups.
+};
+
+\node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
+  at (\BCX, {0.415*\PH}) {%
+The results are mostly limits. The saturation of the horizon never exceeds three
+per cent in the early universe. The total second law fails there, and only its
+form restricted to the dark sector survives. No star hosts an equilibrium
+diamond. The clock cannot couple to the QCD anomaly. If the second law holds,
+its potential cannot oscillate, and the thawing of dark energy suggested by DESI
+must stop$^\dagger$. Most coincidences between particle masses are what chance
+gives. Every new result is checked by open code.
+};
+
+\node[text=lightgold, font=\fontsize{9.5}{13}\selectfont]
+  at (\BCX, {0.285*\PH}) {$\displaystyle
+  f(w) = 1+\frac{1-3w}{D}\,,\quad
+  I_{\rm QCD} = 0.031\,,\quad
+  \dot V \ge -3H\varepsilon$};
+
+\node[text=dimgold, font=\fontsize{8.5}{12}\selectfont\itshape, text width=12cm, align=center]
+  at (\BCX, {0.205*\PH}) {%
+``Light leaves no trace. Mass does.''
+};
+
+% Separator (left half only: right half clear for the KDP barcode)
+\draw[faintline, line width=0.3pt] ({\BL+0.5},{0.10*\PH}) -- ({\BCX-1.5},{0.10*\PH});
+
+\node[text=dimgold, font=\fontsize{7.5}{9}\selectfont\itshape, anchor=west]
+  at ({\BL+0.5}, {0.07*\PH}) {Hugo Hertault --- Tahiti, French Polynesia --- 2026};
+
+\draw[gold, line width=0.4pt] (\BL, {0.04*\PH}) -- ({\BCX-1.5},{0.04*\PH});
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,51 @@
+% =============================================================================
+% Dark Geometry — Book II — Informational Geometry
+% Appendix: Checks and reproducibility
+% =============================================================================
+
+\chapter{Checks and Reproducibility}\label{app:checks}
+
+\noindent
+Every result of the book that is new, and several that are not, has been checked by computer algebra
+(\textsc{SymPy}) or numerically (\textsc{NumPy}, \textsc{SciPy}). The scripts accompany the book. Each prints the
+quantities quoted in the corresponding chapter and marks each check \texttt{PASS} or \texttt{FAIL}; all pass.
+
+{\renewcommand{\arraystretch}{1.25}
+\small\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+\toprule
+\textbf{Chapter} & \textbf{Script} & \textbf{What it checks} \\
+\midrule
+\ref{ch:infogeo} & \texttt{b2\_ch1\_fisher.py} & Fisher--Rao metric, \v{C}encov invariance, quantum monotone metrics,
+ Cram\'er--Rao floor on $I$ \\
+\ref{ch:relent} & \texttt{b2\_ch2\_relent.py} & relative entropy and the modular free energy; decomposition of $\Phi$ \\
+\ref{ch:massive} & \texttt{b2\_ch3\_trace\_weight.py}\newline\texttt{lattice\_runs/} & the excess of the modular
+ energy carried by the trace, from lattice runs at $l = 4, 8, 10$ \\
+\ref{ch:confmetric} & \texttt{b2\_ch4\_conformal\_}\newline\texttt{fisher.py} & Fisher information along the conformal direction for
+ scalars and fermions; Cram\'er--Rao on the scale \\
+\ref{ch:anomaly} & \texttt{b2\_ch5\_anomaly.py} & heat-kernel coefficients, $a$ and $c$ of the Standard Model, induced
+ gravity, the sign obstruction, the event horizon \\
+\ref{ch:smtrace} & \texttt{b2\_ch6\_sm\_trace.py} & nucleon decomposition, vacuum energies, the cosmic trace budget,
+ the coupling table \\
+\ref{ch:history} & \texttt{b2\_ch7\_history.py} & $I(T)$ from the lattice equation of state and the exact pair
+ threshold; failure of the total second law \\
+\ref{ch:melectron} & \texttt{b2\_ch8\_electron.py} & the switch-off, the EDE bound under the restricted law,
+ dependence on neutrino masses \\
+\ref{ch:dense} & \texttt{b2\_ch9\_dense.py} & TOV with SLy and stiff variants; $I_{\rm req}$ around stars; Buchdahl
+ bound \\
+\ref{ch:neutrinos} & \texttt{b2\_ch10\_neutrinos.py} & second law with massive neutrinos, matter deficit, zero-point
+ estimates \\
+\ref{ch:anomalies} & \texttt{b2\_ch11\_anomalies.py} & anomaly cancellation, couplings of the clock, bound on the QCD
+ coupling, spontaneous baryogenesis \\
+\ref{ch:gauge} & \texttt{b2\_ch12\_gauge.py} & one-loop running, shares of $a_{\rm SM}$, $\sin^2\theta_W = 3/8$ \\
+\ref{ch:coincidences} & \texttt{b2\_ch13\_masses.py} & mass relations, Koide, description-length test \\
+\ref{ch:potential} & \texttt{b2\_ch14\_potential.py} & the cosine benchmark, the second law along it, the dust
+ density, the hidden sector \\
+\bottomrule
+\end{longtable}}
+
+\noindent
+The script of Chapter~\ref{ch:massive} reads the lattice results of the modular Hamiltonian of a ball, stored in
+\texttt{lattice\_runs/}; the runs at $l = 0$ were produced with the lattice code of \emph{Book One}
+(\texttt{b1\_ch6\_modular\_ball.py}, $260$ digits, about two minutes each). The equation of state above $10$~MeV
+in Chapter~\ref{ch:history} is the tabulation of Saikawa and Shirai, sampled in the script.

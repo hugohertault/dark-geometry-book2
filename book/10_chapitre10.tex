@@ -1,0 +1,187 @@
+% =============================================================================
+% Dark Geometry — Book II — Informational Geometry
+% Chapter 10: Neutrinos and the Clock
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Conventions: c = \hbar = 1; \omega_i = \Omega_i h^2; masses in eV.
+% Checks: derivations/b2_ch10_neutrinos.py (all pass).
+% =============================================================================
+
+\chapter{Neutrinos and the Clock}\label{ch:neutrinos}
+
+\begin{flushright}\itshape
+``The lightest massive particles become matter last.\\
+Cosmology weighs them by the matter they add, and finds too little.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Neutrinos are the last particles of the Standard Model to change their contribution to the
+trace. They are radiation at recombination and matter today; the heaviest of them crosses over at
+$z\simeq90$. Cosmology measures their masses through this crossover, as the extra matter they add to
+the late universe. The current data find less late matter than even the minimal masses allowed by
+oscillations would add, a result often stated as a preference for a negative neutrino mass.
+
+This chapter asks what the clock does with neutrinos. It reviews the status of the neutrino
+mass (Section~\ref{sec:nu-lit}), checks that neutrinos never violate the second law
+(Section~\ref{sec:nu-trace}), and then makes two new observations: in the dark clock a deficit of
+late matter has a natural carrier, the dust destroyed by a rising potential, with an amplitude of a
+few percent of the dark energy (Section~\ref{sec:nu-deficit}); and the neutrino sector is the only
+one in the Standard Model where a coupling to the clock does not run into the zero-point obstruction
+of Chapter~\ref{ch:melectron} (Section~\ref{sec:nu-coupling}).
+
+% -----------------------------------------------------------------------------
+\section{The neutrino mass, 2026}\label{sec:nu-lit}
+
+Oscillations fix two mass splittings, $\Delta m^2_{21}\simeq7.4\times10^{-5}$~eV$^2$ and
+$|\Delta m^2_{31}|\simeq2.5\times10^{-3}$~eV$^2$~\cite{NuFIT2024}, hence a minimal sum of $0.059$~eV in
+the normal ordering and $0.10$~eV in the inverted one. The direct kinematic measurement of KATRIN
+bounds the effective electron-neutrino mass below $0.45$~eV~\cite{KATRIN2025}.
+
+Cosmology is far more constraining. With DESI DR2 baryon acoustic oscillations and the microwave
+background, the sum is below $0.064$~eV at $95\%$ in $\Lambda$CDM, and below $0.053$~eV with a
+frequentist treatment of the boundary~\cite{DESInu2025}: the minimal normal-ordering sum sits at the
+edge, and the inverted ordering is disfavoured. When the mass parameter is allowed to take negative
+values, which formally means a negative energy density, the posterior peaks below zero, in tension with
+the oscillation minimum at the level of two to three standard deviations~\cite{GreenMeyers2024,
+DESInu2025,Craig2024}. With an evolving dark energy ($w_0w_a$) the bound relaxes to
+$0.163$~eV~\cite{DESInu2025}, because the neutrino mass and the late expansion are degenerate; Elbers
+et al.\ called the negative masses a mirage of dark energy~\cite{Elbers2024}.
+
+What the data see has been clarified. Lynch and Knox~\cite{LynchKnox2025} showed that the preference
+comes mainly from the background: the combination of microwave background and baryon acoustic
+oscillations measures the total late matter density $\omega_{\rm m}$, while the primary microwave
+background measures $\omega_{\rm cb}$ before the neutrinos become matter, and the data find
+$\omega_{\rm m}<\omega_{\rm cb}$, a matter-density deficit. Their effective mass is
+$-0.13\pm0.08$~eV with Planck PR4 and $-0.19\pm0.08$~eV with PR3 including lensing; a component of
+decaying dark matter removes the deficit at the background level. Graham, Green and
+Meyers~\cite{GrahamGreenMeyers2025} separated the geometric and clustering parts of the signal and
+found both negative, the clustering part dominated by an excess of lensing.
+
+% -----------------------------------------------------------------------------
+\section{Neutrinos in the trace$^\dag$}\label{sec:nu-trace}
+
+As a neutrino species cools, its equation of state falls from $1/3$ to $0$ and its trace grows from zero
+to its energy density. Its $w$ reaches $1/6$, half-way, at $z\simeq93$ for $m_3 = 0.050$~eV and at $z\simeq15$
+for $m_2 = 0.0086$~eV, which agrees with the modular-energy table of Chapter~\ref{ch:massive}. Unlike the
+species of Chapter~\ref{ch:history}, neutrinos do not annihilate: the fall of $w_\nu$ is monotonic, it lowers
+$w_{\rm tot}$, and it raises the saturation. Neutrinos never violate the second law, in either form. Their
+share of the cosmic trace today is $0.05\%$ (Chapter~\ref{ch:smtrace}), with the weight $f = 5/4$ of cold
+matter.
+
+They also enter the switch-off of the electron-mass coupling of Chapter~\ref{ch:melectron}: non-relativistic
+neutrinos add to the energy density and not to the pressure, so that the redshift at which $w_{\rm tot} = 0$
+moves from $11.2$ (all massless) to $12.9$ (all non-relativistic).
+
+% -----------------------------------------------------------------------------
+\section{A matter deficit carried by the clock$^\dag$}\label{sec:nu-deficit}
+
+In the dark clock the dust and the potential exchange energy,
+\begin{equation}
+  \dot\varepsilon + 3H\varepsilon = -\dot V ,
+  \label{eq:nu-exchange}
+\end{equation}
+so that a rising potential destroys dust and a falling one creates it. The total dark density obeys
+$\dot\rho_{\rm dark} = -3H\varepsilon$, with pressure $-V$, and its equation of state
+$w_{\rm dark} = -V/(\varepsilon+V)$ is never below $-1$: the exchange produces no phantom phase in the total,
+whatever the history of $V$. An observer who analyses the data with a dark matter that dilutes as $a^{-3}$
+sees a late matter density lower than the early one. This is exactly the matter-density deficit of Lynch and
+Knox, at the level of the background, with the decaying dark matter replaced by dust that the clock returns
+to its potential.
+
+The amplitude follows from the effective masses. If the true sum is the normal-ordering minimum, an
+effective mass $m_{\rm eff}$ corresponds to a deficit
+$\Delta\omega = (m_{\rm eff} - 0.059\,{\rm eV})/93.14\,{\rm eV}$:
+
+\begin{center}
+{\renewcommand{\arraystretch}{1.2}
+\small\begin{tabular}{@{}lccc@{}}
+\toprule
+$m_{\rm eff}$ (eV) & $\Delta\omega$ & share of $\omega_{\rm cb}$ & $\Delta V/\rho_\Lambda$ ($z = 1$) \\
+\midrule
+$-0.10$ (PR3, no lens.) & $-1.7\times10^{-3}$ & $1.2\%$ & $4.5\%$ \\
+$-0.13$ (PR4) & $-2.1\times10^{-3}$ & $1.4\%$ & $5.3\%$ \\
+$-0.19$ (PR3, lens.) & $-2.7\times10^{-3}$ & $1.9\%$ & $7.0\%$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The clock would have to return between one and two percent of its dust to the potential at
+$z\sim1$, raising $V$ by about five percent of today's dark energy (two percent if the transfer
+happens at $z\simeq0.5$, eighteen percent at $z\simeq2$). The second law in its restricted form allows any
+rising potential (\emph{Book One}, Chapter~7), and the total form is satisfied too, since a rising $V$ lowers
+$w_{\rm tot}$. The reconstruction of the closure article~\cite{HertaultClosure}, with a potential that rises
+up to a peak at $z\simeq0.8$ and falls afterwards, has the right shape: rising at the redshifts that BAO
+probe, which destroys dust there.
+
+The prediction is qualitative but sharp in its sign. In the dark clock the neutrino mass inferred from
+BAO and the microwave background is biased low by $93.14\,{\rm eV}\times|\Delta\omega_{\rm dust}|$, and the
+true sum must still exceed $0.059$~eV. The clock relaxes the neutrino tension in the same way as an
+evolving dark energy, without a phantom phase. What it does to the clustering part of the signal is less
+clear. The lock of the tensions article~\cite{HertaultTensions} keeps the absolute dust perturbation unchanged
+when energy is exchanged, so that lensing would follow the undiluted perturbation, which goes in the
+direction of the observed excess. This needs a Boltzmann computation and is not claimed here.
+
+% -----------------------------------------------------------------------------
+\section{A clock coupling to neutrino masses$^\dag$}\label{sec:nu-coupling}
+
+Chapter~\ref{ch:melectron} found that a coupling of the clock to the electron mass changes the electron
+zero-point energy by $10^{31}\rho_\Lambda$ per unit fractional change, which the mimetic sector converts into
+dust. The same estimate for the heaviest neutrino is very different:
+
+\begin{center}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Mass varied & $\Delta\rho_{\rm vac}/\delta$ in units of $\rho_\Lambda$ & $\delta$ giving $\Delta\rho_{\rm vac} = \rho_\Lambda$ \\
+\midrule
+Electron (Dirac) & $7\times10^{31}$ & $1.5\times10^{-32}$ \\
+$\nu_3$, Majorana & $3\times10^{3}$ & $3\times10^{-4}$ \\
+$\nu_3$, Dirac & $6\times10^{3}$ & $1.6\times10^{-4}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+The neutrino sector is the only one in the Standard Model where the zero-point energy of a varying
+mass is comparable to the dark energy rather than larger by tens of orders of magnitude. A clock
+coupling $\delta m_\nu/m_\nu\lesssim10^{-4}$ is therefore free of the obstruction that blocks the electron;
+it is also unobservable in the neutrino mass itself. The interest is structural. Mass-varying neutrinos
+were proposed as the origin of dark energy precisely because $m_\nu^4$ is close to
+$\rho_\Lambda$~\cite{FardonNelsonWeiner2004}; in the dark clock the same proximity makes the neutrinos the
+one sector to which the clock can couple without catastrophe.
+
+\paragraph{A coincidence$^\ast$.} $\rho_\Lambda^{1/4} = 2.24$~meV lies a factor $3.8$ below
+$\sqrt{\Delta m^2_{21}} = 8.6$~meV and $22$ below $\sqrt{|\Delta m^2_{31}|} = 50$~meV. The proximity of the
+dark-energy scale to the neutrino masses is a numerical fact with no explanation in this series, and
+we mark it as such.
+
+% -----------------------------------------------------------------------------
+\section{Limits}\label{sec:nu-limits}
+
+\begin{itemize}
+\item The deficit of Section~\ref{sec:nu-deficit} is estimated at the background level from published
+  effective masses; a fit of the dark clock with free neutrino mass and free exchange is needed to turn the
+  sign into a number.
+\item The effect on lensing is stated as a direction, not computed.
+\item The zero-point estimates use $m^4\delta/4\pi^2$ for a Dirac fermion and half of it for a Majorana one,
+  up to logarithms of order one.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\headedtable{\section*{Summary}}{%
+{\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}p{0.46\linewidth}@{}}
+\toprule
+Result & Status \\
+\midrule
+$\sum m_\nu<0.064$~eV (DESI DR2, $\Lambda$CDM); negative effective masses; matter deficit & established \\
+Neutrinos never violate the second law & $\dag$ \\
+Matter deficit carried by dust returned to a rising potential, no phantom & $\dag$ \\
+Amplitude: $1$--$2\%$ of the dust, $\Delta V\simeq5\%\,\rho_\Lambda$ at $z\sim1$ & $\dag$ estimate \\
+Inferred $\sum m_\nu$ biased low in the dark clock & $\dag$ prediction (sign) \\
+Neutrino masses: the only coupling free of the zero-point obstruction & $\dag$ \\
+$\rho_\Lambda^{1/4}$ close to neutrino masses & $\ast$ \\
+\bottomrule
+\end{longtable}}}

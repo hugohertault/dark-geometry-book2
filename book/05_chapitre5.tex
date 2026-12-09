@@ -1,0 +1,368 @@
+% =============================================================================
+% Dark Geometry — Book II — Informational Geometry
+% Chapter 5: Spectra, Heat Kernels and the Trace Anomaly
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Conventions: c = \hbar = k_B = 1; D = spacetime dimension; Euclidean signature in heat-kernel formulas.
+% Checks: derivations/b2_ch5_anomaly.py (all pass).
+% =============================================================================
+
+\chapter{Spectra, Heat Kernels and the Trace Anomaly}\label{ch:anomaly}
+
+\begin{flushright}\itshape
+``One can hear the shape of a drum only in part.\\
+What one hears is enough to weigh it.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Part~I showed that the conformal mode reads matter through the trace of its stress tensor.
+This part asks what matter actually puts there. The first answer is not about any particular
+field. A quantum field cannot be exactly conformal on a curved background: even when its
+classical trace vanishes, the one-loop effective action produces a trace, the
+\emph{trace anomaly}, fixed by two numbers, $a$ and $c$, that count the species. The same
+spectral object, the heat kernel of the field operator, gives three quantities that this
+series uses: the anomaly, the entanglement entropy of a region, and the Newton constant
+induced by the fields. Since the trace law of \emph{Book One} is a balance between
+entanglement and the trace, the heat kernel is the natural place to ask what fixes the
+saturation $I = S_{\rm ent}/S_{\rm BH}$.
+
+The chapter reviews the established material (heat kernel, anomaly, entanglement from the
+replica trick, induced gravity) and then draws three consequences for the trace law, which
+are new as far as we know.
+\begin{enumerate}
+\item The ultraviolet part of the saturation is a constant, equal to $1$ when gravity is
+  induced by the same fields and contact terms are counted. It cannot depend on the state.
+\item On the Hubble diamond the trace law asks $I$ to \emph{fall} as the matter fraction
+  rises, while the entanglement that matter adds to a fixed vacuum \emph{rises} with it. The
+  variation of $I$ over cosmic history is therefore not the entanglement of matter on top
+  of a fixed vacuum.
+\item The anomaly corrects the trace law at relative order $(a/\pi)\,GH^2$, that is
+  $10^{-122}$ today and below $10^{-12}$ during inflation.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{The heat kernel}\label{sec:an-heat}
+
+Let $\Delta = -\nabla^2 + E$ be a Laplace-type operator on a $D$-dimensional Riemannian
+manifold, acting on a bundle of rank $N$. Its heat kernel $K(s;x,y) = \langle x|e^{-s\Delta}|y\rangle$
+has, at short proper time, the expansion of DeWitt~\cite{DeWitt1965} and
+Gilkey~\cite{Gilkey1975},
+\begin{equation}
+  \mathrm{Tr}\,e^{-s\Delta} = \frac{1}{(4\pi s)^{D/2}}\sum_{k\ge0} s^{k}\int d^Dx\sqrt g\;
+  \mathrm{tr}\,a_k(x),
+  \label{eq:an-hk}
+\end{equation}
+with local coefficients built from curvatures~\cite{Vassilevich2003}:
+\begin{equation}
+\begin{aligned}
+  a_0 &= \mathbb 1,\qquad a_1 = \tfrac16 R\,\mathbb 1 - E,\\
+  a_2 &= \tfrac1{180}\big(R_{\mu\nu\rho\sigma}^2 - R_{\mu\nu}^2 + \tfrac52 R^2\big)\mathbb 1\\
+  &\quad - \tfrac16 R E + \tfrac12 E^2 + \tfrac1{12}\Omega_{\mu\nu}^2 + \nabla(\dots),
+\end{aligned}
+  \label{eq:an-ak}
+\end{equation}
+For a scalar with coupling $\xi R\phi^2$, $E = \xi R$ and $a_1 = (\tfrac16-\xi)R$. The
+one-loop effective action is $\Gamma = -\tfrac12\int_{\epsilon^2}^\infty \frac{ds}{s}\,
+\mathrm{Tr}\,e^{-s\Delta}$ (for a boson) with a proper-time cutoff $\epsilon$. In four
+dimensions $a_0$ renormalises the cosmological constant ($\propto\epsilon^{-4}$), $a_1$ the
+Newton constant ($\propto\epsilon^{-2}$), and $a_2$ the curvature-squared terms
+($\propto\ln\epsilon$). The spectrum of $\Delta$ hears the geometry through these
+coefficients, which is Kac's question~\cite{Kac1966} answered in part.
+
+% -----------------------------------------------------------------------------
+\section{The trace anomaly}\label{sec:an-anomaly}
+
+A classically Weyl-invariant field (a conformally coupled scalar, a massless fermion, a
+Maxwell field) has $T^\mu{}_\mu = 0$ by its equations of motion. The regularised effective
+action is not Weyl invariant: the logarithmic term carried by $a_2$ breaks it, and in four
+dimensions~\cite{CapperDuff1974,DeserDuffIsham1976,Duff1994}
+\begin{equation}
+  \langle T^\mu{}_\mu\rangle = \frac{1}{16\pi^2}\big(c\,W^2 - a\,E_4\big) + b\,\Box R,
+  \qquad E_4 = R_{\mu\nu\rho\sigma}^2 - 4R_{\mu\nu}^2 + R^2,
+  \label{eq:an-anomaly}
+\end{equation}
+with $W^2$ the square of the Weyl tensor. The coefficient $b$ depends on the scheme and can
+be removed by a local counterterm; $a$ and $c$ cannot. In the normalisation where a real
+scalar has $a = 1/360$, a Weyl fermion and a gauge vector have
+\begin{equation}
+\begin{aligned}
+  (a, c)_{\rm scalar} &= \big(\tfrac{1}{360},\tfrac{1}{120}\big),\qquad
+  (a, c)_{\rm Weyl} = \big(\tfrac{11}{720},\tfrac{1}{40}\big),\\
+  (a, c)_{\rm vector} &= \big(\tfrac{62}{360},\tfrac{12}{120}\big).
+\end{aligned}
+\end{equation}
+Counted at energies above the electroweak scale (four real Higgs scalars, 45 Weyl
+fermions, 12 vectors), the Standard Model has
+\begin{equation}
+  a_{\rm SM} = 2.765,\qquad c_{\rm SM} = 2.358,
+  \label{eq:an-aSM}
+\end{equation}
+and $a = 2.811$, $c = 2.433$ with three right-handed neutrinos. The vectors dominate
+both.
+
+Two results give $a$ a status that $c$ does not have. Cardy conjectured~\cite{Cardy1988}, and
+Komargodski and Schwimmer proved~\cite{KomargodskiSchwimmer2011}, that $a$ decreases along
+any renormalisation-group flow between conformal fixed points in four dimensions, as $c$
+does in two. And $a$ is the coefficient of the universal logarithm in the entanglement
+entropy of a sphere (Section~\ref{sec:an-ent}). It counts degrees of freedom in a way that
+survives interactions.
+
+\paragraph{De Sitter space.} On a maximally symmetric space of Hubble rate $H$ the Weyl
+tensor vanishes and $E_4 = 24H^4$, so
+\begin{equation}
+  \langle T^\mu{}_\mu\rangle_{\rm dS} = -\frac{3a}{2\pi^2}\,H^4 ,
+  \label{eq:an-dS}
+\end{equation}
+which for a conformal scalar is the classic $-H^4/240\pi^2$~\cite{BirrellDavies1982}.
+The sign is that of a positive vacuum energy. It is the engine of Starobinsky's
+self-consistent de Sitter solution~\cite{Starobinsky1980}, which needs $H^2\sim M_{\rm Pl}^2/a$
+and is therefore a Planckian phenomenon.
+
+\paragraph{The anomaly as a dynamics of the conformal factor.} Because the anomaly is the
+variation of the effective action under $g\to e^{2\sigma}g$, it can be integrated. The
+result is the non-local action of Riegert~\cite{Riegert1984}, which becomes local in a
+conformally flat gauge and gives a kinetic term to the conformal factor proportional to the anomaly coefficients.
+Antoniadis and Mottola~\cite{AntoniadisMottola1992} quantised this term and proposed that
+it governs the infrared of four-dimensional gravity; Mottola and
+Vaulin~\cite{MottolaVaulin2006} argued that it can carry large effects near horizons, and
+Mottola~\cite{Mottola2010} that the vacuum energy might be a dynamical condensate of it.
+This is the one place in the literature where the conformal factor acquires dynamics
+from matter alone. It is close in spirit to this series, and different in content: the
+anomaly-induced mode is a field sourced at order $a$, while the dark clock is a mimetic
+field whose equilibrium is fixed by the area law, at order $1/G$.
+
+% -----------------------------------------------------------------------------
+\section{Entanglement from the heat kernel}\label{sec:an-ent}
+
+The entanglement entropy of a region follows from the partition function on the $n$-fold
+cover branched along the entangling surface, $S = -(n\partial_n - 1)\ln Z_n|_{n=1}$. The
+cover has a conical singularity of angle $2\pi n$ on the edge, and the heat kernel on a
+cone has a surface contribution localised there~\cite{Solodukhin2011}. For a minimally
+coupled scalar in four dimensions, with the cutoff of Section~\ref{sec:an-heat},
+\begin{equation}
+  S_{\rm ent} = \frac{A}{48\pi\,\epsilon^2} + \dots
+  \label{eq:an-area}
+\end{equation}
+The coefficient of the area is not universal: it depends on the regulator. The logarithmic
+term is universal. For a sphere of radius $\ell$, in any conformal field theory,
+\begin{equation}
+  S_{\rm ent} = c_2\,\frac{A}{\epsilon^2} - 4a\,\ln\frac{\ell}{\epsilon} + \text{finite},
+  \label{eq:an-log}
+\end{equation}
+with $a$ the anomaly coefficient of~\eqref{eq:an-anomaly}~\cite{Solodukhin2008,CHM2011}.
+The entanglement of a sphere therefore knows the anomaly, and the anomaly is the coefficient
+of the only term of the entropy that is invariant under a common rescaling of $\ell$ and
+$\epsilon$.
+
+\paragraph{Contact terms.} For fields that couple to curvature the conical method gives
+more than the von Neumann entropy. A scalar with coupling $\xi$ picks up a term
+$-\xi\int_\Sigma\langle\phi^2\rangle$, localised on the edge, and a gauge field a similar
+term from the singular part of its propagator. Kabat~\cite{Kabat1995} showed that the gauge
+contact term is needed for the black hole entropy and that it has no obvious statistical
+reading. Donnelly and Wall~\cite{DonnellyWall2015,DonnellyWall2016} resolved it: the
+contact term of a Maxwell field is the entropy of edge modes, the classical
+configurations of the electric field normal to the surface, which belong to the entanglement
+of a gauge theory. For a non-minimal scalar the contact term stays unexplained as entropy;
+it can make the conical entropy smaller than the von Neumann entropy, and negative for
+$\xi > 1/6$~\cite{LarsenWilczek1996,Solodukhin2011}.
+
+% -----------------------------------------------------------------------------
+\section{Induced gravity and the saturation$^\dag$}\label{sec:an-induced}
+
+Sakharov~\cite{Sakharov1967} proposed that the Einstein--Hilbert action is not fundamental
+but induced by the vacuum fluctuations of matter, through the coefficient $a_1$ of the heat
+kernel. For a scalar,
+\begin{equation}
+  \frac{1}{16\pi G_{\rm ind}} = \frac{\tfrac16 - \xi}{32\pi^2\epsilon^2}.
+  \label{eq:an-Gind}
+\end{equation}
+Jacobson~\cite{Jacobson1994} observed that, for a minimally coupled field, this gives
+\begin{equation}
+  \frac{A}{4G_{\rm ind}} = \frac{A}{48\pi\epsilon^2} = S_{\rm ent}:
+  \label{eq:an-jacobson}
+\end{equation}
+the entanglement entropy across a surface equals its Bekenstein--Hawking entropy, with the
+regulator dependence cancelling in the ratio. Susskind and Uglum~\cite{SusskindUglum1994}
+made the same point as a renormalisation statement: the divergence of the entanglement entropy
+is absorbed by the renormalisation of $G$. The equality holds species by species for
+minimal scalars and fermions, holds for gauge fields when edge modes are counted, and holds
+for non-minimal scalars when the contact term is counted as entropy~\cite{Solodukhin2011,
+FrolovFursaevZelnikov1997}. If the contact term is left out, a scalar with coupling $\xi$
+contributes $\tfrac16$ to the entanglement and $\tfrac16-\xi$ to $1/G$.
+
+In the language of \emph{Book One}, where $I = S_{\rm ent}/S_{\rm BH}$, this is the
+following.
+
+\begin{proposition}[Ultraviolet saturation$^\dag$]\label{prop:an-IUV}
+Let the Newton constant be induced by a set of free fields with a common regulator, and let
+$S_{\rm ent}$ be the coefficient of the area term of their entanglement entropy. Then
+\begin{equation}
+  I_{\rm UV} = \frac{\sum_i n_i\,s_i}{\sum_i n_i\,g_i},
+  \label{eq:an-IUV}
+\end{equation}
+with $s_i$ and $g_i$ the coefficients of species $i$ in the area term and in $1/4G$. It
+equals $1$ when contact terms and edge modes are counted; a scalar with coupling $\xi$ whose
+contact term is dropped has $I = 1/(1-6\xi)$. In every case $I_{\rm UV}$ is fixed by the
+field content and the couplings, and does not depend on the state.
+\end{proposition}
+
+\noindent
+The last sentence is the part that matters. The area coefficient comes from modes of
+wavelength $\epsilon$, which every state of finite energy leaves in their vacuum. An
+excitation changes the entanglement by a finite amount, which to first order is the change
+of modular energy, $\delta S = \delta\langle K\rangle$
+(Chapter~\ref{ch:relent}), and it never changes the coefficient of $A/\epsilon^2$. The
+proposition is a rewriting of known results; what is new is its use for the trace law,
+which follows.
+
+% -----------------------------------------------------------------------------
+\section{What a constant saturation does to the trace law$^\dag$}\label{sec:an-constant}
+
+The trace law of \emph{Book One}, in its flat form for a diamond of size $\ell$ in four
+dimensions, reads $I = 8\pi G\,\ell^2(-T)/30$. It is one equation for three quantities: the
+saturation, the size of the diamond and the trace. The previous section fixes the first
+of them at short distances. Two readings follow.
+
+\paragraph{Reading A: the diamond is the Hubble diamond.} With $\ell = 1/H$ and a constant $I$
+the law gives $-T\propto H^2/G$, hence a vacuum energy that follows $H^2$, which the data
+exclude (\emph{Book Zero}, Chapter~9, and \emph{Book One}, Chapter~6). On the Hubble
+diamond the law instead requires $I = (1-3w_{\rm tot})/10$. With matter and vacuum energy
+only, $w_{\rm tot} = -\Omega_\Lambda$, so
+\begin{equation}
+  I_{\rm Hubble} = \frac25 - \frac{3}{10}\,\Omega_{\rm m},
+  \label{eq:an-IHubble}
+\end{equation}
+which rises from $1/10$ in the matter era to $2/5$ in the de Sitter future. Could the
+variation be the entanglement that matter adds to a vacuum whose saturation is fixed? The
+first law answers no. For a uniform density in a diamond of size $\ell$,
+$\Delta\langle K\rangle = 2\pi\rho V\ell/5$, and with $\ell = 1/H$ and
+$\rho = 3H^2\Omega_{\rm m}/8\pi G$,
+\begin{equation}
+  \frac{\Delta S_{\rm ent}}{S_{\rm BH}} \le \frac{\Delta\langle K\rangle}{S_{\rm BH}}
+  = \frac{\Omega_{\rm m}}{5},
+  \label{eq:an-firstlaw}
+\end{equation}
+the inequality being the positivity of relative entropy, $S(\rho\|\sigma) =
+\Delta\langle K\rangle - \Delta S\ge0$. The contribution of matter is of the right size,
+a fraction of order $\Omega_{\rm m}/5$, comparable with the range of~\eqref{eq:an-IHubble}.
+It has the wrong sign: it grows with $\Omega_{\rm m}$, while the law asks $I$ to decrease
+with slope $-3/10$. The cold-matter weight $f = 5/4$ of Chapter~\ref{ch:massive} changes the
+size and not the sign.
+
+\begin{proposition}[Sign obstruction$^\dag$]\label{prop:an-sign}
+On the Hubble diamond, the saturation required by the trace law cannot be written as a
+constant ultraviolet part plus the entanglement of matter in the diamond. Its variation over
+cosmic history, if reading A holds, belongs to the vacuum part of the entanglement, that is to
+the coefficient that the heat kernel fixes, and requires that coefficient to change with
+time relative to $1/G$.
+\end{proposition}
+
+\noindent
+In a fixed theory with a fixed regulator this cannot happen. It can happen if the
+regulator of the entangled fields and the Newton constant are measured in different metrics
+related by a time-dependent conformal factor, which is what a conformal mode coupled to
+matter does. The next section returns to this.
+
+\paragraph{Reading B: the saturation is fixed and the law gives the size.} With $I = 1$ the
+law determines the equilibrium size, $\ell_{\rm eq}H = \sqrt{10/(1-3w_{\rm tot})}$: $1.58$
+in de Sitter (the value $\ell_{\rm eq}^2 = \tfrac52 L^2$ of \emph{Book One}), $1.81$ today,
+$3.16$ in the matter era, and without bound in the radiation era. The vacuum energy is
+then not determined by the law; it is an input, and the law is consistent with any constant
+$\Lambda$. Reading B is the induced-gravity reading that \emph{Book One} keeps open with the
+maximal slice. It does not need a time-dependent coefficient, and it gives up the link
+between the law and the expansion history.
+
+\paragraph{The event horizon is not an equilibrium diamond.} An intermediate choice is the
+diamond of the cosmological event horizon. The combination that the law fixes,
+$(1-3w_{\rm tot})(HR_{\rm eh})^2 = 10\,I$, takes in $\Lambda$CDM the values $4.0$ today and
+in the future, $4.8$ at $a = 1/2$ and $34$ at $a = 1/10$. The last value would need
+$I = 3.4$, larger than the induced-gravity bound $I\le1$. The event-horizon diamond is
+therefore excluded as the equilibrium diamond in the matter era, whatever the
+saturation.
+
+% -----------------------------------------------------------------------------
+\section{The exponent of the area in four dimensions$^\ast$}\label{sec:an-frame}
+
+Suppose the fields that carry the area-law entanglement see a metric
+$\tilde g = e^{2\sigma}g$, with their regulator fixed in $\tilde g$, while the Newton
+constant is fixed in $g$. The area of the edge in $\tilde g$ is $e^{(D-2)\sigma}$ times its
+area in $g$, so
+\begin{equation}
+  \frac{S_{\rm ent}}{S_{\rm BH}} = I_{\rm UV}\,e^{(D-2)\sigma}.
+  \label{eq:an-frame}
+\end{equation}
+In four dimensions, with $I_{\rm UV} = 1$, this is $e^{2\sigma} = I$, the relation of
+\emph{Book One} between the saturation and the conformal factor. The match is suggestive and
+must not be over-read. In \emph{Book One} the exponent $2$ is the difference between the
+weights $D$ and $D-2$ of the vacuum modular energy and of the area, and it is $2$ in every
+dimension; in~\eqref{eq:an-frame} it is $D-2$, and equals $2$ only for $D = 4$. The two
+$\sigma$ are also different objects: the logarithm of a size relative to a reference size,
+and a conformal factor between two metrics. We record the agreement as a coincidence of four
+dimensions. What it does show is that the escape from Proposition~\ref{prop:an-sign} has
+the expected form: a time-dependent saturation is what one obtains when matter and gravity
+measure areas with metrics that differ by the conformal mode.
+
+% -----------------------------------------------------------------------------
+\section{The anomaly in the trace law$^\dag$}\label{sec:an-tracelaw}
+
+The trace law balances the dilatation weight of the area against the trace. The anomaly
+enters on both sides.
+\begin{itemize}
+\item \emph{In the trace.} In a de Sitter phase the anomaly adds~\eqref{eq:an-dS} to the
+  trace of the vacuum energy, $-T_\Lambda = 4\rho_\Lambda = 3H^2/2\pi G$. The ratio is
+  \begin{equation}
+    \frac{\langle T\rangle_{\rm anomaly}}{T_\Lambda} = \frac{a}{\pi}\,GH^2 .
+    \label{eq:an-ratio}
+  \end{equation}
+  With $a = a_{\rm SM}$ it is $1.2\times10^{-122}$ today and $6\times10^{-13}$ for an
+  inflationary rate $H = 10^{13}$~GeV.
+\item \emph{In the entropy.} Under a dilatation of the diamond at fixed cutoff, the
+  logarithm of~\eqref{eq:an-log} contributes $-4a$ to $dS_{\rm ent}/d\omega$, against
+  $2S_{\rm ent}\sim 2\pi\ell^2/G$ for the area. The relative size is again
+  $a\,G/\ell^2$.
+\end{itemize}
+Both corrections are of order $a$ in absolute terms, against $1/G$ for the terms the law
+balances. They are the first quantum corrections to a law written at order $1/G$, and they
+are negligible at every epoch below the Planck scale. The trace law is safe from the
+anomaly. Conversely, the anomaly cannot be the source of the dark energy within the law;
+proposals in which it is~\cite{Mottola2010} rely on infrared effects of the
+anomaly-induced mode near horizons, which are outside the local estimate made here.
+
+% -----------------------------------------------------------------------------
+\section{Limits}\label{sec:an-limits}
+
+\begin{itemize}
+\item The proposition on $I_{\rm UV}$ assumes that gravity is entirely induced by the fields
+  that carry the entanglement, with a common regulator. If part of $1/G$ is fundamental, or
+  comes from a sector that does not entangle across the edge in the same way, $I_{\rm UV}$ is
+  smaller than one by the corresponding fraction, and still constant.
+\item The sign obstruction uses the flat modular Hamiltonian for a diamond of Hubble size,
+  as the trace law itself does in its flat form. The exact treatment of \emph{Book One} on
+  the clock slice changes the numbers at order one; the sign of the first-law term is that
+  of the energy density and does not change.
+\item The anomaly estimates are local. They do not address the infrared, state-dependent
+  effects of the anomaly near horizons.
+\item The Standard Model counting~\eqref{eq:an-aSM} is that of free fields above the
+  electroweak scale. Interactions change $c$ slightly; $a$ is protected at fixed points by
+  the $a$-theorem.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\headedtable{\section*{Summary}}{%
+{\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}p{0.58\linewidth}@{}}
+\toprule
+Result & Status \\
+\midrule
+Heat kernel, anomaly, $a$-theorem, log term of the sphere & established \\
+$a_{\rm SM} = 2.77$, $c_{\rm SM} = 2.36$ & established (counting) \\
+$S_{\rm ent} = A/4G_{\rm ind}$ for induced gravity & established (Jacobson; edge modes for gauge fields) \\
+$I_{\rm UV}$ fixed by field content, independent of the state & $\dag$ (reading of known results) \\
+Hubble diamond: $I = 2/5 - 3\Omega_{\rm m}/10$; matter adds at most $+\Omega_{\rm m}/5$ & $\dag$ sign obstruction \\
+Reading B: $I = 1$, law fixes $\ell_{\rm eq}$, $\Lambda$ free & $\dag$ \\
+Event horizon excluded in the matter era ($I = 3.4$ needed at $a = 0.1$) & $\dag$ \\
+$e^{(D-2)\sigma}$ versus $e^{2\sigma}$ & $\ast$ coincidence of $D = 4$ \\
+Anomaly correction to the law: $(a/\pi)GH^2$ & $\dag$, negligible \\
+\bottomrule
+\end{longtable}}}

@@ -1,0 +1,185 @@
+% =============================================================================
+% Dark Geometry — Book II — Informational Geometry
+% Chapter 11: Anomalies and the Structure of the Standard Model
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Conventions: left-handed Weyl fields; Q = T_3 + Y; c = \hbar = 1.
+% Checks: derivations/b2_ch11_anomalies.py (all pass).
+% =============================================================================
+
+\chapter{Anomalies and the Structure of the Standard Model}\label{ch:anomalies}
+
+\begin{flushright}\itshape
+``A symmetry of the classical theory that the quantum theory cannot keep\\
+is either a fact about nature or a contradiction.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Chapter~\ref{ch:anomaly} met one anomaly, that of scale invariance, which puts the trace into
+every quantum field theory. The Standard Model has others, of its chiral symmetries, and their
+status is sharper. An anomaly in a gauge symmetry is a contradiction and must cancel; an anomaly in a
+global symmetry is a physical effect. The cancellation of gauge anomalies is the one place where
+the field content of the Standard Model is constrained by consistency rather than chosen, and the
+anomalies of its global symmetries are the reason why baryon number is not exactly conserved.
+
+The chapter reviews what the anomalies fix and what they do not. It then asks a question that is
+specific to this series: which couplings of the clock to the Standard Model are physical? The answer
+is that a gradient coupling of the clock to a conserved current is exactly unobservable, and that
+only couplings to anomalous currents survive. This classification is new as far as we know, and it
+organises the last chapter of the book.
+
+% -----------------------------------------------------------------------------
+\section{Perturbative anomalies}\label{sec:ano-pert}
+
+For a chiral fermion coupled to gauge fields, the triangle diagram makes the divergence of a current
+proportional to $\mathrm{tr}\,F\tilde F$~\cite{Adler1969,BellJackiw1969}. For a gauge current the
+coefficient must vanish. With one generation written as left-handed Weyl fields,
+$Q\,(3,2)_{1/6}$, $u^c\,(\bar3,1)_{-2/3}$, $d^c\,(\bar3,1)_{1/3}$, $L\,(1,2)_{-1/2}$, $e^c\,(1,1)_{1}$, the
+conditions are
+\begin{align}
+  SU(3)^2U(1):&\quad 2Y_Q + Y_u + Y_d = 0, \nonumber\\
+  SU(2)^2U(1):&\quad 3Y_Q + Y_L = 0, \nonumber\\
+  U(1)^3:&\quad 6Y_Q^3 + 3Y_u^3 + 3Y_d^3 + 2Y_L^3 + Y_e^3 = 0, \label{eq:ano-cond}\\
+  \text{grav}^2U(1):&\quad 6Y_Q + 3Y_u + 3Y_d + 2Y_L + Y_e = 0, \nonumber
+\end{align}
+together with $SU(3)^3$, which cancels between quarks and antiquarks. All of them are satisfied by
+the observed hypercharges, generation by generation~\cite{GrossJackiw1972,Bouchiat1972}. The mixed
+gravitational condition was added by Alvarez-Gaum\'e and Witten~\cite{AlvarezGaumeWitten1984}.
+
+\paragraph{The hypercharges follow.} Read the other way, the four conditions determine the hypercharges.
+Solving them for arbitrary $Y_u, Y_d, Y_L, Y_e$ in units of $Y_Q$ gives the observed ratios
+$(Y_u, Y_d, Y_L, Y_e) = (-4, 2, -3, 6)\,Y_Q$, up to the exchange of $u^c$ and $d^c$, together with
+degenerate solutions with vector-like content. Electric charge is quantised, and the charge of the
+electron is minus three times that of the down quark, by consistency~\cite{GengMarshak1989,
+MinahanRamondWarner1990}. The Yukawa couplings give the same result independently. With a right-handed
+neutrino of zero hypercharge the conditions admit, in addition, the gauging of $B-L$, which is
+anomaly-free; the quantisation of charge then needs the Majorana mass of the neutrino or the Yukawa
+couplings to be restored.
+
+% -----------------------------------------------------------------------------
+\section{Global anomalies}\label{sec:ano-global}
+
+Witten showed that an $SU(2)$ gauge theory with an odd number of fermion doublets is inconsistent,
+because the fermion measure changes sign under a large gauge transformation~\cite{Witten1982}. A
+generation has four doublets (three colours of $Q$ and one $L$) and is consistent. The modern statement
+uses the cobordism classification of anomalies through the Dai--Freed theorem~\cite{DaiFreed1994,
+Witten2016}. García-Etxebarria and Montero~\cite{GarciaEtxebarriaMontero2019} applied it to the Standard
+Model: if the theory has a discrete $\mathbb Z_4$ symmetry that squares to fermion parity, as in
+$SO(10)$-inspired completions, the number of Weyl fermions per generation must be a multiple of
+$16$. The Standard Model has $15$; the sixteenth is a right-handed neutrino. This is the closest that
+consistency comes to predicting a particle.
+
+\paragraph{What the anomalies do not fix.} They cancel generation by generation and say nothing about
+the number of generations, nor about the masses, nor about the gauge group itself, which is assumed.
+Any claim to derive three generations from anomaly cancellation in the Standard Model is mistaken.
+
+% -----------------------------------------------------------------------------
+\section{Anomalous global symmetries}\label{sec:ano-bl}
+
+Baryon number $B$ and lepton number $L$ are accidental global symmetries. Each has a mixed anomaly with
+$SU(2)$: per generation the doublets carry $B = 3\times\tfrac13 = 1$ and $L = 1$, so that
+\begin{equation}
+  \partial_\mu J^\mu_B = \partial_\mu J^\mu_L = \frac{N_g}{32\pi^2}\big(g^2\,W\tilde W - g'^2\,B\tilde B\big),
+  \label{eq:ano-BL}
+\end{equation}
+and $B+L$ is violated by electroweak instantons and sphalerons, with $\Delta B = \Delta L = N_g = 3$,
+while $B-L$ is conserved~\cite{tHooft1976}. At zero temperature the rate is $e^{-4\pi/\alpha_W}\sim10^{-170}$;
+above the electroweak crossover sphalerons are in equilibrium, and they freeze out at
+$T\simeq132$~GeV~\cite{DOnofrio2014}. The axial current of the quarks has the QCD anomaly, which
+makes $\theta_{\rm QCD}$ physical and gives the strong CP problem.
+
+% -----------------------------------------------------------------------------
+\section{The trace anomaly has no parity-odd part}\label{sec:ano-pontryagin}
+
+The trace anomaly~\eqref{eq:an-anomaly} could in principle contain a parity-odd term, the Pontryagin
+density $R\tilde R$, which is Weyl-invariant and of dimension four. For the conformal mode this would
+matter: a term $\propto R\tilde R$ in the trace would couple the clock to a CP-odd curvature invariant.
+Bonora and collaborators reported such a term, with an imaginary coefficient, for a Weyl
+fermion~\cite{Bonora2014}. Several independent computations have since found that it is
+absent~\cite{BastianelliBroccoli2019,FrobZahn2019,Abdallah2021}: the trace anomaly of a Weyl fermion is
+half that of a Dirac fermion, parity-even. The conformal mode sees no CP-odd trace.
+
+% -----------------------------------------------------------------------------
+\section{Which couplings of the clock are physical?$^\dag$}\label{sec:ano-clock}
+
+The clock is a scalar with unit timelike gradient. The most general coupling to a Standard Model current
+$J^\mu$ at lowest order is a derivative one,
+\begin{equation}
+  \mathcal L \supset \lambda_J\,\partial_\mu\varphi\,J^\mu = -\lambda_J\,\varphi\,\partial_\mu J^\mu + \text{total derivative},
+  \label{eq:ano-coupling}
+\end{equation}
+with $\lambda_J$ an energy. In the cosmic frame, where $\varphi = t$, it is a constant chemical potential
+$\mu_J = \lambda_J$ for the charge of $J$. The integration by parts is exact, in curved space-time and without
+approximation. Three cases follow.
+
+\begin{itemize}
+\item \textbf{Conserved currents} (electric charge, $B-L$ with Dirac neutrinos, any exactly conserved flavour
+  number): the coupling is a total derivative and is unobservable, at all energies. This differs from a
+  generic Lorentz-violating background vector, for which a constant chemical potential is constrained by
+  gravitational tests~\cite{KosteleckyTasson2011}: here the vector is a gradient, and the field redefinition
+  $\psi\to e^{-i\lambda_J q\varphi}\psi$ removes it exactly.
+\item \textbf{Currents violated only by anomalies} ($B$, $L$, $B+L$): the coupling is equivalent to
+  $\varphi$ times the anomaly density~\eqref{eq:ano-BL}. At low energy, where the rate is
+  $10^{-170}$, it is unobservable. Above the electroweak scale, with sphalerons in equilibrium, it biases
+  them: this is spontaneous baryogenesis~\cite{CohenKaplan1988,CarrollShu2006}, and for a mimetic field it was
+  studied by Shen et al.~\cite{Shen2018}. A baryon asymmetry $n_B/s = 8.7\times10^{-11}$ needs, with the
+  estimate $n_B/s\sim\mu/(g_*T_F)$ and $T_F = 132$~GeV, a chemical potential $\mu\simeq10^{-6}$~GeV. Because
+  the coupling is to a gradient and the current is conserved at low energy, nothing needs to switch it off
+  afterwards, unlike the background vectors of Ref.~\cite{CarrollShu2006}. Chapter~\ref{ch:potential}
+  returns to it, with the caveats on the identification of $\mu$~\cite{ArbuzovaDolgov2017}.
+\item \textbf{Currents with a QCD anomaly} (axial quark currents): the coupling is equivalent to a QCD $\theta$
+  term that grows linearly in time, $\theta(t) = \lambda t$. The drift of the neutron electric dipole moment
+  over fifty years bounds $\lambda<6\times10^{-20}$~s$^{-1}$. The vacuum energy is stronger: the QCD vacuum
+  energy depends on $\theta$ through the topological susceptibility, $\chi\simeq(75.5\,{\rm MeV})^4 =
+  10^{42}\rho_\Lambda$, and, as in Chapter~\ref{ch:melectron}, its variation would be converted into dust. Keeping it
+  below $\rho_\Lambda$ over cosmic history requires $\Delta\theta<10^{-21}$, hence $\lambda<3\times10^{-39}$~s$^{-1}$.
+  The clock cannot couple to the QCD anomaly.
+\end{itemize}
+
+\begin{proposition}[Physical couplings of the clock$^\dag$]\label{prop:ano-clock}
+A derivative coupling of the dark clock to a Standard Model current is physical if and only if the current is
+not conserved. For currents violated only by the electroweak anomaly it acts only when sphalerons are active,
+that is above $T\simeq132$~GeV; for currents with a QCD anomaly it is excluded below
+$\lambda\sim10^{-39}$~s$^{-1}$; for currents broken explicitly (Majorana masses for $L$, Yukawa couplings for
+flavour) it acts in proportion to the breaking.
+\end{proposition}
+
+\noindent
+The non-derivative couplings of Chapter~\ref{ch:smtrace}, to masses, are a separate class; they make
+parameters functions of time and run into the zero-point obstruction. The proposition says that the
+derivative couplings are either invisible, or confined to the electroweak epoch, or excluded. It is the reason
+why the only window for a coupling of the clock to particle physics after the electroweak epoch is
+through masses, as in Chapter~\ref{ch:melectron}, and before it through the anomaly of $B+L$.
+
+% -----------------------------------------------------------------------------
+\section{Limits}\label{sec:ano-limits}
+
+\begin{itemize}
+\item The classification uses the lowest-order coupling~\eqref{eq:ano-coupling}. Couplings of
+  $\partial\varphi$ to non-conserved operators without a current structure (for instance to
+  $\bar\psi\gamma^\mu\gamma_5\psi$ of a massive fermion) are physical through the mass term, and are bounded by
+  spin-precession tests.
+\item The baryogenesis estimate is the equilibrium one; its precise value depends on the transport of chemical
+  potentials and on the identification of $\mu$ with $\lambda_J$, which has been questioned.
+\item The global-anomaly argument for the right-handed neutrino assumes a $\mathbb Z_4$ symmetry that the
+  Standard Model does not need.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\headedtable{\section*{Summary}}{%
+{\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}p{0.46\linewidth}@{}}
+\toprule
+Result & Status \\
+\midrule
+Anomaly cancellation per generation; hypercharges fixed up to scale & established \\
+Witten anomaly; Dai--Freed $\mathbb Z_4$: $16$ fermions, a right-handed neutrino & established \\
+Number of generations not fixed by anomalies & established \\
+No Pontryagin term in the trace anomaly & established (after a controversy) \\
+Gradient coupling to a conserved current: exactly unobservable & $\dag$ (simple, not found stated) \\
+Clock couplings physical only for anomalous or broken currents & $\dag$ \\
+Clock--QCD anomaly coupling: $\lambda<3\times10^{-39}$~s$^{-1}$ & $\dag$ \\
+Spontaneous baryogenesis by the clock, $\mu\simeq10^{-6}$~GeV, no switch-off needed & known mechanism; $\dag$ remark \\
+\bottomrule
+\end{longtable}}}

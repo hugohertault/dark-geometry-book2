@@ -1,0 +1,254 @@
+% =============================================================================
+% Dark Geometry — Book II — Informational Geometry
+% Front matter: Author's Note, reading conventions, What Is New, Opening Essay
+% =============================================================================
+
+\chapter*{Author's Note}
+\addcontentsline{toc}{chapter}{Author's Note}
+\markboth{Author's Note}{Author's Note}
+
+\noindent
+\emph{Book Zero} of this series described the dark sector by one degree of freedom of the metric, its
+conformal mode, made into a clock. \emph{Book One} asked what fixes that mode, and proposed a condition of
+equilibrium on the entanglement of causal diamonds, the trace law. Neither book said much about ordinary
+matter. This one does. The conformal mode sees matter through a single channel, the trace of its
+stress-energy, and in the Standard Model the trace has two sources only: the masses, and the trace anomaly
+that makes nine tenths of the visible mass. The book asks what matter puts in that channel, and what the
+geometry of information says about it.
+
+\medskip
+\noindent
+The title, \emph{Informational Geometry}, is meant literally. Part~I is about information geometry in the
+sense of Fisher, \v{C}encov and Petz, and about the relative entropy of quantum fields. It applies them to the
+one direction that conformal fields ignore. Parts~II and~III follow the trace through the Standard Model, the
+thermal history of the universe, neutron stars, neutrinos, anomalies and the structure of the gauge group.
+
+\medskip
+\noindent
+Most of what is here was known. The heat kernel and the trace anomaly belong to a long tradition. The trace
+decomposition of the nucleon comes from QCD sum rules and the lattice. The equation of state of the early
+universe comes from the lattice and perturbation theory. The idea that gravity is induced by matter is
+Sakharov's, and the spectral action is due to Chamseddine and Connes. I have tried to say in each chapter what
+is theirs, and to mark what is mine. What is mine is a set of calculations and three exclusions. The
+calculations are the weight of massive matter, the conformal Fisher metric, the saturation through cosmic history,
+and the bounds from neutron stars. The exclusions say that no star hosts an equilibrium diamond, that the clock
+does not couple to the QCD anomaly, and that its potential does not oscillate if the second law holds.
+
+\medskip
+\noindent
+Several results are negative, and they are in the main text. Matter cannot explain the growth of saturation on
+the Hubble diamond, because the sign is wrong. The total second law fails in the radiation era. The axion-like
+potential that fits the data best violates the restricted second law. Most numerical coincidences between
+particle masses are what chance gives. Two errors in \emph{Book One} were found while writing this one and
+were corrected there.
+
+\vspace{1.5em}
+\begin{flushright}
+\itshape Hugo Hertault\\
+Papeete, Tahiti, 2026
+\end{flushright}
+
+\cleardoublepage
+
+% ---------- READING CONVENTIONS ----------
+\chapter*{How to Read the Claims in This Book}
+\addcontentsline{toc}{chapter}{How to Read the Claims in This Book}
+\markboth{Reading Conventions}{Reading Conventions}
+
+\noindent
+The conventions are those of the previous books. Every statement of substance carries, explicitly or by
+default, one of three statuses.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}cp{0.78\textwidth}@{}}
+\toprule
+\textbf{Mark} & \textbf{Meaning}\\
+\midrule
+(none) & \textbf{Established.} Derived in the text from stated assumptions, or quoted from the literature with
+its reference.\\
+$^{\dag}$ & \textbf{New or conjectural.} A result of this book that we have not found in the literature, or a
+conjecture. Which of the two is said each time.\\
+$^{\ast}$ & \textbf{Numerical coincidence.} An agreement that no equation in this book forces. It carries no
+evidential weight. Chapter~\ref{ch:coincidences} tests them.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Each chapter opens with a list of its marked results and closes with a table that sorts its statements in the
+same way. A reader who wishes to know only what the book claims can read the openings and the tables.
+
+\medskip
+\noindent
+Results that are new are checked by computer algebra or numerically. The scripts are listed in
+Appendix~\ref{app:checks}, chapter by chapter.
+
+\medskip
+\noindent
+Units are $c = \hbar = k_B = 1$ unless a formula displays them. The signature is $(-,+,+,+)$. The dimension of
+spacetime is $D$, and $D = 4$ where numbers are given. The trace of the stress tensor is written
+$\Theta = \varepsilon - 3p = -T^\mu{}_\mu$, positive for ordinary matter. The saturation of a diamond is
+$I = S_{\rm ent}/S_{\rm BH}$; on the Hubble diamond the trace law gives $I = (1-3w_{\rm tot})/10$.
+
+\cleardoublepage
+
+% ---------- WHAT IS NEW ----------
+\chapter*{What Is New in This Book}
+\addcontentsline{toc}{chapter}{What Is New in This Book}
+\markboth{What Is New}{What Is New}
+
+\noindent
+This page lists what is, to our knowledge, new, with its status and the chapter where it is derived. ``To our
+knowledge'' means after a search of the literature that was targeted and not exhaustive.
+
+\subsection*{Results}
+
+\begin{enumerate}
+\item \textbf{The excess of the modular energy of massive matter is carried by the trace.} The weight of a
+species in a large diamond is $f(w) = 1 + (1-3w)/D$, checked on the lattice (Chapter~\ref{ch:massive}).
+\item \textbf{The Fisher information of the vacuum along the conformal direction.} It vanishes for conformal
+matter, is $m^3/16\pi$ per unit volume for a scalar, and grows with the cutoff as $m^2\Lambda/\pi^2$ for a Dirac fermion. This
+gives a Cram\'er--Rao bound on the scale (Chapter~\ref{ch:confmetric}).
+\item \textbf{A Cram\'er--Rao floor on the saturation}, $\delta I\ge\sqrt{I/S_{\rm BH}}$
+(Chapter~\ref{ch:infogeo}).
+\item \textbf{The sign obstruction.} On the Hubble diamond the entanglement of matter on a fixed vacuum adds at
+most $+\Omega_m/5$ to $I$, where the law requires $-3\Omega_m/10$ (Chapter~\ref{ch:anomaly}).
+\item \textbf{The cosmic trace budget}: $90\%$ vacuum, $9\%$ dark matter, $1.5\%$ gluonic, $0.15\%$ Higgs
+(Chapter~\ref{ch:smtrace}).
+\item \textbf{The saturation through the thresholds of the Standard Model}: $0.004$ at the electroweak crossover,
+$0.031$ at $176$~MeV, $0.0100$ at the pair threshold. The total second law fails by $\Delta I = -0.045$
+(Chapter~\ref{ch:history}).
+\item \textbf{The EDE bound under the second law restricted to the dark sector} is stricter by about $15\%$; the
+switch-off of the electron coupling moves between $z = 11.2$ and $12.9$ with the neutrino masses
+(Chapter~\ref{ch:melectron}).
+\item \textbf{No static star hosts an equilibrium diamond}: $I_{\rm req}<2/9$ by the Buchdahl bound, and at most
+$0.041$ for realistic equations of state (Chapter~\ref{ch:dense}).
+\item \textbf{Neutrinos never violate the second law}, and the matter deficit of DESI can be carried by dust
+returned to a rising potential without a phantom phase (Chapter~\ref{ch:neutrinos}).
+\item \textbf{A gradient coupling of the clock to a conserved current is unobservable}, and a coupling to the
+QCD anomaly is excluded below $3\times10^{-39}$~s$^{-1}$ (Chapter~\ref{ch:anomalies}).
+\item \textbf{A description-length test of mass coincidences}: $6\pi^5$ is chance, and Koide is mildly surprising
+(Chapter~\ref{ch:coincidences}).
+\item \textbf{The second law forbids an oscillating potential.} In the de Sitter future the bound becomes
+$\dot V\ge-3H\varepsilon$. The best-fit cosine violates it from $z = 0.03$, and it later drives the dust density
+negative (Chapter~\ref{ch:potential}).
+\end{enumerate}
+
+\subsection*{Conjectures and connections$^\dag$}
+
+\begin{enumerate}
+\item The ultraviolet saturation is fixed by the field content, and equals $1$ if gravity is induced (reading~B,
+Chapter~\ref{ch:anomaly}); the spectral action realises it (Chapter~\ref{ch:gauge}).
+\item The weight $5/4$ holds for baryons, whose mass is anomalous (Chapter~\ref{ch:smtrace}).
+\item A hidden confining sector whose $\theta$-angle is driven by the clock produces the axion-like potential,
+with a confinement scale of $2$~meV (Chapter~\ref{ch:potential}).
+\end{enumerate}
+
+\subsection*{Corrections}
+
+The pair-threshold value of the saturation in \emph{Book One} is $0.0100$, not $0.0075$; the potential $\Phi$ of
+the trace-equilibrium article is a free energy, not a relative entropy. Both were corrected at the source.
+
+\medskip
+\noindent
+Everything else in the book is established physics, quoted with its references, or elementary remarks that follow
+from it.
+
+\cleardoublepage
+
+% ---------- OPENING ESSAY ----------
+\chapter*{Opening Essay: The Narrow Door}
+\addcontentsline{toc}{chapter}{Opening Essay: The Narrow Door}
+\markboth{Opening Essay}{Opening Essay}
+
+\begin{flushright}\itshape
+``Light leaves no trace in the volume of spacetime.\\
+Mass does, and so does the anomaly.''
+\end{flushright}
+
+\bigskip
+
+\section*{The observation}
+
+Write the metric as a volume times a shape, $g_{\mu\nu} = e^{2\sigma}\hat g_{\mu\nu}$. A change of $\sigma$ alone is a
+local rescaling of lengths, and a field theory without a scale does not notice it: its action is invariant, its
+stress tensor has zero trace. What notices the rescaling is what breaks scale invariance. In the Standard Model
+there are two such things. One is the mass parameter of the Higgs, the only dimensionful number in the classical
+Lagrangian, which gives the $W$, the $Z$, the quarks and the leptons their masses. The other is the trace anomaly:
+the running of the couplings, which gives the proton its mass even when the quarks are massless.
+
+The dark clock of the previous books is the conformal mode made into a time. Whatever matter does to it, it does
+through the trace $\Theta = \varepsilon - 3p$. Radiation, with $\Theta = 0$, passes through unseen. Everything else is
+counted by its masses and by its anomaly.
+
+\section*{The questions}
+
+The book asks four things of this narrow door. What information does matter carry along the conformal direction,
+in the precise sense of information geometry? How much of the trace does each part of the Standard Model contribute,
+today and at each threshold of the thermal history? Can the trace law hold where matter is densest, in neutron
+stars? And what do the anomalies, which fix so much of the structure of the Standard Model, say about the possible
+couplings of the clock?
+
+\section*{What the book achieves}
+
+\begin{itemize}
+\item The information geometry of the conformal direction: zero for conformal matter, set by the masses otherwise,
+  with the weight $5/4$ of massive matter in the first law of entanglement.
+\item The saturation through cosmic history, threshold by threshold, and the proof that the total second law fails in
+  the radiation era, so that only the law restricted to the dark sector can hold.
+\item Three exclusions: no equilibrium diamond in a star, no coupling of the clock to the QCD anomaly, and, if the
+  second law holds, no oscillating potential.
+\item A classification of the couplings of the clock to matter, of which the coupling to the electron mass used in
+  the companion article on the tensions is the least costly.
+\item A statistical treatment of numerical coincidences.
+\end{itemize}
+
+\section*{What it does not do}
+
+It does not derive the gauge group, the number of generations or the masses of the fermions; the trace does not see
+them. It does not solve the strong CP problem. It does not explain the late value of the saturation, of order $0.3$,
+which matter cannot produce. And it does not solve the zero-point energy problem of a mass that varies.
+
+\section*{What would break it}
+
+A measured slope of dark energy at $z<0.3$ that turns back down would refute the second law. An electron mass at
+recombination equal to today's would refute the coupling of the tensions article. A fifth force from the clock would
+show that it is not a constrained mode of the metric. Chapter~\ref{ch:open} lists these and the rest.
+
+\section*{How to read this book}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.68\textwidth}@{}}
+\toprule
+\textbf{Part I} (Chapters~\ref{ch:infogeo}--\ref{ch:confmetric}) & The geometry of information. Fisher metric,
+relative entropy, the weight of massive matter, the conformal direction.\\
+\textbf{Part II} (Chapters~\ref{ch:anomaly}--\ref{ch:neutrinos}) & What matter puts in the trace. Anomalies, the
+Standard Model, cosmic history, the electron mass, neutron stars, neutrinos.\\
+\textbf{Part III} (Chapters~\ref{ch:anomalies}--\ref{ch:potential}) & Structure. Anomalies and couplings, gauge
+groups, coincidences, the potential of the clock.\\
+\textbf{Part IV} (Chapters~\ref{ch:comparison}--\ref{ch:open}) & Perspectives.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+\emph{The short route.} This essay, Chapters~\ref{ch:massive}, \ref{ch:smtrace}, \ref{ch:history},
+\ref{ch:potential} and~\ref{ch:open}. \emph{The route of the particle physicist.} Chapters~\ref{ch:anomaly},
+\ref{ch:smtrace}, \ref{ch:anomalies}, \ref{ch:gauge} and~\ref{ch:coincidences}, which use the clock only through the
+trace law. \emph{The route of the sceptic.} The sign obstruction of Chapter~\ref{ch:anomaly}, the failure of the
+total second law in Chapter~\ref{ch:history}, Chapters~\ref{ch:coincidences}, \ref{ch:potential}
+and~\ref{ch:open}.
+
+\medskip
+\noindent
+A reader who has not read the previous books needs only this from them: the dark clock is a scalar field $\varphi$ with
+$g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1$, carrying a dust of density $\varepsilon$ and a potential $V(\varphi)$,
+with the exchange $\dot\varepsilon + 3H\varepsilon = -\dot V$; and the trace law relates the saturation of the Hubble diamond
+to the equation of state, $I = (1-3w_{\rm tot})/10$, with a second law, restricted to the clock, that bounds the fall
+of $V$.
+
+\cleardoublepage

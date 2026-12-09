@@ -1,0 +1,13 @@
+DARK GEOMETRY: INFORMATIONAL GEOMETRY
+Book Two · Matter in the Trace
+
+Light leaves no mark on the volume of spacetime. A field without a scale does not notice when every length is rescaled, and its stress tensor has zero trace. What notices is what breaks scale invariance: the masses, set by one parameter of the Higgs, and the trace anomaly of QCD, which makes nine tenths of the mass of the proton. The conformal mode of the metric, made into the dark clock of the previous books, sees ordinary matter only through this trace. This book asks what matter puts there.
+
+It starts with the geometry of information in the sense of Fisher, Čencov and Petz. It shows that conformal matter carries no information along the conformal direction, and that massive matter weighs 5/4 of its conformal value in the first law of entanglement. It then follows the trace through the Standard Model, the thermal history of the universe, an electron mass that may follow the horizon, neutron stars, neutrinos, anomalies and gauge groups.
+
+The results are mostly limits. The saturation of the horizon never exceeds three per cent in the early universe. The total second law fails there, and only its form restricted to the dark sector survives. No star hosts an equilibrium diamond. The clock cannot couple to the QCD anomaly. If the second law holds, its potential cannot oscillate, and the thawing of dark energy suggested by DESI must stop†. Most coincidences between particle masses turn out to be what chance gives. Every new result is checked by open code.
+
+"Light leaves no trace. Mass does."
+
+Book Two of the Dark Geometry series
+Hugo Hertault, Tahiti, French Polynesia, 2026

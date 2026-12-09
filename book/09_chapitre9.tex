@@ -1,0 +1,198 @@
+% =============================================================================
+% Dark Geometry — Book II — Informational Geometry
+% Chapter 9: Dense Matter
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Conventions: c = \hbar = 1 except where cgs units are stated; \Theta = \varepsilon - 3p; C = GM/R.
+% Checks: derivations/b2_ch9_dense.py (all pass).
+% =============================================================================
+
+\chapter{Dense Matter}\label{ch:dense}
+
+\begin{flushright}\itshape
+``In the core of a heavy neutron star the pressure may exceed\\
+a third of the energy: the one place where matter has a negative trace.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Everything the clock has read so far had a positive trace: dust, the QCD plasma at its
+transition, the vacuum energy. Dense nuclear matter may be the exception. When the pressure
+exceeds a third of the energy density, $\Theta = \varepsilon - 3p$ is negative. Nothing in
+thermodynamics forbids it; causality only requires $p\le\varepsilon$, so that $\Theta\ge-2\varepsilon$.
+Recent analyses of neutron-star data favour a negative trace in the cores of the heaviest
+stars.
+
+For this series the question is pointed. The trace law of \emph{Book One}, applied
+naively to a small diamond, gives $I\propto-T^\mu{}_\mu = \Theta$, and a saturation cannot be
+negative. Does the framework then forbid what the neutron stars seem to show? This chapter
+reviews the physics of the trace in dense matter, computes realistic stars, and answers the
+question: it does not, because no neutron star, and more generally no static self-gravitating
+body, can host an equilibrium diamond at late times. The bound that shows this is new; it also
+gives an internal reason for the statement of the tensions article that the equilibrium exists
+only at the scale of the cosmological horizon.
+
+% -----------------------------------------------------------------------------
+\section{The trace of dense matter}\label{sec:de-lit}
+
+At low density, nuclear matter is non-relativistic and $\Theta\simeq\varepsilon$. At asymptotically
+high density, perturbative QCD applies and the matter approaches conformality from below: $p<\varepsilon/3$,
+with a trace that falls as the coupling~\cite{KurkelaRomatschkeVuorinen2010,FragaKurkelaVuorinen2014}.
+In between, the equation of state is constrained by nuclear theory near saturation density
+$n_s = 0.16$~fm$^{-3}$, by perturbative QCD far above, and by astrophysics: masses of
+$2.08\pm0.07\,M_\odot$ for PSR~J0740+6620~\cite{Fonseca2021} and $2.35\pm0.17\,M_\odot$ for the black
+widow PSR~J0952$-$0607~\cite{Romani2022}, radii from NICER, and tidal deformabilities from
+GW170817.
+
+Two conjectures have been tested against these data. The first is the conformal bound on the
+speed of sound, $c_s^2\le1/3$, motivated by holography and by all known
+theories with a weakly coupled or conformal limit~\cite{ChermanCohenNellore2009}. Bedaque and
+Steiner~\cite{BedaqueSteiner2015} showed that it is hard to reconcile with two-solar-mass stars,
+and it is now considered violated: $c_s^2$ exceeds $1/3$ already at two to three times $n_s$. The
+second concerns the trace itself. Fujimoto, Fukushima, McLerran and Praszałowicz~\cite{Fujimoto2022}
+proposed the normalised trace anomaly $\Delta = 1/3 - p/\varepsilon$ as a measure of conformality and
+conjectured $\Delta\ge0$, which would make the trace positive everywhere. Annala et
+al.~\cite{Annala2023} used a combined measure of conformality to argue that the cores of massive
+stars approach conformal behaviour. The most recent Bayesian analysis, by Brandes and
+Weise~\cite{BrandesWeise2025}, finds that $\Delta$ turns negative above energy densities of about
+$500$~MeV\,fm$^{-3}$, with Bayes factors of $5.6$ to $10.9$ for $\Delta<0$ over $\Delta\ge0$ in the
+heaviest stars. If confirmed, the cold QCD trace changes sign twice along the density axis:
+positive in nuclei, negative in heavy neutron-star cores, positive again in the perturbative
+regime.
+
+% -----------------------------------------------------------------------------
+\section{Stars with a negative core}\label{sec:de-stars}
+
+To have definite numbers we integrated the Tolman--Oppenheimer--Volkoff equations for the SLy
+equation of state in the piecewise-polytropic form of Read et al.~\cite{Read2009}, which gives
+$M_{\rm max} = 2.05\,M_\odot$ and $R_{1.4} = 11.7$~km, and for a maximally stiff variant with
+$c_s^2 = 1$ above $300$~MeV\,fm$^{-3}$, which reaches $2.98\,M_\odot$.
+
+\begin{center}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$M/M_\odot$ & $R$ (km) & $C = GM/R$ & $p_c/\varepsilon_c$ & $\Theta_c/\varepsilon_c$ & $\max_\ell I_{\rm req}$ \\
+\midrule
+$0.45$ & $12.4$ & $0.053$ & $0.039$ & $+0.88$ & $0.018$ \\
+$1.17$ & $11.8$ & $0.146$ & $0.116$ & $+0.65$ & $0.036$ \\
+$1.59$ & $11.6$ & $0.204$ & $0.196$ & $+0.41$ & $0.041$ \\
+$1.91$ & $11.0$ & $0.257$ & $0.315$ & $+0.05$ & $0.037$ \\
+$2.05$ (max, SLy) & $9.9$ & $0.305$ & $0.555$ & $-0.67$ & $0.014$ \\
+$2.98$ (max, stiff) & & $0.340$ & & $-0.98$ & $0.003$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Even the soft SLy equation of state, which respects $c_s^2<1$ but not the conformal bound, has a
+negative trace at the centre of stars above about $1.93\,M_\odot$; a maximally stiff core has
+$\Theta\simeq-\varepsilon$. The last column is explained in the next section.
+
+% -----------------------------------------------------------------------------
+\section{Does the trace law forbid a negative trace?$^\dag$}\label{sec:de-law}
+
+The flat form of the trace law of \emph{Book One} for a diamond of radius $\ell$ is
+\begin{equation}
+  2\,S_{\rm ent} = \frac{d\langle K\rangle}{d\omega}
+  \quad\Longrightarrow\quad
+  I_{\rm req}(\ell) = \frac{G}{2\ell^3}\int_{r<\ell}(\ell^2-r^2)\,\Theta\,dV ,
+  \label{eq:de-Ireq}
+\end{equation}
+the saturation that the matter inside would require for the diamond to be in conformal
+equilibrium. For a uniform density it reduces to $I = 8\pi G\ell^2\Theta/30$. Read as a constraint
+on every diamond, with $I\ge0$, it would impose $\Theta\ge0$ everywhere, in tension with the
+analysis of Brandes and Weise. But the law is a condition of stationarity: it selects the
+diamonds that are in equilibrium, and says nothing about the others. The right question is
+whether any diamond around a neutron star can be in equilibrium at all.
+
+\begin{proposition}[No equilibrium diamond around a static star$^\dag$]\label{prop:de-bound}
+For a static star with $p\ge0$ and a diamond centred on it, in the flat form of the law,
+\begin{equation}
+  I_{\rm req}(\ell)\;\le\;\frac{G\,m_\Theta(\ell)}{2\ell}\;\le\;\frac{G\,m(\ell)}{2\ell}\;<\;\frac29 ,
+  \label{eq:de-bound}
+\end{equation}
+where $m_\Theta(\ell) = \int_{r<\ell}\Theta\,dV\le m(\ell)$ and the last step is Buchdahl's bound
+$2Gm/r<8/9$~\cite{Buchdahl1959}. For a uniform star of compactness $C$, the maximum is
+$I_{\rm req} = (\sqrt5/9)\,C$, reached at $\ell = (9/5)^{1/2}R$, and at most $4\sqrt5/81 = 0.110$.
+\end{proposition}
+
+\noindent
+The first inequality uses $\ell^2-r^2\le\ell^2$, the second $\Theta\le\varepsilon$ for $p\ge0$. For
+realistic stars the bound is far from saturated: the largest value we found is $0.041$, for a
+$1.6\,M_\odot$ SLy star, and the heaviest stars require \emph{less}, because their negative cores
+subtract from the integral. On the Hubble diamond, the saturation has been at least $1/10$ since
+the matter era and is $0.31$ today (Chapter~\ref{ch:history}). If the saturation is one number
+per cosmic time, as the closure assumes, no neutron star hosts an equilibrium diamond, and the
+trace law makes no statement about their interiors. A negative trace in their cores is allowed.
+The same holds a fortiori for ordinary stars, planets and galaxies, whose compactness is
+$10^{-6}$ or less.
+
+\paragraph{Why this matters for the framework.} The tensions article listed among its structural
+conditions that the entanglement equilibrium exists only for diamonds of the size of the
+cosmological horizon~\cite{HertaultTensions}. The proposition derives this from the law itself:
+the saturation that any static self-gravitating body can demand is bounded by $2/9$, and by about
+$0.04$ for real neutron stars, while the saturation of the universe is larger. Only the horizon
+reaches it. Under reading B of Chapter~\ref{ch:anomaly}, where $I = 1$, the conclusion is stronger
+still.
+
+% -----------------------------------------------------------------------------
+\section{The clock around a compact star}\label{sec:de-clock}
+
+The mimetic constraint $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1$ makes $\nabla\varphi$ the
+velocity of a congruence of free-falling observers. Around a static star the clock cannot be the
+static time, whose observers are accelerated; it is the proper time of a geodesic congruence, for
+instance the Painlevé--Gullstrand time of observers falling from rest at infinity, which satisfies
+the constraint exactly outside the star. With no mimetic dust in the star, the metric is the
+general-relativistic one and the stars of Section~\ref{sec:de-stars} are solutions of the dark clock.
+This differs from the ``mimetic compact stars'' of the
+literature~\cite{Astashenok2015,Noshad2022}, which take a mimetic field that depends on the radius
+with a spacelike gradient and change the structure of the star; that branch is not the dark clock.
+The congruence of the clock focuses at the centre of the star after a free-fall time, as it does in
+every collapsed halo; the caustics of the clock and their status are discussed in \emph{Book Zero},
+Chapter~6.
+
+% -----------------------------------------------------------------------------
+\section{Negative trace in the cosmic budget$^\dag$}\label{sec:de-budget}
+
+Neutron stars are a few percent of the stellar mass and stars about $0.3\%$ of the critical density.
+The negative-trace cores of the heaviest of them are therefore below $10^{-6}$ of the cosmic trace,
+and cannot be seen in the budget of Chapter~\ref{ch:smtrace}. They are nonetheless the only matter
+known, or suspected, to have $\Theta<0$. In the language of the clock they play the role of a local
+well, $V<0$, whose trace $4V$ is also negative; the transient wells that the tensions article tested
+as an analogue of anti-de Sitter early dark energy are their cosmological counterpart. Hot QCD at its
+transition and cold QCD in heavy stars thus bracket the trace from both sides: the first adds a
+positive anomaly to radiation, the second a negative trace to matter.
+
+% -----------------------------------------------------------------------------
+\section{Limits}\label{sec:de-limits}
+
+\begin{itemize}
+\item The proposition uses the flat form of the law and coordinate volumes. At compactness $0.2$--$0.3$
+  the general-relativistic corrections are of order $C$; they change the numbers, not the margin
+  between $0.04$ and $0.1$.
+\item Only diamonds centred on the star were considered. Off-centre diamonds contain less of the star
+  and require less.
+\item The conclusion uses a saturation common to all diamonds at a given cosmic time. If the
+  saturation of a local diamond could be much smaller than that of the Hubble diamond, local
+  equilibria with $I\sim0.04$ would become possible around neutron stars; nothing in the present
+  framework suggests it.
+\item The sign of the trace in neutron-star cores is a statistical inference, not yet a measurement.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\headedtable{\section*{Summary}}{%
+{\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}p{0.46\linewidth}@{}}
+\toprule
+Result & Status \\
+\midrule
+Conformal bound $c_s^2\le1/3$ violated; $\Delta<0$ favoured in heavy cores & established / data-driven \\
+SLy: $\Theta_c<0$ above $1.93\,M_\odot$ & computed (known for stiff EoS) \\
+$I_{\rm req}\le Gm/2\ell<2/9$; uniform star $(\sqrt5/9)C$ & $\dag$ \\
+No equilibrium diamond around any static star at late times; negative trace allowed & $\dag$ \\
+Equilibrium only at the horizon, derived from the law & $\dag$ \\
+Clock around a star: geodesic (Painlevé--Gullstrand) time, stars unchanged & reading of known results \\
+Negative-trace cores $<10^{-6}$ of the cosmic trace & $\dag$ estimate \\
+\bottomrule
+\end{longtable}}}

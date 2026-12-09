@@ -1,0 +1,100 @@
+% =============================================================================
+% Dark Geometry — Book II — Informational Geometry — master file
+% Compile: pdflatex main (x3)
+% =============================================================================
+\documentclass[11pt,openany]{book}
+\usepackage[paperwidth=6in,paperheight=9in,inner=0.95in,outer=0.6in,top=0.75in,bottom=0.75in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,float}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage[most]{tcolorbox}
+\tcbset{breakable,enhanced jigsaw}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\sloppy
+\usepackage{needspace}
+\usepackage{longtable}
+\raggedbottom
+% a heading and the table that follows it stay on the same page
+\newsavebox{\htbox}
+\newcommand{\headedtable}[2]{\par\setbox\htbox\vbox{\hsize=\linewidth #2}%
+\Needspace{\dimexpr\ht\htbox+\dp\htbox+5\baselineskip\relax}#1\par\nobreak\noindent\box\htbox\par}
+
+\newcommand{\Mpl}{M_{\text{Pl}}}
+\newcommand{\Sent}{S_{\text{ent}}}
+\newcommand{\Sbek}{S_{\text{Bek}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtcolorbox{keyresult}{colback=blue!3,colframe=blue!40!black,boxrule=0.6pt,arc=2pt}
+
+% the book has a single bibliography at the end
+\renewcommand{\bibname}{References}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[LO]{\small\itshape\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\if@mainmatter\thechapter.\ \fi #1}}{}}\makeatother
+
+
+\newcommand{\partintro}[1]{\thispagestyle{empty}\vspace*{0.18\textheight}%
+\begin{quote}\itshape #1\end{quote}\cleardoublepage}
+
+\begin{document}
+\title{\Huge Dark Geometry\\[0.6em]\LARGE Book II\\[0.4em]\large Informational Geometry\\[0.2em]Matter in the Trace}
+\author{Hugo Hertault}
+\date{2026}
+\frontmatter
+\maketitle
+\input{00_frontmatter}
+\tableofcontents
+\mainmatter
+\part{The Geometry of Information}
+\partintro{The four chapters of this part build the tools. Chapter~\ref{ch:infogeo} sets out the
+geometry of statistical states and its one uniqueness theorem. The following chapters
+bring it to quantum fields, to massive matter and to the conformal direction.}
+\input{01_chapitre1}
+\input{02_chapitre2}
+\input{03_chapitre3}
+\input{04_chapitre4}
+\part{What Matter Puts in the Trace}
+\partintro{The conformal mode reads matter through its trace. This part asks what the trace
+contains: the anomaly that no quantum field escapes, the masses of the Standard Model, and the
+way both evolve through cosmic history, in dense matter and in neutrinos.}
+\input{05_chapitre5}
+\input{06_chapitre6}
+\input{07_chapitre7}
+\input{08_chapitre8}
+\input{09_chapitre9}
+\input{10_chapitre10}
+\part{Structure}
+\partintro{The last part turns from what matter puts in the trace to what fixes the matter itself:
+the anomalies that constrain its charges, what geometry can and cannot say about its gauge
+group, the numerical relations among its masses, and the physics that could give the clock its
+potential.}
+\input{11_chapitre11}
+\input{12_chapitre12}
+\input{13_chapitre13}
+\input{14_chapitre14}
+\part{Perspectives}
+\partintro{The last part steps back. Chapter~\ref{ch:comparison} places the book among the programmes that
+connect matter to the geometry of spacetime. Chapter~\ref{ch:open} lists what is not known, and how the book
+could be wrong.}
+\input{15_chapitre15}
+\input{16_chapitre16}
+\input{92_epilogue}
+\appendix
+\input{90_appendix}
+\backmatter
+\input{99_bibliography}
+\end{document}

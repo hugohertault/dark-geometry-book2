@@ -1,0 +1,174 @@
+% =============================================================================
+% Dark Geometry — Book II — Informational Geometry
+% Chapter 14: The Clock's Potential and Particle Physics
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Conventions: units H_0 = 1 and \rho_{crit,0} = 1 in the numerics; \varphi = t.
+% Checks: derivations/b2_ch14_potential.py (all pass).
+% =============================================================================
+
+\chapter{\texorpdfstring{The Clock's Potential and Particle Physics$^\dag$}{The Clock's Potential and Particle Physics}}\label{ch:potential}
+
+\begin{flushright}\itshape
+``A potential that is a function of time is a history.\\
+The second law decides which histories are allowed.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The dark clock has one free function, its potential $V(\varphi) = V(t)$. \emph{Book Zero} found that every
+potential that fits the data has an amplitude of order the critical density and a duration of order the age
+of the universe, and that among potentials chosen in advance the axion-like form
+\begin{equation}
+\begin{aligned}
+  V(\varphi) &= V_0\Big[1+\cos\Big(\frac{\varphi}{f}+\theta\Big)\Big],\\
+  V_0 &= 0.38\,\rho_{\rm crit,0},\quad f = 0.39\,H_0^{-1},\quad \theta = -1.38,
+\end{aligned}
+  \label{eq:po-cos}
+\end{equation}
+captures most of the preference of DESI for an evolving dark energy~\cite{HertaultClock}. The closure fixes $V$
+in terms of the saturation, and moves the question to $I(t)$. The question of this chapter is the one left
+open since the beginning: what physics could give the clock its potential?
+
+The answer has two parts, both new. A concrete mechanism exists: a hidden confining gauge sector whose
+$\theta$-angle is driven by the clock produces exactly the form~\eqref{eq:po-cos}, with a confinement scale of
+$2$~meV. But the second law of saturation, in either form, forbids it: an oscillating potential must decline,
+and in a universe approaching de Sitter the law allows the potential to decline only as fast as the remaining
+dust. If the second law holds, the potential of the clock is not periodic, and the thawing of dark energy
+suggested by DESI stops, as the closure article predicted~\cite{HertaultClosure}.
+
+% -----------------------------------------------------------------------------
+\section{Potentials for a dark energy}\label{sec:po-lit}
+
+A slowly evolving dark energy needs a scalar with a mass of order $H_0\sim10^{-33}$~eV, protected against
+quantum corrections. Pseudo-Nambu--Goldstone bosons provide the protection: their potential is generated
+non-perturbatively and has the form $\Lambda^4[1+\cos(\phi/f)]$, which led Frieman, Hill, Stebbins and
+Waga~\cite{Frieman1995} to propose an ultralight axion as quintessence. The weak gravity conjecture and the
+difficulty of super-Planckian decay constants constrain such models in string theory~\cite{Arkani-Hamed2007}.
+A different line uses topological terms to make the cosmological constant a constant of integration, as in
+unimodular gravity~\cite{HenneauxTeitelboim1989}; Hammer, Jirou\v{s}ek and Vikman~\cite{HammerJirousekVikman2020}
+built an ``axionic cosmological constant'' along these lines. The dark clock belongs to the second family: its
+potential is a function of time, not of a field that rolls.
+
+% -----------------------------------------------------------------------------
+\section{\texorpdfstring{A mechanism: a hidden $\theta$-angle driven by the clock$^\dag$}{A mechanism: a hidden theta-angle driven by the clock}}\label{sec:po-hidden}
+
+Chapter~\ref{ch:anomalies} showed that a derivative coupling of the clock to a current with a gauge anomaly is
+equivalent to a $\theta$-term that grows linearly in time. For QCD this is excluded. For a hidden confining
+gauge group $G_h$, with no Standard Model charges, it is not. The coupling
+\begin{equation}
+  \mathcal L\supset \frac{\lambda\,\varphi}{32\pi^2}\,\mathrm{tr}\,G_h\tilde G_h
+  \quad\Longrightarrow\quad \theta_h(t) = \lambda t + \theta_0 ,
+\end{equation}
+together with the dilute-instanton form of the vacuum energy of $G_h$, $E(\theta_h) = \chi_h(1-\cos\theta_h)$, gives
+\begin{equation}
+  V(t) = \chi_h\big[1 - \cos(\lambda t + \theta_0)\big],
+\end{equation}
+which is~\eqref{eq:po-cos} with $V_0 = \chi_h$, $1/f = \lambda$ and $\theta = \theta_0+\pi$. The fit of \emph{Book Zero}
+translates into
+\begin{equation}
+  \chi_h^{1/4} = 1.9~{\rm meV},\qquad \lambda = 5.6\times10^{-18}~{\rm s^{-1}},\qquad 2\pi/\lambda = 36~{\rm Gyr}.
+\end{equation}
+The topological susceptibility of a confining group is of order the fourth power of its confinement scale, so
+$G_h$ confines at about a millielectronvolt. Its glueballs have masses of a few meV; the sector must have been
+colder than the photons, or never in equilibrium with them, to respect the bound on extra radiation. The coupling
+of the clock to $G_h$ exceeds the bound on its coupling to QCD (Chapter~\ref{ch:anomalies}) by more than
+$10^{21}$, which is acceptable if the clock couples to $G_h$ and not to $SU(3)$. As a mechanism this is
+economical: one gauge group, one coupling, no new field, and the form of the best potential is reproduced, not
+assumed.
+
+% -----------------------------------------------------------------------------
+\section{\texorpdfstring{The second law forbids an oscillating potential$^\dag$}{The second law forbids an oscillating potential}}\label{sec:po-second}
+
+\emph{Book One} wrote the restricted second law, $dI_{\rm clock}/dt\ge0$, as a bound on how fast the potential may
+fall:
+\begin{equation}
+  \dot V\;\ge\;-H\big[w_{\rm tot}\,\varepsilon + 4(1+w_{\rm tot})\,V\big].
+  \label{eq:po-bound}
+\end{equation}
+We integrated the background of the dark clock with the benchmark~\eqref{eq:po-cos} (age $0.947\,H_0^{-1}$, dust
+fraction $0.38$ today, potential peaking at $z\simeq0.6$). The bound is violated from $z = 0.03$ onward, during the
+whole decline of the potential that follows, until $V$ reaches its minimum at $a = 1.9$, some twelve billion years
+from now. The total law $dw_{\rm tot}/dt\le0$ is violated from $z = 0.04$. Every later period of the cosine opens a
+new window of violation (five up to $t = 12\,H_0^{-1}$).
+
+The cosine also fails in a second, independent way. Once the potential rises again after its minimum, the exchange
+$\dot\varepsilon + 3H\varepsilon = -\dot V$ drains the dust, whose density crosses zero at $a = 2.3$, eighteen billion years
+from now. From then on the dark sector is phantom, $w_{\rm dark}<-1$, which the mimetic construction
+forbids as long as the dust density is positive. A periodic potential cannot keep rising without emptying the
+dust that pays for the rise.
+
+The violation is not specific to the parameters. As the universe approaches de Sitter, $\varepsilon\to0$ and
+$1+w_{\rm tot}\simeq\varepsilon/\rho$, and~\eqref{eq:po-bound} becomes
+\begin{equation}
+  \dot V\;\ge\;-3H\varepsilon .
+  \label{eq:po-dS}
+\end{equation}
+The potential can fall only as fast as the dilution of the dust that is left, which with the exchange
+equation $\dot\varepsilon + 3H\varepsilon = -\dot V$ means that the dust can at most stay constant. A potential that falls
+by more than the remaining dust density violates the law.
+
+\begin{proposition}[No oscillating potential$^\dag$]\label{prop:po-osc}
+If the second law of saturation holds in its restricted form, the potential of the dark clock cannot oscillate
+with an amplitude larger than the dust density at late times. In particular the form~\eqref{eq:po-cos}, and any
+periodic potential reaching its minimum in a dark-energy-dominated era, is excluded, and its rise after the minimum
+makes the dust density negative; so is a hidden
+$\theta$-angle driven linearly by the clock, unless its susceptibility is far below the critical density.
+\end{proposition}
+
+\noindent
+The two results of this chapter are therefore in conflict, and the conflict is useful. Either the second law
+holds, and the clock potential is monotonic at late times, with the thawing of dark energy stopping now;
+or the potential oscillates, as the best simple fit and the hidden-sector mechanism suggest, and the second
+law is false. The data decide between them through the slope of $w_{\rm tot}$ at $z<0.3$, which DESI and the
+next surveys will measure. This sharpens the prediction of the closure article into a statement about particle
+physics.
+
+% -----------------------------------------------------------------------------
+\section{The strong CP problem}\label{sec:po-cp}
+
+The QCD axion solves the strong CP problem because it is a dynamical field that relaxes $\theta_{\rm QCD}$ to zero.
+The clock cannot play this role: its value is the time, which does not relax, and a coupling to the QCD anomaly
+would make $\theta_{\rm QCD}$ grow linearly, which Chapter~\ref{ch:anomalies} excludes below
+$\lambda\sim10^{-39}$~s$^{-1}$. The strong CP problem is untouched by the framework. A QCD axion remains possible
+alongside the clock, as a component of the dark matter in addition to the mimetic dust.
+
+% -----------------------------------------------------------------------------
+\section{Baryogenesis}\label{sec:po-baryo}
+
+Chapter~\ref{ch:anomalies} found that a derivative coupling of the clock to baryon number is unobservable today and
+biases sphalerons above the electroweak crossover, generating a baryon asymmetry $n_B/s\sim\mu/(g_*T_F)$ with
+$\mu\simeq10^{-6}$~GeV~\cite{Shen2018,CarrollShu2006}. The second law plays no role there: the radiation era has
+$I\simeq0$ and the coupling does not touch the potential. Nothing relates $\mu$ to the parameters of the potential;
+the two couplings would be independent inputs. We record the mechanism as available, with the caveats of
+Chapter~\ref{ch:anomalies}, and not as a prediction.
+
+% -----------------------------------------------------------------------------
+\section{Limits}\label{sec:po-limits}
+
+\begin{itemize}
+\item The hidden-sector mechanism uses the dilute-instanton form of $E(\theta)$; for large-$N$ gauge groups $E(\theta)$
+  is multi-branched and not periodic in the same way, which changes the shape but not the conclusion that the
+  potential falls periodically.
+\item The second-law test uses the benchmark parameters and a $\Lambda$CDM-like background with no other component;
+  the asymptotic argument~\eqref{eq:po-dS} does not depend on them.
+\item The proposition assumes the restricted second law, itself a conjecture (\emph{Book One}, Chapter~7).
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\headedtable{\section*{Summary}}{%
+{\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}p{0.46\linewidth}@{}}
+\toprule
+Result & Status \\
+\midrule
+Axion-like benchmark fits DESI ($\Delta\chi^2 = -6.7$) & \emph{Book Zero} \\
+Hidden $\theta$-angle driven by the clock gives the benchmark; $\chi_h^{1/4} = 1.9$~meV & $\dag$ mechanism \\
+Benchmark violates the second law from $z = 0.03$ to the minimum of $V$ ($a = 1.9$), and again each period & $\dag$ \\
+Benchmark drives the dust density negative at $a = 2.3$ (phantom) & $\dag$ \\
+Late de Sitter: $\dot V\ge-3H\varepsilon$; no oscillating potential & $\dag$ proposition \\
+Second law $\Leftrightarrow$ thawing stops: testable through $dw_{\rm tot}/dz$ at $z<0.3$ & $\dag$ prediction \\
+Clock cannot solve strong CP & $\dag$ \\
+Spontaneous baryogenesis available, independent of the potential & known mechanism \\
+\bottomrule
+\end{longtable}}}

@@ -1,0 +1,134 @@
+% =============================================================================
+% Dark Geometry — Book II — Informational Geometry
+% Chapter 16: Open Questions
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% =============================================================================
+
+\chapter{Open Questions}\label{ch:open}
+
+\begin{flushright}\itshape
+``The trace is narrow.\\
+What passes through it can be counted.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Each chapter ended with its limits. This chapter collects them, sorted by kind: the questions on which the
+reading of matter proposed here depends, the calculations that can be done now, the observations that will
+decide, and the structural problems that the book does not know how to attack. For each we say where it
+arises and what would count as an answer. A last section says how the book could be wrong.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+A list. It contains no result. Its purpose is to make the weak points of the book easy to find.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{The three questions that decide}\label{sec:op-decisive}
+
+\paragraph{1. Is the second law true, and in which form?} The total law $dI/dt\ge0$ is violated by the
+Standard Model itself, by $\Delta I = -0.045$ in the radiation era (Chapter~\ref{ch:history}); only the form
+restricted to the dark sector survives. That form makes the EDE bound stricter (Chapter~\ref{ch:melectron}),
+is never violated by neutrinos (Chapter~\ref{ch:neutrinos}), and forbids an oscillating potential
+(Chapter~\ref{ch:potential}). It is a conjecture. \emph{An answer would be:} a derivation of the restricted law
+from the monotonicity of a relative entropy (Chapter~\ref{ch:relent}); or a measurement of the slope of
+$w_{\rm tot}$ at $z<0.3$ that shows dark energy turning back.
+
+\paragraph{2. Reading A or reading B?} On the Hubble diamond, the growth of $I(t)$ cannot be the
+entanglement of matter on a fixed vacuum: matter adds at most $+\Omega_m/5$ where the law asks for
+$-3\Omega_m/10$ (Chapter~\ref{ch:anomaly}). Either the vacuum coefficient varies (reading~A), which needs a
+conformal mode between the metric of matter and that of gravity; or $I = 1$ and the law fixes the size of the
+equilibrium diamond, with $\Lambda$ free (reading~B), as the spectral action suggests (Chapter~\ref{ch:gauge}).
+\emph{An answer would be:} a computation of the entanglement of a diamond whose boundary moves with the clock,
+in which one of the two readings comes out; or an observable that distinguishes them, such as a dependence of
+the equilibrium scale on the matter content.
+
+\paragraph{3. The zero-point energy of a varying mass.} A mass that follows the horizon shifts the
+zero-point energy of its field by $m^4\delta/4\pi^2$, many orders above $\rho_\Lambda$, for every species heavier
+than the neutrinos (Chapters~\ref{ch:melectron} and~\ref{ch:neutrinos}). The electron coupling of the companion
+article lives with this problem without solving it. \emph{An answer would be:} a reason why the vacuum energy
+does not gravitate, or does not follow the mass, that does not also remove the effect on recombination; the
+unimodular reading of $\Lambda$ as a constant of integration is a candidate, not yet a solution.
+
+% -----------------------------------------------------------------------------
+\section{Calculations that can be done now}\label{sec:op-calc}
+
+\begin{enumerate}
+\item \emph{Fisher information of a ball.} The density of Chapter~\ref{ch:confmetric} is that of the whole
+  volume; its restriction to a ball, on the lattice, would show the boundary terms of order $1/mR$.
+\item \emph{The $l = 0$ crossover.} The trace rule of Chapter~\ref{ch:massive} is least precise for the
+  $s$-wave; a finer lattice in $mR$ would settle it.
+\item \emph{Interactions.} The weight $5/4$ and the conformal Fisher metric are established for free fields. A
+  test with a dynamically generated mass, the Gross--Neveu model in $1+1$ dimensions, would say whether the
+  weight of baryons, whose mass is anomalous, is that of free particles (Chapter~\ref{ch:smtrace}).
+\item \emph{A low-energy theorem.} The NSVZ theorems relate the zero-momentum correlators of $G^2$ to the gluon
+  condensate and its scale dependence; they are the QCD analogue of the Fisher metric of Chapter~\ref{ch:confmetric}, not yet
+  developed.
+\item \emph{The event horizon with the exact law.} Its exclusion as an equilibrium diamond
+  (Chapter~\ref{ch:anomaly}) uses the flat form; the exact law of \emph{Book One}, on the clock slice with weight
+  $5/4$, should confirm it.
+\item \emph{A fit with free neutrino mass.} The dark clock fitted to DESI~DR2 and the CMB with free $\sum m_\nu$
+  and free exchange would turn the sign of Chapter~\ref{ch:neutrinos} into a number; a Boltzmann computation would
+  give the effect of the switch-off on lensing.
+\item \emph{The potential under the second law.} A fit of the dark clock in which the restricted second law is
+  imposed as a prior would say how much of the preference of DESI for evolving dark energy survives
+  (Chapter~\ref{ch:potential}).
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Observations that will decide}\label{sec:op-obs}
+
+{\renewcommand{\arraystretch}{1.3}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
+\begin{longtable}{@{}p{0.30\linewidth}p{0.30\linewidth}p{0.32\linewidth}@{}}
+\toprule
+\textbf{Observable} & \textbf{Book's statement} & \textbf{Who will measure} \\
+\midrule
+$dw_{\rm tot}/dz$ at $z<0.3$ & thawing stops if the second law holds (Ch.~\ref{ch:potential}) & DESI DR3, Euclid,
+  Rubin supernovae \\
+$\sum m_\nu$ from cosmology & biased low in the clock; negative effective masses (Ch.~\ref{ch:neutrinos}) & DESI,
+  CMB lensing, KATRIN and Project~8 in the laboratory \\
+$m_e$ at recombination & $\delta m_e/m_e$ fixed by $H_0$, switch-off at $z = 11$--$13$ (Ch.~\ref{ch:melectron}) &
+  Simons Observatory, CMB-S4 \\
+21-cm signal of cosmic dawn & frequency shift of $2\delta$ (Ch.~\ref{ch:melectron}) & HERA, SKA \\
+Sign of the trace in neutron stars & allowed to be negative; no constraint from the law (Ch.~\ref{ch:dense}) &
+  NICER, gravitational waves from mergers \\
+Variation of constants today & none after $z\simeq12$ (Ch.~\ref{ch:melectron}) & atomic clocks, quasar absorption \\
+\bottomrule
+\end{longtable}}
+
+% -----------------------------------------------------------------------------
+\section{Structural problems}\label{sec:op-struct}
+
+\paragraph{What fixes the saturation?} The law gives $V$ in terms of $I(t)$ and says nothing of $I(t)$ itself
+beyond its bounds. The history of Chapter~\ref{ch:history} shows what matter contributes in the early universe,
+a few per cent at most; the late value of $I$, of order $0.3$, is not explained by matter.
+
+\paragraph{What gives the clock its potential?} The hidden $\theta$-angle of Chapter~\ref{ch:potential} gives the
+best simple form, and the second law forbids it. A mechanism for a monotonic potential with an amplitude of the
+critical density and a duration of the age of the universe is missing.
+
+\paragraph{The Standard Model itself.} The gauge group, the three generations, the values of the Yukawa couplings,
+the strong CP problem: the trace sees none of them (Chapters~\ref{ch:gauge} and~\ref{ch:coincidences}). The
+anomalies fix the hypercharges and permit a right-handed neutrino; they do not fix the number of generations.
+
+\paragraph{The mimetic constraint from geometry.} It appears in the quantisation of volume in noncommutative
+geometry (Chapter~\ref{ch:comparison}), where the spectral action also realises reading~B. Whether the clock of this
+series and that scalar are one object is unknown.
+
+% -----------------------------------------------------------------------------
+\section{How this book could be wrong}\label{sec:op-wrong}
+
+\begin{itemize}
+\item If the trace law fails for the Hubble diamond, Chapters~\ref{ch:history}--\ref{ch:potential} lose their
+  cosmological content; Part~I and the particle physics of Part~III remain.
+\item If the weight $5/4$ does not hold for interacting matter, the numbers of Chapters~\ref{ch:history}
+  and~\ref{ch:dense} change at order one; their conclusions, which have margins of a factor of two or more, do not.
+\item If DESI's evolving dark energy is confirmed as oscillating, or turning back down, the restricted second
+  law is false, and with it Proposition~\ref{prop:po-osc} and the EDE bound of Chapter~\ref{ch:melectron}.
+\item If the electron mass at recombination is measured equal to today's value, the coupling of
+  Chapter~\ref{ch:melectron} is excluded; the rest of the book does not depend on it.
+\item If a fifth force from the clock were detected, Chapter~\ref{ch:anomalies} would be wrong at its root: the
+  clock would be a dynamical scalar and not a constrained mode of the metric.
+\end{itemize}
