@@ -3,7 +3,7 @@
 % Chapter 6: The Standard Model in the Trace
 % Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = 1; \Theta \equiv -T^\mu{}_\mu, positive for dust (\Theta = \rho - 3p).
-% Checks: derivations/b2_ch6_sm_trace.py (all pass).
+% Checks: derivations/b2_ch6_sm_trace.py, b2_ch6_gross_neveu.py, b2_ch6_nsvz.py (all pass).
 % =============================================================================
 
 \chapter{The Standard Model in the Trace}\label{ch:smtrace}
@@ -33,7 +33,11 @@ content is the reading of these facts for the clock:
   clock could couple to the Standard Model (Section~\ref{sec:sm-couplings});
 \item the observation that the trace law cannot tell a Higgs mass from a gluonic one, and what
   this implies for the cold-matter weight of Chapter~\ref{ch:massive}
-  (Section~\ref{sec:sm-blind}).
+  (Section~\ref{sec:sm-blind});
+\item a baryon whose whole mass is dynamical, in the Gross--Neveu model at large $N$, and what it says about
+  that weight (Section~\ref{sec:sm-gn});
+\item the low-energy theorem of QCD as a statement about the information metric of Chapter~\ref{ch:confmetric}
+  (Section~\ref{sec:sm-nsvz}).
 \end{enumerate}
 
 % -----------------------------------------------------------------------------
@@ -242,16 +246,103 @@ quantum field theory, as its form suggests, baryons have $f = 5/4$ exactly as fr
 do. If it holds only for free fields, the weight of baryons could differ from that of
 electrons and of dark matter. We regard the first option as the more likely, since the rule
 uses only the one-point functions on scales much larger than a femtometre, where the
-nucleon is a point; but it is not proven, and the check (an interacting lattice model with
-a dynamically generated mass) is listed among the open tests.
+nucleon is a point; but it is not proven. Section~\ref{sec:sm-gn} tests it as far as it can be tested today, in a model
+where the whole mass of a baryon is dynamical.
 
-\paragraph{A low-energy theorem.} The information metric of Chapter~\ref{ch:confmetric} along
-the conformal direction is the integrated connected two-point function of the trace. For
-QCD a low-energy theorem of Novikov, Shifman, Vainshtein and Zakharov~\cite{NSVZ1981}
-fixes the integral of the two-point function of the gluonic trace by its vacuum value,
-$\int d^4x\,\langle\Theta(x)\Theta(0)\rangle_{\rm c}\propto 4\langle\Theta\rangle$: the
-information carried by the QCD vacuum along the conformal direction is set by its trace,
-as for free massive fields. We note the parallel and do not pursue it here.
+% -----------------------------------------------------------------------------
+\section{A baryon with a dynamical mass$^\dag$}\label{sec:sm-gn}
+
+The Gross--Neveu model~\cite{GrossNeveu1974}, $N$ massless fermions in $1+1$ dimensions with the interaction
+$\tfrac{g^2}{2}(\bar\psi\psi)^2$, is the simplest theory in which a mass appears from nothing. At large $N$ an auxiliary
+field $\sigma$ takes the expectation value $m$, fixed by the gap equation $1/g^2 = (N/\pi)\ln(\Lambda/m)$, and the scale of
+the theory is the dimensional transmutation of the coupling, as in QCD. Its baryons, found by Dashen, Hasslacher and
+Neveu~\cite{DHN1975}, bind $n = \nu N$ fermions in a dip of $\sigma$,
+\begin{equation}
+  \begin{gathered}
+  \sigma(x) = m\big[1 + y\tanh(ymx - \kappa) - y\tanh(ymx + \kappa)\big],\\
+  y = \sin\frac{\pi\nu}{2},\qquad \kappa = \tfrac12\operatorname{artanh}y,\qquad M_B = \frac{2Nm}{\pi}\,y ,
+  \end{gathered}
+  \label{eq:sm-dhn}
+\end{equation}
+and their mass is entirely a property of the interaction. At rest a baryon obeys the Laue condition
+$\int T^{11}dx = 0$, so that $\int\Theta\,dx = M_B$: the one-point functions do not distinguish it from a free particle.
+
+\paragraph{The wedge.} For a half-line the modular Hamiltonian of the vacuum is the boost generator in any quantum field
+theory~\cite{BisognanoWichmann1975}, so that a baryon at distance $x_0$ from the edge has $\Delta K = 2\pi x_0 M_B$ exactly.
+Near the edge of a large interval the baryon therefore has the weight of a free particle of the same mass.
+
+\paragraph{The interval, and where the interaction hides.} Away from the edge one needs the modular Hamiltonian of the
+interval. At $N = \infty$ the vacuum is a Slater determinant of free fermions of mass $m$, and its reduced state is Gaussian;
+this part is computable with the methods of Chapter~\ref{ch:massive}. It is not the whole answer. Measured with the
+vacuum Hamiltonian at frozen $\sigma = m$, the baryon state has the energy
+\begin{equation}
+  \begin{gathered}
+  E_{\rm frozen} = M_B + \int\frac{(\sigma - m)^2}{2g^2}\,dx
+  = M_B + \frac{N}{2\pi}\ln\frac{\Lambda}{m}\int(\sigma - m)^2\,dx ,\\
+  \int(\sigma-m)^2dx = 4ym\,(2\kappa\coth2\kappa - 1) ,
+  \end{gathered}
+  \label{eq:sm-frozen}
+\end{equation}
+an identity of the large-$N$ solution. The excess grows with the cutoff. For $\nu = 1/2$ it is $25\%$ of $M_B$ per unit of
+$\ln(\Lambda/m)$, and $170\%$ at $\Lambda/m = 10^3$. It vanishes like $\tfrac13 y^2\ln(\Lambda/m)$ for a weakly bound baryon, which
+is the free-particle limit. The wedge result shows where the correction comes from. The Gaussian part of the modular
+Hamiltonian gives $2\pi x_0E_{\rm frozen}$, so the collective part, which comes from the fluctuations of $\sigma$, must give
+$-2\pi x_0(E_{\rm frozen} - M_B)$. This part is suppressed by $1/N$ in the operator, but it acts coherently on the $N$
+flavours of the baryon and enters at the same order as the mass. The weight of a baryon is therefore not a free-field
+question even at $N = \infty$.
+
+\paragraph{What this settles.} The conjecture that baryons weigh $5/4$, as free particles do, is equivalent to a
+statement about locality: on scales large compared with $1/m$, the collective part of the modular Hamiltonian of a ball
+carries the same local weight as the fermionic part. The wedge shows that it does near the edge. In the bulk of the ball it
+needs the $1/N$ modular Hamiltonian, the Gaussian state dressed by the propagator of $\sigma$, which is a well-posed
+computation that we have not done. It cannot be replaced by a tensor-network computation in an interacting chain. The
+saturation of Chapter~\ref{ch:massive} lives in eigenvalues of the reduced state of order $e^{-2\pi mR}$, about $10^{-11}$
+at $mR = 4$, beyond the precision of such methods and within reach only of Gaussian states in multiprecision arithmetic.
+
+% -----------------------------------------------------------------------------
+\section{The low-energy theorem and the information metric$^\dag$}\label{sec:sm-nsvz}
+
+The information metric of Chapter~\ref{ch:confmetric} is the fidelity susceptibility of the vacuum along the conformal
+direction, whose generator is $\int\Theta\,d^3x$. In terms of the zero-momentum states $|n\rangle$ that $\Theta$ creates, and
+of the Euclidean two-point function, there are two natural sums:
+\begin{equation}
+  \begin{aligned}
+  \chi &\equiv \int d^4x\,\langle\Theta(x)\Theta(0)\rangle_{\rm c} = 2\sum_n\frac{|\Theta_{n0}|^2}{E_n},\\
+  \frac{F}{V} &= 2\int d^4x\,|\tau|\,\langle\Theta(x)\Theta(0)\rangle_{\rm c} = 4\sum_n\frac{|\Theta_{n0}|^2}{E_n^2} .
+  \end{aligned}
+  \label{eq:sm-chiF}
+\end{equation}
+The information metric is the first moment in Euclidean time, not the integral. For a free scalar, $\Theta = m^2\phi^2$
+and $\langle\phi^2\phi^2\rangle_{\rm c} = 2G^2$; the position-space integral gives $F/V = m^3/16\pi$, as the mode sum of
+Chapter~\ref{ch:confmetric} does, while $\chi = (m^4/4\pi^2)\ln(\Lambda/m)$ runs with the cutoff.
+
+For QCD the roles are exchanged. The low-energy theorem of Novikov, Shifman, Vainshtein and Zakharov~\cite{NSVZ1981} fixes
+the non-perturbative part of the integral by the vacuum trace,
+\begin{equation}
+  \begin{gathered}
+  \chi_{\rm np} = -4\langle\Theta\rangle = 16\,|\varepsilon_{\rm vac}|,\\
+  \varepsilon_{\rm vac} = -\frac{b}{32}\Big\langle\frac{\alpha_s}{\pi}G^2\Big\rangle \simeq -3.4\times10^{-3}~{\rm GeV}^4 ,
+  \end{gathered}
+  \label{eq:sm-nsvz}
+\end{equation}
+with $b = 9$ and the condensate $0.012~{\rm GeV}^4$~\cite{SVZ1979}. The first moment is not fixed. Without subtraction it
+diverges like $\alpha_s^2\Lambda_{\rm UV}^3$, because $G^2$ has dimension $4 > 5/2$ (the criterion of
+Chapter~\ref{ch:confmetric}). If the non-perturbative part keeps a positive spectral weight with a gap $\Delta$ in the scalar
+channel, then $1/E_n^2\le1/(E_n\Delta)$ gives
+\begin{equation}
+  \frac{F_{\rm np}}{V}\le\frac{2\chi_{\rm np}}{\Delta} = \frac{32\,|\varepsilon_{\rm vac}|}{\Delta} ,
+  \label{eq:sm-Fbound}
+\end{equation}
+with equality when a single state dominates. With the scalar glueball, $\Delta = 1.71$~GeV~\cite{Chen2006glue}, this gives
+$0.063~{\rm GeV}^3$, the density of a free scalar of mass $1.5$~GeV. With the two-pion threshold the bound loosens to
+$0.39~{\rm GeV}^3$.
+
+Two readings follow. The low-energy theorem is the exact QCD statement about the conformal direction, but it constrains
+the susceptibility, which for free fields is the quantity that is not universal. The information metric, which is
+universal for free bosons, is set in QCD by the scalar spectrum, and its infrared part is less than a millionth of the
+contribution of the weak bosons. The QCD vacuum is a poor ruler for the conformal factor, even though it carries most of
+the visible mass. The mass of the nucleon is a large one-point function of the trace. As a contribution to the information
+metric it is negligible.
 
 % -----------------------------------------------------------------------------
 \section{The hierarchy problem in the trace}\label{sec:sm-hierarchy}
@@ -284,7 +375,10 @@ to resolve either.
   the renormalisation scale through a logarithm.
 \item The trace equivalence principle of Section~\ref{sec:sm-blind} holds for one-point
   functions at large distances. Whether the cold-matter weight of baryons equals that of free
-  particles is open.
+  particles reduces, at large $N$, to the locality of the collective part of the modular Hamiltonian
+  (Section~\ref{sec:sm-gn}), which is not computed.
+\item The bound~\eqref{eq:sm-Fbound} assumes a positive spectral weight for the non-perturbative part; the
+  condensate is uncertain by a factor of two.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -300,7 +394,10 @@ Vacuum energies $10^{31}$--$10^{55}\,\rho_\Lambda$ & established (the cosmologic
 Cosmic trace today: $90\%$ vacuum, $9\%$ dark matter, $1.5\%$ gluonic, $0.15\%$ Higgs & $\dag$ (new budget) \\
 Coupling table; electron Yukawa as the least costly non-universal coupling & $\dag$ \\
 Trace law blind to the origin of a mass & $\dag$ \\
-$f = 5/4$ for baryons & $\dag$ conjecture, untested for interacting fields \\
+$f = 5/4$ for baryons & $\dag$ conjecture; exact near the edge (wedge), reduced at large $N$ to the locality of the collective modular Hamiltonian \\
+Gross--Neveu baryon: frozen-vacuum excess $\int(\sigma-m)^2/2g^2$, growing like $\ln\Lambda$ & $\dag$ \\
+Information metric is the first moment of $\langle\Theta\Theta\rangle$; NSVZ fixes the integral & $\dag$ \\
+QCD vacuum: $F_{\rm np}/V\le32|\varepsilon_{\rm vac}|/\Delta\simeq0.06~{\rm GeV}^3$ & $\dag$ estimate \\
 Saturation readings $\leftrightarrow$ attitudes to the hierarchy problem & $\dag$ (link noted) \\
 \bottomrule
 \end{longtable}}}

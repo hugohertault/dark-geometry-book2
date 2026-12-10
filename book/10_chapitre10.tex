@@ -3,7 +3,7 @@
 % Chapter 10: Neutrinos and the Clock
 % Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = 1; \omega_i = \Omega_i h^2; masses in eV.
-% Checks: derivations/b2_ch10_neutrinos.py (all pass).
+% Checks: derivations/b2_ch10_neutrinos.py, b2_ch10_numass_fit.py (all pass).
 % =============================================================================
 
 \chapter{Neutrinos and the Clock}\label{ch:neutrinos}
@@ -123,6 +123,34 @@ clear. The lock of the tensions article~\cite{HertaultTensions} keeps the absolu
 when energy is exchanged, so that lensing would follow the undiluted perturbation, which goes in the
 direction of the observed excess. This needs a Boltzmann computation and is not claimed here.
 
+\paragraph{The fit$^\dag$.} We have fitted the effective mass with DESI DR2, Pantheon+ and the Planck distance priors.
+Three degenerate Fermi--Dirac species are used, with negative effective masses defined as in Elbers et
+al.~\cite{Elbers2024}, $\rho_\nu(-|m|) = 2\rho_\nu(0) - \rho_\nu(|m|)$. The shift parameter of the microwave background is
+evaluated with the early matter density $\omega_{\rm cb}$, so that the mass enters only through the late expansion, which is
+the separation of Lynch and Knox. The dark clock is the free reconstruction of the closure article (four nodes for the
+potential and the exchange) under its one constraint: the dust density $\varepsilon = -\tfrac13\,d\rho_{\rm dark}/d\ln a$
+stays non-negative, so that dust plus potential is never phantom.
+\begin{center}
+{\renewcommand{\arraystretch}{1.2}
+\small\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $m_{\rm eff}$ (eV) & $\chi^2_{\rm min}$ & tension & $\Delta\chi^2$ \\
+ & & & with $0.059$~eV & at $0.059$~eV \\
+\midrule
+$\Lambda$CDM & $-0.10\pm0.08$ & $1417.0$ & $1.9\sigma$ & $3.8$ \\
+free dark energy & $-0.07^{+0.15}_{-0.14}$ & $1409.2$ & $0.9\sigma$ & $0.9$ \\
+dark clock & $-0.08\pm0.14$ & $1409.1$ & $1.0\sigma$ & $0.7$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+The $\Lambda$CDM line reproduces the value of Lynch and Knox without lensing, $-0.10$~eV, which validates the compressed
+likelihood. In the dark clock the constraint costs nothing ($\Delta\chi^2 = -0.06$ against the free reconstruction, which is
+sampling noise). The tension with the oscillation minimum is halved, and the minimal normal ordering costs $0.7$ in $\chi^2$
+instead of $3.8$. With $\sum m_\nu\ge0$ the dark clock gives $\sum m_\nu<0.20$~eV at $95\%$. The sign of the prediction holds,
+and the number is a factor of two in the tension. The mechanism is the degeneracy with the late expansion, as for any
+evolving dark energy. What the dark clock adds is that no phantom phase is needed. The central value stays negative, so the
+clock does not explain the deficit. It makes it insignificant.
+
 % -----------------------------------------------------------------------------
 \section{A clock coupling to neutrino masses$^\dag$}\label{sec:nu-coupling}
 
@@ -161,9 +189,8 @@ we mark it as such.
 \section{Limits}\label{sec:nu-limits}
 
 \begin{itemize}
-\item The deficit of Section~\ref{sec:nu-deficit} is estimated at the background level from published
-  effective masses; a fit of the dark clock with free neutrino mass and free exchange is needed to turn the
-  sign into a number.
+\item The fit uses distance priors for the microwave background, not its full likelihood or its lensing; the
+  table is the geometric part of the signal only.
 \item The effect on lensing is stated as a direction, not computed.
 \item The zero-point estimates use $m^4\delta/4\pi^2$ for a Dirac fermion and half of it for a Majorana one,
   up to logarithms of order one.
@@ -181,6 +208,7 @@ Neutrinos never violate the second law & $\dag$ \\
 Matter deficit carried by dust returned to a rising potential, no phantom & $\dag$ \\
 Amplitude: $1$--$2\%$ of the dust, $\Delta V\simeq5\%\,\rho_\Lambda$ at $z\sim1$ & $\dag$ estimate \\
 Inferred $\sum m_\nu$ biased low in the dark clock & $\dag$ prediction (sign) \\
+Fit: tension with $0.059$~eV from $1.9\sigma$ to $1.0\sigma$; $\sum m_\nu<0.20$~eV & $\dag$ (distance priors) \\
 Neutrino masses: the only coupling free of the zero-point obstruction & $\dag$ \\
 $\rho_\Lambda^{1/4}$ close to neutrino masses & $\ast$ \\
 \bottomrule

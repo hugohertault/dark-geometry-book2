@@ -13,7 +13,7 @@ The results are mostly limits: the saturation of the horizon stays below three p
 
 | Path | What it is |
 |---|---|
-| `Dark_Geometry_Book2.pdf` | The compiled book (6 × 9 in, colour, 159 pages) |
+| `Dark_Geometry_Book2.pdf` | The compiled book (6 × 9 in, colour, 163 pages) |
 | `book/main.tex` | LaTeX master file |
 | `book/*.tex` | Front matter, sixteen chapters in four parts, the epilogue, one appendix and the bibliography |
 | `book/derivations/` | Python scripts that check the algebra (SymPy) and redo the numbers quoted in the text; the appendix of the book lists them chapter by chapter |
