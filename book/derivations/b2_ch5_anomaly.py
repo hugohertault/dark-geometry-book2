@@ -44,6 +44,21 @@ for a_ in (0.1,0.5,1.0,10.0):
     rho_m=Om/a_**3; rho_r=Orad/a_**4; rho_L=OL; tot=rho_m+rho_r+rho_L
     w=(rho_r/3-rho_L)/tot
     print('   a=%5.1f  H R_eh = %.3f   (1-3w)(H R_eh)^2 = %.3f'%(a_,HReh(a_),(1-3*w)*HReh(a_)**2))
+# 5b. Exact treatment (Book One): diamond of a comoving ball chi on the clock slice eta0 has tips eta0 -/+ chi.
+#     Event horizon chi_eh = eta_inf - eta0: past tip after the big bang only if eta0 > eta_inf/2.
+from scipy.optimize import brentq
+eta=lambda a_: quad(lambda x: 1/(x**2*Ez(x)),0,a_,limit=200)[0]
+eta_inf=quad(lambda x: 1/(x**2*Ez(x)),0,np.inf,limit=400)[0]
+a_ex=brentq(lambda a_: 2*eta(a_)-eta_inf,1e-3,2)
+print('   eta_inf H0 = %.3f ; event-horizon diamond exists only for z < %.2f'%(eta_inf,1/a_ex-1))
+ok(abs(1/a_ex-1-1.52)<0.02,'no event-horizon diamond before z = 1.52 (past tip before the big bang)')
+aa=np.linspace(a_ex*1.001,1.0,200); Ob5=0.049
+mono=True
+for f in (1.0,1.25):
+    It=np.array([HReh(x)**2*(f*Om/x**3+4*OL)/(10*Ez(x)**2) for x in aa]); Ic=np.array([HReh(x)**2*(f*(Om-Ob5)/x**3+4*OL)/(10*Ez(x)**2) for x in aa])
+    mono&=bool(np.all(np.diff(It)<0) and np.all(np.diff(Ic)<0))
+    print('   f = %.2f: required I from %.3f (z = 1.52) to %.3f (z = 0); dark share from %.3f to %.3f'%(f,It[0],It[-1],Ic[0],Ic[-1]))
+ok(mono,'for 0 < z < 1.52 the required saturation decreases: second law violated (total and dark-sector forms, f = 1 and 5/4)')
 # 6. Sign obstruction. Hubble diamond, flat approximation, D=4.
 #    trace law: I = (1-3w)/10 ; matter + Lambda: w = -Omega_L  ->  I = 2/5 - (3/10) Omega_m
 Om_=sp.symbols('Omega_m',positive=True)

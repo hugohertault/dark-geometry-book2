@@ -19,12 +19,12 @@ quantities quoted in the corresponding chapter and marks each check \texttt{PASS
 \ref{ch:infogeo} & \texttt{b2\_ch1\_fisher.py} & Fisher--Rao metric, \v{C}encov invariance, quantum monotone metrics,
  Cram\'er--Rao floor on $I$ \\
 \ref{ch:relent} & \texttt{b2\_ch2\_relent.py} & relative entropy and the modular free energy; decomposition of $\Phi$ \\
-\ref{ch:massive} & \texttt{b2\_ch3\_trace\_weight.py}\newline\texttt{lattice\_runs/} & the excess of the modular
- energy carried by the trace, from lattice runs at $l = 4, 8, 10$ \\
-\ref{ch:confmetric} & \texttt{b2\_ch4\_conformal\_}\newline\texttt{fisher.py} & Fisher information along the conformal direction for
- scalars and fermions; Cram\'er--Rao on the scale \\
+\ref{ch:massive} & \texttt{b2\_ch3\_trace\_weight.py}\newline\texttt{b2\_ch3\_l0\_crossover.py}\newline\texttt{lattice\_runs/} & the excess of the modular
+ energy carried by the trace, from lattice runs at $l = 4, 8, 10$; the $l = 0$ crossover from thirteen runs at $ma = 0.001$ to $1$ \\
+\ref{ch:confmetric} & \texttt{b2\_ch4\_conformal\_}\newline\texttt{fisher.py}\newline\texttt{b2\_ch4\_ball\_fisher.py} & Fisher information along the conformal direction for
+ scalars and fermions; Cram\'er--Rao on the scale; the reduced state of a ball (volume and boundary terms) \\
 \ref{ch:anomaly} & \texttt{b2\_ch5\_anomaly.py} & heat-kernel coefficients, $a$ and $c$ of the Standard Model, induced
- gravity, the sign obstruction, the event horizon \\
+ gravity, the sign obstruction, the event horizon with the exact law \\
 \ref{ch:smtrace} & \texttt{b2\_ch6\_sm\_trace.py} & nucleon decomposition, vacuum energies, the cosmic trace budget,
  the coupling table \\
 \ref{ch:history} & \texttt{b2\_ch7\_history.py} & $I(T)$ from the lattice equation of state and the exact pair
@@ -39,8 +39,8 @@ quantities quoted in the corresponding chapter and marks each check \texttt{PASS
  coupling, spontaneous baryogenesis \\
 \ref{ch:gauge} & \texttt{b2\_ch12\_gauge.py} & one-loop running, shares of $a_{\rm SM}$, $\sin^2\theta_W = 3/8$ \\
 \ref{ch:coincidences} & \texttt{b2\_ch13\_masses.py} & mass relations, Koide, description-length test \\
-\ref{ch:potential} & \texttt{b2\_ch14\_potential.py} & the cosine benchmark, the second law along it, the dust
- density, the hidden sector \\
+\ref{ch:potential} & \texttt{b2\_ch14\_potential.py}\newline\texttt{b2\_ch14\_restricted\_}\newline\texttt{fit.py} & the cosine benchmark, the second law along it, the dust
+ density, the hidden sector; the restricted law on the chain of the closure article \\
 \bottomrule
 \end{longtable}}
 
@@ -48,4 +48,6 @@ quantities quoted in the corresponding chapter and marks each check \texttt{PASS
 The script of Chapter~\ref{ch:massive} reads the lattice results of the modular Hamiltonian of a ball, stored in
 \texttt{lattice\_runs/}; the runs at $l = 0$ were produced with the lattice code of \emph{Book One}
 (\texttt{b1\_ch6\_modular\_ball.py}, $260$ digits, about two minutes each). The equation of state above $10$~MeV
-in Chapter~\ref{ch:history} is the tabulation of Saikawa and Shirai, sampled in the script.
+in Chapter~\ref{ch:history} is the tabulation of Saikawa and Shirai, sampled in the script. The script
+\texttt{b2\_ch14\_restricted\_fit.py} needs the companion code of the closure article to regenerate its chain; without it, it checks
+the stored summary.

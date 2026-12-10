@@ -1,0 +1,11 @@
+{
+ "total_frac_z<=2.0": 0.46725,
+ "total_chi2min_monotone": 1410.1285701086563,
+ "total_frac_z<=3.0": 0.387375,
+ "dark_frac_z<=2.0": 0.495875,
+ "dark_chi2min_monotone": 1410.1285701086563,
+ "dark_frac_z<=3.0": 0.409375,
+ "chi2min": 1410.0856786256336,
+ "dark_median_max_rel_drop": 0.0003674767742342432,
+ "dark_violation_z_median": 0.8200000000000001
+}

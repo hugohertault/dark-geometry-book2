@@ -167,11 +167,28 @@ runs made for this chapter with the code of~\cite{HertaultMME}. Script
 \label{tab:ms-test}
 \end{table}
 
-\paragraph{What the rule does not cover.} At $l = 0$ the profile also changes with $mR$
-between the conformal and the bound forms. On the existing data this crossover is not a
-function of $m(R-r)$ alone, and the rule~\eqref{eq:ms-rule} says nothing about it; it
-describes the large-$mR$ limit. The test uses one free field. A proof would need the
-massive modular Hamiltonian in the regime $mR \gg 1$, which is not known.
+\paragraph{The crossover at $l = 0$$^\dag$.} The rule~\eqref{eq:ms-rule} describes the large-$mR$ limit. At $l = 0$
+the profile moves with $mR$ from the conformal form to the bound. To map this crossover we ran the lattice at eleven
+masses, $ma$ from $0.001$ to $1$ ($mR$ from $0.04$ to $40$), with $40$ sites and $260$ digits. Write
+$\phi(r) = (\beta_m - \beta_0)/(\beta_{\rm bound} - \beta_0)$, where $\beta_0$ is the near-massless lattice profile; subtracting
+it removes the lattice deviation of the massless profile from the conformal one, $2$ to $5$ per cent. Three facts come out.
+First, $\phi$ is not the trace fraction $m^2/E_0^2$ of the probe: at $mR = 2$ it is already $0.3$ to $0.7$, where the
+trace fraction is $0.04$. Second, at fixed mass $\phi$ \emph{increases} towards the edge, so the crossover is not a function of
+$m(R-r)$. The edge is where the ball looks like a Rindler wedge, whose modular Hamiltonian is the boost for every
+mass~\cite{BisognanoWichmann1975}; the bound is reached there first. Third, for $2\le mR\le8$ the data are described within
+$0.06$ by one parameter,
+\begin{equation}
+  \phi(r) \simeq 1 - \exp\!\Big[-c\,\frac{mR^2}{R-r}\Big],\qquad c = 0.16 ,
+  \label{eq:ms-crossover}
+\end{equation}
+so that at the centre $\phi$ reaches $0.5$ at $mR\simeq4$ and $0.9$ at $mR\simeq14$. Above $ma\simeq0.3$ the Compton
+wavelength approaches the lattice spacing and $\phi$ falls again near the edge, a lattice effect. Form~\eqref{eq:ms-crossover}
+is a fit, not a derivation; a proof would need the massive modular Hamiltonian of a ball, which is not known. Script
+\texttt{b2\_ch3\_l0\_crossover.py}, data in \texttt{lattice\_runs/l0\_crossover.json}.
+
+\paragraph{What the rule does not cover.} The test uses one free field, and the rule~\eqref{eq:ms-rule} is a statement
+about the limit $mR\gg1$, which~\eqref{eq:ms-crossover} says is reached in the bulk of the ball only for $mR\gtrsim15$. For
+the Hubble diamond and any massive species of the Standard Model, $mR > 10^{30}$.
 
 \paragraph{Consequence: the factor for any equation of state.} For a uniform gas with
 equation of state $w$, $-T^\mu{}_\mu = (1-3w)\rho$, and the uniform moments
@@ -248,8 +265,9 @@ and de~Sitter space; the factor $5/4$ \cite{HertaultMME}.\\
 \textbf{New$^\dag$} & the excess over the conformal weight is carried by the trace, with
 weight $(R-r)^2/2R$ (rule~\eqref{eq:ms-rule}), tested on the angular-momentum dependence
 of the lattice profiles; the factor $f(w) = 1 + (1-3w)/D$; the neutrinos become cold in
-the modular sense at $z \simeq 90$.\\
+the modular sense at $z \simeq 90$; the $l = 0$ crossover, reached first at the edge,
+$\phi\simeq1-\exp[-0.16\,mR^2/(R-r)]$ (lattice fit).\\
 \textbf{Coincidence$^\ast$} & $(D+1)/D$ equals the small-ball factor at $\Delta = D$.\\
-\textbf{Open} & the crossover in $mR$ at $l = 0$; a proof of the saturation.\\
+\textbf{Open} & a derivation of the crossover~\eqref{eq:ms-crossover}; a proof of the saturation.\\
 \bottomrule
 \end{tabular}}
