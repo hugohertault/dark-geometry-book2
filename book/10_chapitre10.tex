@@ -3,7 +3,7 @@
 % Chapter 10: Neutrinos and the Clock
 % Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = 1; \omega_i = \Omega_i h^2; masses in eV.
-% Checks: derivations/b2_ch10_neutrinos.py, b2_ch10_numass_fit.py (all pass).
+% Checks: derivations/b2_ch10_neutrinos.py, b2_ch10_numass_fit.py, b2_ch10_numass_class.py, b2_ch10_numass_sat.py (all pass).
 % =============================================================================
 
 \chapter{Neutrinos and the Clock}\label{ch:neutrinos}
@@ -30,7 +30,8 @@ few percent of the dark energy (Section~\ref{sec:nu-deficit}); and the neutrino 
 one in the Standard Model where a coupling to the clock does not run into the zero-point obstruction
 of Chapter~\ref{ch:melectron} (Section~\ref{sec:nu-coupling}). A fit with a free neutrino mass turns the
 first observation into a number: the tension with the oscillation minimum falls from $1.9\sigma$ to about $1\sigma$, with the
-distance priors and with the full spectra and lensing alike.
+distance priors and with the full spectra and lensing alike. A last section lets the neutrino mass follow the saturation
+(Section~\ref{sec:nu-sat}): the tension falls below $1\sigma$, and the cosmological sum becomes a fraction of the laboratory one.
 
 % -----------------------------------------------------------------------------
 \section{The neutrino mass, 2026}\label{sec:nu-lit}
@@ -214,6 +215,51 @@ dark-energy scale to the neutrino masses is a numerical fact with no explanation
 we mark it as such.
 
 % -----------------------------------------------------------------------------
+\section{A neutrino mass that follows the saturation$^\dag$}\label{sec:nu-sat}
+
+The electron coupling of Chapter~\ref{ch:melectron} ties a mass to the saturation through $X = \max(0,1-10I)$, which
+vanishes after $z\simeq12$. For neutrinos the natural question is the opposite one: a mass that grows with the saturation,
+\begin{equation}
+  m_\nu(t) = m_{\nu0}\,\frac{I(t)}{I_0} ,
+  \label{eq:nu-sat}
+\end{equation}
+so that the mass measured in the laboratory today is $m_{\nu0}$ and the mass at redshift $z$ is smaller by $I(z)/I_0$: $0.71$ at
+$z = 0.5$, $0.54$ at $z = 1$, $0.40$ at $z = 2$, $0.25$ at recombination. Three features make this coupling specific to the clock.
+The neutrinos exchange energy with the clock through their trace,
+$\dot\rho_\nu + 3H(\rho_\nu + p_\nu) = (\dot m_\nu/m_\nu)(\rho_\nu - 3p_\nu)$, which is the only channel the clock has
+(Chapter~\ref{ch:smtrace}). The mass follows a homogeneous quantity, not a field gradient, so there is no fifth force and none of
+the clumping instabilities of mass-varying neutrinos~\cite{FardonNelsonWeiner2004,AmendolaBaldiWetterich2008}
+(Chapter~\ref{ch:anomalies}). And the function is fixed: no shape is chosen.
+
+\paragraph{The fit.} With the distance-prior likelihood of Section~\ref{sec:nu-deficit}, three Fermi--Dirac species whose mass follows
+$I(a)$ adiabatically, and $m_{\nu0}$ free (extended to negative values as before):
+\begin{center}
+{\renewcommand{\arraystretch}{1.2}
+\small\begin{tabular}{@{}lcc@{}}
+\toprule
+ & tension with $0.059$~eV & $\Delta\chi^2$ at $0.059$~eV \\
+\midrule
+$\Lambda$CDM, constant masses & $1.9\sigma$ & $3.8$ \\
+$\Lambda$CDM, masses following $I$ & $1.2\sigma$ & $1.1$ \\
+dark clock, masses following $I$ & $0.7\sigma$ & $0.6$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+The coupling alone removes most of the neutrino tension of $\Lambda$CDM, and with the evolving potential it disappears.
+
+\paragraph{The prediction.} Cosmology measures the mass at $z\simeq1$--$2$, between one third and one half of today's. A
+cosmological sum below the oscillation minimum, impossible for constant masses, is then expected: for the minimal normal ordering
+the cosmological value would be about $0.025$--$0.03$~eV. The test is the comparison of two numbers that will both improve in the
+next decade: the cosmological sum, which DESI with CMB-S4 will measure to about $0.02$~eV, and the laboratory scale from Project~8
+and neutrinoless double-beta decay. A laboratory mass above the cosmological bound would support the coupling; a cosmological sum
+at or above $0.059$~eV would exclude it.
+
+\paragraph{The price.} The change of mass since $z\simeq2$ is of order one, and the table of Section~\ref{sec:nu-coupling} gives a
+change of zero-point energy of about $3\times10^3\,\rho_\Lambda$. This is twenty-eight orders of magnitude milder than for the
+electron, but it is not small. The coupling~\eqref{eq:nu-sat} has the status of the electron coupling of the tensions article: it is
+phenomenological, and it needs the zero-point energy of a varying mass to be decoupled from gravity (Chapter~\ref{ch:melectron}).
+
+% -----------------------------------------------------------------------------
 \section{Limits}\label{sec:nu-limits}
 
 \begin{itemize}
@@ -221,6 +267,8 @@ we mark it as such.
   dark sector with PPF, not with the locked mimetic dust; the $w_0w_a$ family is narrower than the four-node reconstruction of
   the distance-prior fit.
 \item The effect on lensing is stated as a direction, not computed.
+\item The coupling~\eqref{eq:nu-sat} is fitted at the background level only, and it shares the zero-point problem of the electron
+  coupling, at the level of $3\times10^3\,\rho_\Lambda$.
 \item The zero-point estimates use $m^4\delta/4\pi^2$ for a Dirac fermion and half of it for a Majorana one,
   up to logarithms of order one.
 \end{itemize}
@@ -239,6 +287,7 @@ Amplitude: $1$--$2\%$ of the dust, $\Delta V\simeq5\%\,\rho_\Lambda$ at $z\sim1$
 Inferred $\sum m_\nu$ biased low in the dark clock & $\dag$ prediction (sign) \\
 Fit: tension with $0.059$~eV from $1.9\sigma$ to $1.0\sigma$ (distance priors), $1.1\sigma$ with CMB spectra and lensing; $\sum m_\nu<0.11$~eV & $\dag$ \\
 Neutrino masses: the only coupling free of the zero-point obstruction & $\dag$ \\
+Masses following $I$: tension $1.9\sigma\to0.7\sigma$; cosmological sum $0.4$--$0.5$ of the laboratory one & $\dag$ (phenomenological) \\
 $\rho_\Lambda^{1/4}$ close to neutrino masses & $\ast$ \\
 \bottomrule
 \end{longtable}}}

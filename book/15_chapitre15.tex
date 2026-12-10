@@ -16,8 +16,8 @@ and to vary with the cosmos. This book asks it only for its trace.''
 \noindent
 Several programmes connect matter to the geometry of spacetime in ways that this book has met: gravity
 induced by quantum fields, the equilibrium of entanglement, scale invariance and the dilaton, coupled
-dark energy and varying constants, noncommutative geometry, and axion quintessence with its swampland
-constraints. This chapter says for each what the book takes from it, where it parts from it, and what the
+dark energy and varying constants, noncommutative geometry, axion quintessence with its swampland
+constraints, and quantum cosmology with a dust clock. This chapter says for each what the book takes from it, where it parts from it, and what the
 comparison teaches. It begins with the reference point, the Standard Model with $\Lambda$CDM.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
@@ -138,6 +138,41 @@ kind: if the second law of saturation holds, a periodic potential is forbidden, 
 the remaining dust permits, and its rise would make the dust negative. The swampland conjectures push dark energy
 to evolve; the second law forbids it to oscillate back. The two are compatible only for a potential that rises,
 or falls monotonically and slowly, which is what the closure predicts for the future.
+
+% -----------------------------------------------------------------------------
+\section{Quantum cosmology and the problem of time}\label{sec:cmp-time}
+
+In canonical quantum gravity the Hamiltonian is a constraint, $\hat H\Psi = 0$, and the wave function of the universe does not
+evolve: this is the problem of time. A dust whose particles carry clocks solves it. Brown and Kucha\v{r}~\cite{BrownKuchar1995}
+showed that the dust momentum enters the constraint linearly, so that the Wheeler--DeWitt equation becomes a Schr\"odinger
+equation in dust time, and Husain and Paw{\l}owski~\cite{HusainPawlowski2012} built on it a physical Hamiltonian for quantum gravity.
+The unimodular theory does the same with $\Lambda$ as the conjugate of a cosmic time~\cite{Unruh1989,HenneauxTeitelboim1989}.
+
+The dark clock is such a dust, with one addition: a potential. In a flat universe the constraint reads
+$-\tfrac{2\pi G}{3}p_a^2/a + p_\varphi + a^3V(\varphi) = 0$. Hamilton's equations give $\dot\varphi = 1$, the Friedmann equation with
+$\varepsilon = p_\varphi/a^3$, and $\dot p_\varphi = -a^3V'$, which is the exchange law $\dot\varepsilon + 3H\varepsilon = -\dot V$. After
+quantisation,
+\begin{equation}
+  i\,\frac{\partial\Psi}{\partial t} = \hat h(t)\,\Psi,\qquad \hat h(t) = \frac{2\pi G}{3}\,\hat p_a\frac{1}{a}\hat p_a - a^3V(t) ,
+  \label{eq:cmp-schr}
+\end{equation}
+a Schr\"odinger equation for the universe in which the clock is the time and the amount of dust, $\varepsilon a^3$, is the energy.
+Three statements follow, which we mark $^\dag$ as far as they concern the dark clock.
+\begin{itemize}
+\item \emph{The exchange law is exact in the quantum theory.} For any state, $d\langle\hat h\rangle/dt = \langle\partial_t\hat h\rangle =
+  -\langle a^3\rangle\,\dot V$: the energy of a time-dependent Hamiltonian changes by the expectation of its time derivative, and
+  this is the exchange of dust and potential. The script checks it on a wave packet to $10^{-4}$.
+\item \emph{A universe with a definite amount of dark matter is a stationary state} of~\eqref{eq:cmp-schr} when $V$ is constant, and
+  the amount of dust and the age of the universe are conjugate, as $\Lambda$ and unimodular time are. The uncertainty relation is
+  far from any observable consequence.
+\item \emph{The trace law is a law for expectation values.} The closure fixes $V(t)$ through $\langle\rho\rangle$ and
+  $\langle\varepsilon\rangle$, which makes~\eqref{eq:cmp-schr} formally non-linear. The Cram\'er--Rao floor of
+  Chapter~\ref{ch:infogeo} bounds the size of the non-linearity by $\sqrt{I/S_{\rm BH}}\simeq4\times10^{-62}$ today: the law is
+  thermodynamic, as that chapter concluded, and it does not disturb quantum mechanics.
+\end{itemize}
+For atoms and particles nothing changes. The clock couples to matter only through the trace, whose effect on laboratory time scales is
+far below any bound, so the Schr\"odinger equation of the laboratory is untouched. The dark clock gives
+quantum cosmology a time. It does not modify quantum mechanics.
 
 % -----------------------------------------------------------------------------
 \section{What is specific to this book}\label{sec:cmp-specific}
