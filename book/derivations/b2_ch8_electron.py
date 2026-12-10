@@ -6,12 +6,19 @@ Omh2=0.1430; Obh2=0.0224
 Om=Omh2/h**2; Ob=Obh2/h**2; Oc=Om-Ob
 # 1. X = max(0, 3 w_tot) = max(0, 1 - 10 I): the coupling switches off when I reaches its matter-era value 1/10
 w=np.linspace(-1,1/3,7); ok(np.allclose(np.maximum(0,3*w),np.maximum(0,1-10*(1-3*w)/10)),'X = max(0, 1 - 10 I)')
-# 2. switch-off redshift: rho_rad/3 = rho_Lambda  (massive non-relativistic neutrinos only add to the denominator)
-def zoff(nmassless):
-    Or=(Ogh2+nmassless*Onu1)/h**2; OL=1-Om-Or
-    return (3*OL/Or)**0.25-1
-for n in (3,1,0): print('   %d massless neutrinos: z_off = %.2f'%(n,zoff(n)))
-ok(abs(zoff(3)-11.3)<0.15,'z_off = 11.3 with three massless neutrinos (as in the article)')
+# 2. switch-off redshift: w_tot = 0 <=> p_gamma + p_nu = rho_Lambda (dust has no pressure). Fermi-Dirac neutrinos,
+#    parameters h = 0.68, Omega_Lambda = 0.69 as in the tensions article (z_off = 11.3 for massless neutrinos).
+from scipy.optimize import brentq
+hT,OLT=0.68,0.69; T0=2.7255*8.617333e-5; Tnu0=T0*(4/11)**(1/3)*(3.044/3)**0.25; rhoL=OLT*8.0992e-11*hT**2
+xq=np.linspace(1e-6,40,40001); dxq=xq[1]-xq[0]; occ=1/(np.exp(xq)+1)
+def p_nu(m,z):
+    T=Tnu0*(1+z); q=xq*T; return np.sum(q**4/(3*np.sqrt(q**2+m**2))*occ)*dxq*T/np.pi**2
+def zoff_fd(ms): return brentq(lambda z: (np.pi**2/45)*(T0*(1+z))**4+sum(p_nu(m,z) for m in ms)-rhoL,5,40)
+NO0=[0,np.sqrt(7.42e-5),np.sqrt(2.515e-3)]; IO0=[0,np.sqrt(2.498e-3-7.42e-5),np.sqrt(2.498e-3)]
+zz={k:zoff_fd(v) for k,v in {'massless':[0,0,0],'one 0.06 eV':[0,0,0.06],'NO m1=0':NO0,'IO m3=0':IO0,'degenerate 0.3 eV':[0.1]*3}.items()}
+for k,v in zz.items(): print('   z_off (%s) = %.2f'%(k,v))
+print('   non-relativistic limit: %.2f'%((3*OLT/(2.47e-5/hT**2))**0.25-1))
+ok(abs(zz['massless']-11.3)<0.05 and abs(zz['degenerate 0.3 eV']-12.8)<0.05 and abs(zz['NO m1=0']-11.8)<0.05,'z_off = 11.3 (massless), 11.8 (NO, m1 = 0), 12.8 (sum 0.3 eV)')
 # 3. profile delta/delta* = (X/X*)^(1/2), with 3 massless neutrinos, matter + radiation + Lambda
 Or=(Ogh2+3*Onu1)/h**2; OL=1-Om-Or
 def X(z):
