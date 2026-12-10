@@ -26,16 +26,24 @@ ok(abs(sl/(m**4/(4*np.pi**2))-1)<1e-2,'free scalar: chi = int <Theta Theta> runs
 Fa=lambda a: quad(lambda r: r**4*r**-8*np.exp(-r),a,np.inf,limit=400)[0]
 ex=np.log(Fa(1e-3)/Fa(2e-3))/np.log(2)
 ok(abs(ex-3)<0.01,'Delta = 4 (G^2): the unsubtracted F grows like a^-%.3f, i.e. Lambda_UV^3; Delta = 2 (phi^2) converges'%ex)
-# (3)-(4) numbers
-print('\nQCD estimate (GeV units)')
-rows=[]
-for lab,b,G2 in (('QCD, n_f=3, SVZ condensate',9,0.012),('QCD, n_f=3, condensate x2',9,0.024),('pure Yang-Mills, same condensate',11,0.012)):
-    eps=b/32*G2; chi_np=16*eps
-    for gl,D in (('0++ glueball 1.71 GeV',1.71),('pi pi threshold 0.28 GeV',0.28)):
-        Fb=2*chi_np/D; rows.append((lab,gl,eps,chi_np,Fb))
-        print('  %-34s %-26s |eps| = %.2e GeV^4  chi_np = %.3f GeV^4  F_np <= %.3f GeV^3  (m_equiv = %.2f GeV)'%(lab,gl,eps,chi_np,Fb,(16*np.pi*Fb)**(1/3)))
-eps=9/32*0.012; Fg=32*eps/1.71
-ok(abs(eps-3.4e-3)<1e-4,'eps_vac = -(9/32)(0.012 GeV^4) = -3.4e-3 GeV^4 = -(0.24 GeV)^4')
-ok(0.05<Fg<0.08,'one-glueball saturation: F_np = 32|eps|/M_G = %.3f GeV^3, the density of a free scalar of mass %.2f GeV'%(Fg,(16*np.pi*Fg)**(1/3)))
+# (3)-(5) pure Yang-Mills with lattice input, in units of r0 (independent of the scale setting)
+# Meyer (2008, arXiv:0808.3151): <0|theta|0++> = s, s r0^3 = 11.6(1.1), M_S r0 = 3.958(47); theta = (beta/2g) F F, relativistic norm.
+# Bali, Bauer, Pineda (2014, arXiv:1403.6477): <O_G> = 3.18(29) r0^-4 ~ <(alpha_s/pi) G^2>, renormalon ambiguity of the same size.
+sr,Mr,G=11.6,3.958,3.18; dsr,dG=1.1,0.29
+chi_G=sr**2/Mr**2            # one-state term of chi = 2 sum |Theta_n0|^2/E_n : s^2/(2M) * 2/M
+F_G=2*sr**2/Mr**3            # one-state term of F = 4 sum |Theta_n0|^2/E_n^2 : 4 s^2/(2M)/M^2
+chi_np=16*11/32*G            # NSVZ, b = 11 (pure Yang-Mills)
+F_up=2*chi_np/Mr             # positivity, gap = M_S
+r0=0.1973/0.5                # GeV, r0 = 0.5 fm
+print('\npure Yang-Mills (lattice):  chi_G r0^4 = %.2f   chi_np r0^4 = %.2f   ratio = %.2f'%(chi_G,chi_np,chi_G/chi_np))
+print('   F_G r0^3 = %.2f  ->  %.3f GeV^3 ;  positivity bound 2 chi_np/M r0^3 = %.2f -> %.3f GeV^3'%(F_G,F_G*r0**3,F_up,F_up*r0**3))
+print('   M_S = %.2f GeV ; equivalent free-scalar mass for F_G: %.2f GeV'%(Mr*r0,(16*np.pi*F_G*r0**3)**(1/3)))
+err=chi_G/chi_np*np.hypot(2*dsr/sr,dG/G)
+ok(0.3<chi_G/chi_np<0.8,'the ground-state glueball carries %.0f%% (+-%.0f%%) of the NSVZ sum: positivity is consistent with the lattice'%(100*chi_G/chi_np,100*err))
+ok(F_G<F_up,'lattice bracket: F_G <= F_IR <= 2 chi_np/M_S, i.e. %.2f <= F r0^3 <= %.2f'%(F_G,F_up))
+ok(abs(F_G*r0**3-0.27)<0.02,'F_G = 2 s^2/M^3 = %.2f GeV^3 (r0 = 0.5 fm)'%(F_G*r0**3))
 Fbos=(6*80.37**3+3*91.19**3+125.2**3)/(16*np.pi)
-print('  electroweak bosons (Chapter 4): F/V = %.2e GeV^3 ; ratio to the QCD estimate %.1e'%(Fbos,Fbos/Fg))
+print('   electroweak bosons (Chapter 4): F/V = %.2e GeV^3 ; ratio to F_G %.1e'%(Fbos,Fbos/(F_G*r0**3)))
+# the SVZ phenomenological condensate (QCD with quarks) for comparison
+eps=9/32*0.012; print('   QCD, SVZ condensate 0.012 GeV^4, b = 9: |eps| = %.2e GeV^4 (the value quoted in the text)'%eps)
+ok(abs(eps-3.4e-3)<1e-4,'eps_vac = -(9/32)(0.012 GeV^4) = -3.4e-3 GeV^4')

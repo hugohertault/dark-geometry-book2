@@ -25,16 +25,16 @@ quantities quoted in the corresponding chapter and marks each check \texttt{PASS
  scalars and fermions; Cram\'er--Rao on the scale; the reduced state of a ball (volume and boundary terms) \\
 \ref{ch:anomaly} & \texttt{b2\_ch5\_anomaly.py} & heat-kernel coefficients, $a$ and $c$ of the Standard Model, induced
  gravity, the sign obstruction, the event horizon with the exact law \\
-\ref{ch:smtrace} & \texttt{b2\_ch6\_sm\_trace.py}\newline\texttt{b2\_ch6\_gross\_neveu.py}\newline\texttt{b2\_ch6\_nsvz.py} & nucleon decomposition, vacuum energies, the cosmic trace budget,
- the coupling table; the Gross--Neveu baryon; the information metric and the low-energy theorem \\
+\ref{ch:smtrace} & \texttt{b2\_ch6\_sm\_trace.py}\newline\texttt{b2\_ch6\_gross\_neveu.py}\newline\texttt{b2\_ch6\_gn\_lattice.py}\newline\texttt{b2\_ch6\_nsvz.py} & nucleon decomposition, vacuum energies, the cosmic trace budget,
+ the coupling table; the Gross--Neveu baryon, analytic and on a lattice in multiprecision; the information metric, the low-energy theorem and the glueball \\
 \ref{ch:history} & \texttt{b2\_ch7\_history.py} & $I(T)$ from the lattice equation of state and the exact pair
  threshold; failure of the total second law \\
 \ref{ch:melectron} & \texttt{b2\_ch8\_electron.py} & the switch-off, the EDE bound under the restricted law,
  dependence on neutrino masses \\
 \ref{ch:dense} & \texttt{b2\_ch9\_dense.py} & TOV with SLy and stiff variants; $I_{\rm req}$ around stars; Buchdahl
  bound \\
-\ref{ch:neutrinos} & \texttt{b2\_ch10\_neutrinos.py}\newline\texttt{b2\_ch10\_numass\_fit.py} & second law with massive neutrinos, matter deficit, zero-point
- estimates; the fit with a free neutrino mass \\
+\ref{ch:neutrinos} & \texttt{b2\_ch10\_neutrinos.py}\newline\texttt{b2\_ch10\_numass\_fit.py}\newline\texttt{b2\_ch10\_numass\_}\newline\texttt{class.py} & second law with massive neutrinos, matter deficit, zero-point
+ estimates; the fit with a free neutrino mass, with distance priors and with CLASS, Planck \texttt{plik-lite}, PR4 lensing \\
 \ref{ch:anomalies} & \texttt{b2\_ch11\_anomalies.py} & anomaly cancellation, couplings of the clock, bound on the QCD
  coupling, spontaneous baryogenesis \\
 \ref{ch:gauge} & \texttt{b2\_ch12\_gauge.py} & one-loop running, shares of $a_{\rm SM}$, $\sin^2\theta_W = 3/8$ \\
@@ -50,4 +50,5 @@ The script of Chapter~\ref{ch:massive} reads the lattice results of the modular 
 (\texttt{b1\_ch6\_modular\_ball.py}, $260$ digits, about two minutes each). The equation of state above $10$~MeV
 in Chapter~\ref{ch:history} is the tabulation of Saikawa and Shirai, sampled in the script. The script
 \texttt{b2\_ch14\_restricted\_fit.py} needs the companion code of the closure article to regenerate its chain; without it, it checks
-the stored summary; so does \texttt{b2\_ch10\_numass\_fit.py}.
+the stored summary; so do \texttt{b2\_ch10\_numass\_fit.py} and \texttt{b2\_ch10\_numass\_class.py}, which needs in addition the
+tensions repository, a CLASS build and the Planck \texttt{plik-lite} and PR4 lensing data (its \texttt{setup/setup.sh}).

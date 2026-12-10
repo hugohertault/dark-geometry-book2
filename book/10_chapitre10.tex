@@ -29,7 +29,8 @@ late matter has a natural carrier, the dust destroyed by a rising potential, wit
 few percent of the dark energy (Section~\ref{sec:nu-deficit}); and the neutrino sector is the only
 one in the Standard Model where a coupling to the clock does not run into the zero-point obstruction
 of Chapter~\ref{ch:melectron} (Section~\ref{sec:nu-coupling}). A fit with a free neutrino mass turns the
-first observation into a number: the tension with the oscillation minimum falls from $1.9\sigma$ to $1.0\sigma$.
+first observation into a number: the tension with the oscillation minimum falls from $1.9\sigma$ to about $1\sigma$, with the
+distance priors and with the full spectra and lensing alike.
 
 % -----------------------------------------------------------------------------
 \section{The neutrino mass, 2026}\label{sec:nu-lit}
@@ -152,6 +153,32 @@ and the number is a factor of two in the tension. The mechanism is the degenerac
 evolving dark energy. What the dark clock adds is that no phantom phase is needed. The central value stays negative, so the
 clock does not explain the deficit. It makes it insignificant.
 
+\paragraph{With the full microwave background$^\dag$.} The distance priors carry only the geometry of the microwave background.
+We repeated the fit with a Boltzmann code (CLASS), the Planck 2018 high-$\ell$ likelihood in its \texttt{plik-lite} form with the
+low-$\ell$ temperature bins and a prior on $\tau$, the Planck PR4 lensing likelihood, DESI DR2 and Pantheon+, using the
+pipeline of the tensions article~\cite{HertaultTensions}. Three degenerate species are used, with $\sum m_\nu\ge0$, since a Boltzmann
+code cannot take a negative mass. The evolving potential is described by $w_0w_a$ with the PPF treatment of perturbations,
+and the dark clock by the same family restricted to histories where dust plus potential is never phantom. The $\chi^2$ is
+emulated on about $700$ to $1100$ CLASS evaluations and the posterior is checked by importance sampling on $120$ exact points
+(residual $0.07$ in $\chi^2$ for $\Lambda$CDM, $0.6$ for the dark clock).
+\begin{center}
+{\renewcommand{\arraystretch}{1.2}
+\small\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\sum m_\nu$ ($95\%$) & $\Delta\chi^2$ at $0.059$~eV & $\chi^2_{\rm min}-\chi^2_{\Lambda{\rm CDM}}$ \\
+\midrule
+$\Lambda$CDM & $<0.068$~eV & $3.8$ & $0$ \\
+dark clock & $<0.11$~eV & $1.2$ & $-7.2$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+The $\Lambda$CDM bound reproduces that of DESI, $0.064$~eV. The minimal normal ordering costs $3.8$ in $\Lambda$CDM, a tension of
+$2.0\sigma$, and $1.2$ in the dark clock, $1.1\sigma$: the result of the distance priors, $1.9\sigma$ to $1.0\sigma$, survives the full
+spectra and the lensing. The constraint that the dark sector is never phantom costs nothing, because the matter density keeps
+the total dark density decreasing for every history the data allow. With the lensing included, the clustering part of the
+signal does not undo the relaxation; how the locked dust perturbation of the tensions article would change it needs the
+mimetic perturbations in CLASS, which are not used here.
+
 % -----------------------------------------------------------------------------
 \section{A clock coupling to neutrino masses$^\dag$}\label{sec:nu-coupling}
 
@@ -190,8 +217,9 @@ we mark it as such.
 \section{Limits}\label{sec:nu-limits}
 
 \begin{itemize}
-\item The fit uses distance priors for the microwave background, not its full likelihood or its lensing; the
-  table is the geometric part of the signal only.
+\item The full fit uses \texttt{plik-lite}, not the complete Planck likelihood, and treats the perturbations of the
+  dark sector with PPF, not with the locked mimetic dust; the $w_0w_a$ family is narrower than the four-node reconstruction of
+  the distance-prior fit.
 \item The effect on lensing is stated as a direction, not computed.
 \item The zero-point estimates use $m^4\delta/4\pi^2$ for a Dirac fermion and half of it for a Majorana one,
   up to logarithms of order one.
@@ -209,7 +237,7 @@ Neutrinos never violate the second law & $\dag$ \\
 Matter deficit carried by dust returned to a rising potential, no phantom & $\dag$ \\
 Amplitude: $1$--$2\%$ of the dust, $\Delta V\simeq5\%\,\rho_\Lambda$ at $z\sim1$ & $\dag$ estimate \\
 Inferred $\sum m_\nu$ biased low in the dark clock & $\dag$ prediction (sign) \\
-Fit: tension with $0.059$~eV from $1.9\sigma$ to $1.0\sigma$; $\sum m_\nu<0.20$~eV & $\dag$ (distance priors) \\
+Fit: tension with $0.059$~eV from $1.9\sigma$ to $1.0\sigma$ (distance priors), $1.1\sigma$ with CMB spectra and lensing; $\sum m_\nu<0.11$~eV & $\dag$ \\
 Neutrino masses: the only coupling free of the zero-point obstruction & $\dag$ \\
 $\rho_\Lambda^{1/4}$ close to neutrino masses & $\ast$ \\
 \bottomrule

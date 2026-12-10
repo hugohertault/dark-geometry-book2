@@ -3,7 +3,7 @@
 % Chapter 6: The Standard Model in the Trace
 % Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = 1; \Theta \equiv -T^\mu{}_\mu, positive for dust (\Theta = \rho - 3p).
-% Checks: derivations/b2_ch6_sm_trace.py, b2_ch6_gross_neveu.py, b2_ch6_nsvz.py (all pass).
+% Checks: derivations/b2_ch6_sm_trace.py, b2_ch6_gross_neveu.py, b2_ch6_gn_lattice.py, b2_ch6_nsvz.py (all pass).
 % =============================================================================
 
 \chapter{The Standard Model in the Trace}\label{ch:smtrace}
@@ -291,13 +291,34 @@ $-2\pi x_0(E_{\rm frozen} - M_B)$. This part is suppressed by $1/N$ in the opera
 flavours of the baryon and enters at the same order as the mass. The weight of a baryon is therefore not a free-field
 question even at $N = \infty$.
 
-\paragraph{What this settles.} The conjecture that baryons weigh $5/4$, as free particles do, is equivalent to a
-statement about locality: on scales large compared with $1/m$, the collective part of the modular Hamiltonian of a ball
-carries the same local weight as the fermionic part. The wedge shows that it does near the edge. In the bulk of the ball it
-needs the $1/N$ modular Hamiltonian, the Gaussian state dressed by the propagator of $\sigma$, which is a well-posed
-computation that we have not done. It cannot be replaced by a tensor-network computation in an interacting chain. The
-saturation of Chapter~\ref{ch:massive} lives in eigenvalues of the reduced state of order $e^{-2\pi mR}$, about $10^{-11}$
-at $mR = 4$, beyond the precision of such methods and within reach only of Gaussian states in multiprecision arithmetic.
+\paragraph{The Gaussian part on the lattice.} At $N = \infty$ the Gaussian part can be computed exactly. We put the theory on a
+staggered lattice, take an interval of $2R$ sites in the vacuum of mass $m$, and compute its entanglement Hamiltonian
+$h = \ln[(1-C_A)/C_A]$ from the correlation matrix, in multiprecision arithmetic: at $mR = 6$ the reduced state has eigenvalues
+down to $10^{-98}$, and $200$ digits are needed. The modular energy of any Gaussian state is then ${\rm Tr}(h\,\Delta C_A)$. We
+compare it with the cold weight applied to the local energy density of the frozen vacuum Hamiltonian, $2\pi\sum(R-r)e_n$. The
+lattice reproduces the large-$N$ solution: the bound state sits at $m\cos(\pi\nu/2)$, and the
+identity~\eqref{eq:sm-frozen} holds to $0.3\%$ with the lattice cutoff ($\Lambda/m\simeq40$). The results, at $mR = 6$, are these.
+\begin{itemize}
+\item A free fermion at rest saturates the bound in $1+1$ dimensions as the scalar does in $3+1$: the ratio is $0.99$--$1.00$.
+\item The valence fermions of the baryon saturate it too, with $1.005$--$1.03$ for every filling $\nu$ and position.
+\item The distortion of the Dirac sea, which carries the logarithm of~\eqref{eq:sm-frozen}, has a weight of its own:
+  $0.75$ of the cold weight at the centre of the interval and $0.83$ at $r = 0.3R$, the same for $\nu = 1/4$, $1/2$ and $3/4$. It
+  lies between the conformal and the cold weights, as an excitation made of short wavelengths should.
+\end{itemize}
+
+\paragraph{What this settles$^\dag$.} The modular energy of a state of finite energy is finite: it is bounded above by the
+wedge (Chapter~\ref{ch:massive}) and below by the change of entanglement entropy, since the relative entropy is positive. The
+sea and the collective part both diverge like $\ln\Lambda$, with opposite signs, so their divergent parts must enter $\Delta K$ with
+the same weight. If the finite parts do too, the baryon weighs
+\begin{equation}
+  \frac{\Delta K}{2\pi(R-r)M_B} = 1.04,\ 1.07,\ 1.09\qquad(\nu = \tfrac14,\ \tfrac12,\ \tfrac34;\ mR = 6) ,
+  \label{eq:sm-gnweight}
+\end{equation}
+that is, its cold weight is that of a free particle to within $4$ to $9\%$. The remainder is the finite part of the sea, weighted
+less than the valence. The conjecture $f = 5/4$ for baryons therefore holds at large $N$ to better than $10\%$, given one
+assumption: that the finite part of the collective modular Hamiltonian is weighted like the sea it compensates. The divergent part
+needs no assumption, and the residual assumption can move the result by at most the size of the finite sea energy, $|M_B - E_{\rm val}|
+\le 0.22\,M_B$, times the spread of weights, below one half. Script \texttt{b2\_ch6\_gn\_lattice.py}.
 
 % -----------------------------------------------------------------------------
 \section{The low-energy theorem and the information metric$^\dag$}\label{sec:sm-nsvz}
@@ -321,26 +342,41 @@ the non-perturbative part of the integral by the vacuum trace,
 \begin{equation}
   \begin{gathered}
   \chi_{\rm np} = -4\langle\Theta\rangle = 16\,|\varepsilon_{\rm vac}|,\\
-  \varepsilon_{\rm vac} = -\frac{b}{32}\Big\langle\frac{\alpha_s}{\pi}G^2\Big\rangle \simeq -3.4\times10^{-3}~{\rm GeV}^4 ,
+  \varepsilon_{\rm vac} = -\frac{b}{32}\Big\langle\frac{\alpha_s}{\pi}G^2\Big\rangle ,
   \end{gathered}
   \label{eq:sm-nsvz}
 \end{equation}
-with $b = 9$ and the condensate $0.012~{\rm GeV}^4$~\cite{SVZ1979}. The first moment is not fixed. Without subtraction it
-diverges like $\alpha_s^2\Lambda_{\rm UV}^3$, because $G^2$ has dimension $4 > 5/2$ (the criterion of
-Chapter~\ref{ch:confmetric}). If the non-perturbative part keeps a positive spectral weight with a gap $\Delta$ in the scalar
-channel, then $1/E_n^2\le1/(E_n\Delta)$ gives
+with $b = 11 - \tfrac23n_f$. The first moment is not fixed. Without subtraction it diverges like
+$\alpha_s^2\Lambda_{\rm UV}^3$, because $G^2$ has dimension $4 > 5/2$ (the criterion of Chapter~\ref{ch:confmetric}).
+
+\paragraph{Pure Yang--Mills on the lattice.} The infrared part can be bracketed with lattice data, in pure $SU(3)$ gauge
+theory, where every quantity is known in units of the Sommer scale $r_0$. The scalar glueball has $M_Sr_0 = 3.958(47)$ and
+couples to the trace with $\langle0|\Theta|0^{++}\rangle = s$, $sr_0^3 = 11.6(1.1)$ (Meyer~\cite{Meyer2008glue}, relativistic
+normalisation). Its terms in~\eqref{eq:sm-chiF} are $\chi_G = s^2/M_S^2$ and $F_G/V = 2s^2/M_S^3$. The condensate of pure
+gauge theory, after subtraction of the perturbative series, is $3.18(29)\,r_0^{-4}$ (Bali, Bauer and
+Pineda~\cite{BaliPineda2014}), with an ambiguity of the subtraction of the same size; with $b = 11$ the theorem gives
+$\chi_{\rm np}r_0^4 = 17.5$. Then:
+\begin{itemize}
+\item the ground-state glueball carries $\chi_Gr_0^4 = 8.6$, that is $49\pm10\%$ of the low-energy theorem, the rest
+  being left to excited states and to the continuum. A positive spectral weight is consistent with the lattice;
+\item the information metric lies between the glueball term and the positivity bound,
 \begin{equation}
-  \frac{F_{\rm np}}{V}\le\frac{2\chi_{\rm np}}{\Delta} = \frac{32\,|\varepsilon_{\rm vac}|}{\Delta} ,
+  \begin{gathered}
+  4.3\;\le\;\frac{F_{\rm IR}}{V}\,r_0^3\;\le\;\frac{2\chi_{\rm np}}{M_S}\,r_0^3 = 8.8 ,\\
+  0.27\;\le\;\frac{F_{\rm IR}}{V}\;\le\;0.54~{\rm GeV}^3\quad(r_0 = 0.5~{\rm fm}) .
+  \end{gathered}
   \label{eq:sm-Fbound}
 \end{equation}
-with equality when a single state dominates. With the scalar glueball, $\Delta = 1.71$~GeV~\cite{Chen2006glue}, this gives
-$0.063~{\rm GeV}^3$, the density of a free scalar of mass $1.5$~GeV. With the two-pion threshold the bound loosens to
-$0.39~{\rm GeV}^3$.
+\end{itemize}
+The lower edge is a lattice number. The upper edge assumes positivity and inherits the ambiguity of the condensate. With
+quarks the phenomenological condensate~\cite{SVZ1979}, $0.012~{\rm GeV}^4$, gives $\varepsilon_{\rm vac}\simeq-3.4\times10^{-3}~{\rm GeV}^4$;
+the scalar channel then opens at the two-pion threshold, and no lattice determination of its spectral weight is yet
+available to bracket $F$ in the same way.
 
 Two readings follow. The low-energy theorem is the exact QCD statement about the conformal direction, but it constrains
 the susceptibility, which for free fields is the quantity that is not universal. The information metric, which is
-universal for free bosons, is set in QCD by the scalar spectrum, and its infrared part is less than a millionth of the
-contribution of the weak bosons. The QCD vacuum is a poor ruler for the conformal factor, even though it carries most of
+universal for free bosons, is set in QCD by the scalar spectrum. Its infrared part, $0.3$ to $0.5~{\rm GeV}^3$ in pure gauge
+theory, is the density of a free scalar of about $2.4$~GeV, and less than a millionth of the contribution of the weak bosons. The QCD vacuum is a poor ruler for the conformal factor, even though it carries most of
 the visible mass. The mass of the nucleon is a large one-point function of the trace. As a contribution to the information
 metric it is negligible.
 
@@ -375,10 +411,10 @@ to resolve either.
   the renormalisation scale through a logarithm.
 \item The trace equivalence principle of Section~\ref{sec:sm-blind} holds for one-point
   functions at large distances. Whether the cold-matter weight of baryons equals that of free
-  particles reduces, at large $N$, to the locality of the collective part of the modular Hamiltonian
-  (Section~\ref{sec:sm-gn}), which is not computed.
-\item The bound~\eqref{eq:sm-Fbound} assumes a positive spectral weight for the non-perturbative part; the
-  condensate is uncertain by a factor of two.
+  particles is shown at large $N$ to within $10\%$, with the collective part of the modular Hamiltonian weighted like the sea
+  it compensates (Section~\ref{sec:sm-gn}); this part is not computed directly, and $1/N$ corrections are not included.
+\item The upper edge of~\eqref{eq:sm-Fbound} assumes a positive spectral weight for the non-perturbative part and inherits
+  the subtraction ambiguity of the condensate; the lower edge is the lattice glueball term. Both are for pure gauge theory.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -394,10 +430,8 @@ Vacuum energies $10^{31}$--$10^{55}\,\rho_\Lambda$ & established (the cosmologic
 Cosmic trace today: $90\%$ vacuum, $9\%$ dark matter, $1.5\%$ gluonic, $0.15\%$ Higgs & $\dag$ (new budget) \\
 Coupling table; electron Yukawa as the least costly non-universal coupling & $\dag$ \\
 Trace law blind to the origin of a mass & $\dag$ \\
-$f = 5/4$ for baryons & $\dag$ conjecture; exact near the edge (wedge), reduced at large $N$ to the locality of the collective modular Hamiltonian \\
-Gross--Neveu baryon: frozen-vacuum excess $\int(\sigma-m)^2/2g^2$, growing like $\ln\Lambda$ & $\dag$ \\
-Information metric is the first moment of $\langle\Theta\Theta\rangle$; NSVZ fixes the integral & $\dag$ \\
-QCD vacuum: $F_{\rm np}/V\le32|\varepsilon_{\rm vac}|/\Delta\simeq0.06~{\rm GeV}^3$ & $\dag$ estimate \\
+$f = 5/4$ for baryons; Gross--Neveu: within $4$--$9\%$ & $\dag$ (lattice; one assumption) \\
+NSVZ fixes $\chi$, not $F$; Yang--Mills: $0.27\le F_{\rm IR}/V\le0.54$~GeV$^3$ & $\dag$ (lattice input) \\
 Saturation readings $\leftrightarrow$ attitudes to the hierarchy problem & $\dag$ (link noted) \\
 \bottomrule
 \end{longtable}}}
