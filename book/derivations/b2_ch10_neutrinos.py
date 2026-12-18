@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.10: neutrinos and the clock
 import math, numpy as np
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)
@@ -18,7 +19,7 @@ for meff in (-0.132,):
     dw=(meff-S_NO)/93.14
     for z in (0.5,1.0,2.0):
         print('   destroyed at z=%.1f: Delta V = %.3f omega = %.1f %% of rho_Lambda'%(z,abs(dw)*(1+z)**3,100*abs(dw)*(1+z)**3/wL))
-# 3. second law: a rising potential that destroys dust lowers w_tot (dark sector pressure -V) -> I rises; dust dilution
+# 3. monotonicity: a rising potential that destroys dust lowers w_tot (dark sector pressure -V) -> I rises; dust dilution
 #    total dark density obeys d(eps+V)/dt = -3H eps -> w_dark = -V/(eps+V) >= -1 (no phantom in the total)
 eps,V=np.linspace(0,1,5),0.7; ok(np.all(-V/(eps+V)>=-1),'w_dark = -V/(eps+V) >= -1 for eps >= 0: no phantom whatever V does')
 # 4. neutrinos becoming non-relativistic: w_nu falls 1/3 -> 0 monotonically (no annihilation): d w_tot from neutrinos <= 0
@@ -28,7 +29,7 @@ def w_nu(x):  # x = m/T_nu, Fermi-Dirac frozen distribution
     p=quad(lambda u: u**4/math.sqrt(u*u+x*x)/(math.exp(u)+1),0,60)[0]/3
     return p/rho
 xs=np.logspace(-2,2,60); ws=[w_nu(x) for x in xs]
-ok(np.all(np.diff(ws)<=1e-12),'w_nu decreases monotonically as neutrinos cool: no violation of the second law')
+ok(np.all(np.diff(ws)<=1e-12),'w_nu decreases monotonically as neutrinos cool: no violation of monotonicity')
 Tnu0=1.6765e-4  # eV
 for m in (0.0086,0.0501):
     z=np.logspace(0,4,400); wz=[w_nu(m/(Tnu0*(1+zz))) for zz in z]

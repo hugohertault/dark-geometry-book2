@@ -1,7 +1,8 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 10: Neutrinos and the Clock
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = 1; \omega_i = \Omega_i h^2; masses in eV.
 % Checks: derivations/b2_ch10_neutrinos.py, b2_ch10_numass_fit.py, b2_ch10_numass_class.py, b2_ch10_numass_sat.py (all pass).
 % =============================================================================
@@ -23,14 +24,14 @@ the late universe. The current data find less late matter than even the minimal 
 oscillations would add, a result often stated as a preference for a negative neutrino mass.
 
 This chapter asks what the clock does with neutrinos. It reviews the status of the neutrino
-mass (Section~\ref{sec:nu-lit}), checks that neutrinos never violate the second law
-(Section~\ref{sec:nu-trace}), and then makes two new observations: in the dark clock a deficit of
+mass (Section~\ref{sec:nu-lit}), checks that neutrinos never violate the monotonicity conjecture
+(Section~\ref{sec:nu-trace}), and then makes two observations: in the dark clock a deficit of
 late matter has a natural carrier, the dust destroyed by a rising potential, with an amplitude of a
 few percent of the dark energy (Section~\ref{sec:nu-deficit}); and the neutrino sector is the only
 one in the Standard Model where a coupling to the clock does not run into the zero-point obstruction
 of Chapter~\ref{ch:melectron} (Section~\ref{sec:nu-coupling}). A fit with a free neutrino mass turns the
 first observation into a number: the tension with the oscillation minimum falls from $1.9\sigma$ to about $1\sigma$, with the
-distance priors and with the full spectra and lensing alike. A last section lets the neutrino mass follow the saturation
+distance priors and with the full spectra and lensing alike. A last section lets the neutrino mass follow the trace ratio
 (Section~\ref{sec:nu-sat}): the tension falls below $1\sigma$, and the cosmological sum becomes a fraction of the laboratory one.
 
 % -----------------------------------------------------------------------------
@@ -47,7 +48,7 @@ frequentist treatment of the boundary~\cite{DESInu2025}: the minimal normal-orde
 edge, and the inverted ordering is disfavoured. When the mass parameter is allowed to take negative
 values, which formally means a negative energy density, the posterior peaks below zero, in tension with
 the oscillation minimum at the level of two to three standard deviations~\cite{GreenMeyers2024,
-DESInu2025,Craig2024}. With an evolving dark energy ($w_0w_a$) the bound relaxes to
+DESInu2025,Craig2024}. With an evolving dark energy of the CPL form the bound relaxes to
 $0.163$~eV~\cite{DESInu2025}, because the neutrino mass and the late expansion are degenerate; Elbers
 et al.\ called the negative masses a mirage of dark energy~\cite{Elbers2024}.
 
@@ -68,9 +69,8 @@ As a neutrino species cools, its equation of state falls from $1/3$ to $0$ and i
 to its energy density. Its $w$ reaches $1/6$, half-way, at $z\simeq93$ for $m_3 = 0.050$~eV and at $z\simeq15$
 for $m_2 = 0.0086$~eV, which agrees with the modular-energy table of Chapter~\ref{ch:massive}. Unlike the
 species of Chapter~\ref{ch:history}, neutrinos do not annihilate: the fall of $w_\nu$ is monotonic, it lowers
-$w_{\rm tot}$, and it raises the saturation. Neutrinos never violate the second law, in either form. Their
-share of the cosmic trace today is $0.05\%$ (Chapter~\ref{ch:smtrace}), with the weight $f = 5/4$ of cold
-matter.
+$w_{\rm tot}$, and it raises the trace ratio. Neutrinos never violate the monotonicity conjecture, in either
+form. Their share of the cosmic trace today is $0.05\%$ (Chapter~\ref{ch:smtrace}).
 
 They also enter the switch-off of the electron-mass coupling of Chapter~\ref{ch:melectron}: non-relativistic
 neutrinos add to the energy density and not to the pressure, so that the redshift at which $w_{\rm tot} = 0$
@@ -112,26 +112,27 @@ $-0.19$ (PR3, lens.) & $-2.7\times10^{-3}$ & $1.9\%$ & $7.0\%$ \\
 \noindent
 The clock would have to return between one and two percent of its dust to the potential at
 $z\sim1$, raising $V$ by about five percent of today's dark energy (two percent if the transfer
-happens at $z\simeq0.5$, eighteen percent at $z\simeq2$). The second law in its restricted form allows any
-rising potential (\emph{Book One}, Chapter~7), and the total form is satisfied too, since a rising $V$ lowers
-$w_{\rm tot}$. The reconstruction of the closure article~\cite{HertaultClosure}, with a potential that rises
-up to a peak at $z\simeq0.8$ and falls afterwards, has the right shape: rising at the redshifts that BAO
-probe, which destroys dust there.
+happens at $z\simeq0.5$, eighteen percent at $z\simeq2$). The monotonicity conjecture in its restricted form
+allows any rising potential (\emph{Book One}, Chapter~7), and a rising $V$ lowers $w_{\rm tot}$, which goes in
+the direction of the total form too. The reconstructions of the potential from the
+data~\cite{HertaultClosure}, in which it rises up to a maximum between $z\simeq0.8$ and $z\simeq1$ and falls
+afterwards, have the right shape: rising at the higher redshifts that BAO probe, which destroys dust there.
 
 The prediction is qualitative but sharp in its sign. In the dark clock the neutrino mass inferred from
 BAO and the microwave background is biased low by $93.14\,{\rm eV}\times|\Delta\omega_{\rm dust}|$, and the
 true sum must still exceed $0.059$~eV. The clock relaxes the neutrino tension in the same way as an
 evolving dark energy, without a phantom phase. What it does to the clustering part of the signal is less
-clear. The lock of the tensions article~\cite{HertaultTensions} keeps the absolute dust perturbation unchanged
-when energy is exchanged, so that lensing would follow the undiluted perturbation, which goes in the
-direction of the observed excess. This needs a Boltzmann computation and is not claimed here.
+clear. A homogeneous transfer between the potential and the dust leaves no direct source in the perturbed
+continuity equation~\cite{HertaultTensions}: the dust that disappears leaves its potential wells behind, so
+that lensing would follow the undiluted perturbation, which goes in the direction of the observed excess.
+This needs a Boltzmann computation and is not claimed here.
 
 \paragraph{The fit$^\dag$.} We have fitted the effective mass with DESI DR2, Pantheon+ and the Planck distance priors.
 Three degenerate Fermi--Dirac species are used, with negative effective masses defined as in Elbers et
 al.~\cite{Elbers2024}, $\rho_\nu(-|m|) = 2\rho_\nu(0) - \rho_\nu(|m|)$. The shift parameter of the microwave background is
 evaluated with the early matter density $\omega_{\rm cb}$, so that the mass enters only through the late expansion, which is
-the separation of Lynch and Knox. The dark clock is the free reconstruction of the closure article (four nodes for the
-potential and the exchange) under its one constraint: the dust density $\varepsilon = -\tfrac13\,d\rho_{\rm dark}/d\ln a$
+the separation of Lynch and Knox. The dark clock is the free reconstruction of~\cite{HertaultClosure} (a dark-energy
+density through four spline nodes) under its one constraint: the dust density $\varepsilon = -\tfrac13\,d\rho_{\rm dark}/d\ln a$
 stays non-negative, so that dust plus potential is never phantom.
 \begin{center}
 {\renewcommand{\arraystretch}{1.2}
@@ -157,8 +158,8 @@ clock does not explain the deficit. It makes it insignificant.
 \paragraph{With the full microwave background$^\dag$.} The distance priors carry only the geometry of the microwave background.
 We repeated the fit with a Boltzmann code (CLASS), the Planck 2018 high-$\ell$ likelihood in its \texttt{plik-lite} form with the
 low-$\ell$ temperature bins and a prior on $\tau$, the Planck PR4 lensing likelihood, DESI DR2 and Pantheon+, using the
-pipeline of the tensions article~\cite{HertaultTensions}. Three degenerate species are used, with $\sum m_\nu\ge0$, since a Boltzmann
-code cannot take a negative mass. The evolving potential is described by $w_0w_a$ with the PPF treatment of perturbations,
+pipeline of~\cite{HertaultTensions}. Three degenerate species are used, with $\sum m_\nu\ge0$, since a Boltzmann
+code cannot take a negative mass. The evolving potential is described by the CPL form with the PPF treatment of perturbations,
 and the dark clock by the same family restricted to histories where dust plus potential is never phantom. The $\chi^2$ is
 emulated on about $700$ to $1100$ CLASS evaluations and the posterior is checked by importance sampling on $120$ exact points
 (residual $0.07$ in $\chi^2$ for $\Lambda$CDM, $0.6$ for the dark clock).
@@ -177,15 +178,15 @@ The $\Lambda$CDM bound reproduces that of DESI, $0.064$~eV. The minimal normal o
 $2.0\sigma$, and $1.2$ in the dark clock, $1.1\sigma$: the result of the distance priors, $1.9\sigma$ to $1.0\sigma$, survives the full
 spectra and the lensing. The constraint that the dark sector is never phantom costs nothing, because the matter density keeps
 the total dark density decreasing for every history the data allow. With the lensing included, the clustering part of the
-signal does not undo the relaxation; how the locked dust perturbation of the tensions article would change it needs the
-mimetic perturbations in CLASS, which are not used here.
+signal does not undo the relaxation; how the perturbations of the mimetic dust would change it needs their
+implementation in CLASS, which is not used here.
 
 % -----------------------------------------------------------------------------
 \section{A clock coupling to neutrino masses$^\dag$}\label{sec:nu-coupling}
 
 Chapter~\ref{ch:melectron} found that a coupling of the clock to the electron mass changes the electron
-zero-point energy by $10^{31}\rho_\Lambda$ per unit fractional change, which the mimetic sector converts into
-dust. The same estimate for the heaviest neutrino is very different:
+zero-point energy by a term of order $10^{31}\rho_\Lambda$ per unit fractional change, which the exchange law
+would trade against dust. The same estimate for the heaviest neutrino is very different:
 
 \begin{center}
 {\renewcommand{\arraystretch}{1.2}
@@ -215,24 +216,27 @@ dark-energy scale to the neutrino masses is a numerical fact with no explanation
 we mark it as such.
 
 % -----------------------------------------------------------------------------
-\section{A neutrino mass that follows the saturation$^\dag$}\label{sec:nu-sat}
+\section{A neutrino mass that follows the trace ratio$^\dag$}\label{sec:nu-sat}
 
-The electron coupling of Chapter~\ref{ch:melectron} ties a mass to the saturation through $X = \max(0,1-10I)$, which
-vanishes after $z\simeq12$. For neutrinos the natural question is the opposite one: a mass that grows with the saturation,
+The electron coupling of Chapter~\ref{ch:melectron} ties a mass to the trace ratio through
+$X = \max(0,1-10\,\mathcal{I})$, which vanishes after $z\simeq12$. For neutrinos the natural question is the opposite
+one: a mass that grows with the trace ratio,
 \begin{equation}
-  m_\nu(t) = m_{\nu0}\,\frac{I(t)}{I_0} ,
+  m_\nu(t) = m_{\nu0}\,\frac{\mathcal{I}(t)}{\mathcal{I}_0} ,
   \label{eq:nu-sat}
 \end{equation}
-so that the mass measured in the laboratory today is $m_{\nu0}$ and the mass at redshift $z$ is smaller by $I(z)/I_0$: $0.71$ at
+so that the mass measured in the laboratory today is $m_{\nu0}$ and the mass at redshift $z$ is smaller by
+$\mathcal{I}(z)/\mathcal{I}_0$: $0.71$ at
 $z = 0.5$, $0.54$ at $z = 1$, $0.40$ at $z = 2$, $0.25$ at recombination. Three features make this coupling specific to the clock.
 The neutrinos exchange energy with the clock through their trace,
 $\dot\rho_\nu + 3H(\rho_\nu + p_\nu) = (\dot m_\nu/m_\nu)(\rho_\nu - 3p_\nu)$, which is the only channel the clock has
 (Chapter~\ref{ch:smtrace}). The mass follows a homogeneous quantity, not a field gradient, so there is no fifth force and none of
 the clumping instabilities of mass-varying neutrinos~\cite{FardonNelsonWeiner2004,AmendolaBaldiWetterich2008}
-(Chapter~\ref{ch:anomalies}). And the function is fixed: no shape is chosen.
+(Chapter~\ref{ch:anomalies}). And once the proportionality is posited the function is fixed: no further shape is
+chosen. Like the electron coupling, it is an ansatz.
 
 \paragraph{The fit.} With the distance-prior likelihood of Section~\ref{sec:nu-deficit}, three Fermi--Dirac species whose mass follows
-$I(a)$ adiabatically, and $m_{\nu0}$ free (extended to negative values as before):
+$\mathcal{I}(a)$ adiabatically, and $m_{\nu0}$ free (extended to negative values as before):
 \begin{center}
 {\renewcommand{\arraystretch}{1.2}
 \small\begin{tabular}{@{}lcc@{}}
@@ -240,8 +244,8 @@ $I(a)$ adiabatically, and $m_{\nu0}$ free (extended to negative values as before
  & tension with $0.059$~eV & $\Delta\chi^2$ at $0.059$~eV \\
 \midrule
 $\Lambda$CDM, constant masses & $1.9\sigma$ & $3.8$ \\
-$\Lambda$CDM, masses following $I$ & $1.2\sigma$ & $1.1$ \\
-dark clock, masses following $I$ & $0.7\sigma$ & $0.6$ \\
+$\Lambda$CDM, masses following $\mathcal{I}$ & $1.2\sigma$ & $1.1$ \\
+dark clock, masses following $\mathcal{I}$ & $0.7\sigma$ & $0.6$ \\
 \bottomrule
 \end{tabular}}
 \end{center}
@@ -256,16 +260,17 @@ at or above $0.059$~eV would exclude it.
 
 \paragraph{The price.} The change of mass since $z\simeq2$ is of order one, and the table of Section~\ref{sec:nu-coupling} gives a
 change of zero-point energy of about $3\times10^3\,\rho_\Lambda$. This is twenty-eight orders of magnitude milder than for the
-electron, but it is not small. The coupling~\eqref{eq:nu-sat} has the status of the electron coupling of the tensions article: it is
-phenomenological, and it needs the zero-point energy of a varying mass to be decoupled from gravity (Chapter~\ref{ch:melectron}).
+electron, but it is not small. The coupling~\eqref{eq:nu-sat} has the status of the electron coupling of
+Chapter~\ref{ch:melectron}: it is phenomenological, and it needs the zero-point energy of a varying mass to be decoupled from
+gravity.
 
 % -----------------------------------------------------------------------------
 \section{Limits}\label{sec:nu-limits}
 
 \begin{itemize}
 \item The full fit uses \texttt{plik-lite}, not the complete Planck likelihood, and treats the perturbations of the
-  dark sector with PPF, not with the locked mimetic dust; the $w_0w_a$ family is narrower than the four-node reconstruction of
-  the distance-prior fit.
+  dark sector with PPF, not with the perturbations of the mimetic dust; the CPL family is narrower than the four-node
+  reconstruction of the distance-prior fit.
 \item The effect on lensing is stated as a direction, not computed.
 \item The coupling~\eqref{eq:nu-sat} is fitted at the background level only, and it shares the zero-point problem of the electron
   coupling, at the level of $3\times10^3\,\rho_\Lambda$.
@@ -281,13 +286,13 @@ phenomenological, and it needs the zero-point energy of a varying mass to be dec
 Result & Status \\
 \midrule
 $\sum m_\nu<0.064$~eV (DESI DR2, $\Lambda$CDM); negative effective masses; matter deficit & established \\
-Neutrinos never violate the second law & $\dag$ \\
+Neutrinos never violate the monotonicity conjecture & $\dag$ \\
 Matter deficit carried by dust returned to a rising potential, no phantom & $\dag$ \\
 Amplitude: $1$--$2\%$ of the dust, $\Delta V\simeq5\%\,\rho_\Lambda$ at $z\sim1$ & $\dag$ estimate \\
 Inferred $\sum m_\nu$ biased low in the dark clock & $\dag$ prediction (sign) \\
 Fit: tension with $0.059$~eV from $1.9\sigma$ to $1.0\sigma$ (distance priors), $1.1\sigma$ with CMB spectra and lensing; $\sum m_\nu<0.11$~eV & $\dag$ \\
 Neutrino masses: the only coupling free of the zero-point obstruction & $\dag$ \\
-Masses following $I$: tension $1.9\sigma\to0.7\sigma$; cosmological sum $0.4$--$0.5$ of the laboratory one & $\dag$ (phenomenological) \\
+Masses following $\mathcal{I}$: tension $1.9\sigma\to0.7\sigma$; cosmological sum $0.4$--$0.5$ of the laboratory one & $\dag$ (phenomenological) \\
 $\rho_\Lambda^{1/4}$ close to neutrino masses & $\ast$ \\
 \bottomrule
 \end{longtable}}}

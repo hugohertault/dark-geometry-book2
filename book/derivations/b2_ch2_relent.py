@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.2: relative entropy, the modular free energy and the trace
 import math, numpy as np
 from scipy.linalg import expm, logm

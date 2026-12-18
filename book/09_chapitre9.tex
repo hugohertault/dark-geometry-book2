@@ -1,7 +1,8 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 9: Dense Matter
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = 1 except where cgs units are stated; \Theta = \varepsilon - 3p; C = GM/R.
 % Checks: derivations/b2_ch9_dense.py (all pass).
 % =============================================================================
@@ -23,14 +24,16 @@ thermodynamics forbids it; causality only requires $p\le\varepsilon$, so that $\
 Recent analyses of neutron-star data favour a negative trace in the cores of the heaviest
 stars.
 
-For this series the question is pointed. The trace law of \emph{Book One}, applied
-naively to a small diamond, gives $I\propto-T^\mu{}_\mu = \Theta$, and a saturation cannot be
-negative. Does the framework then forbid what the neutron stars seem to show? This chapter
+For this series the question is pointed. For a small diamond filled with uniform matter the
+trace ratio of \emph{Book One} is $\mathcal{I}\propto-T^\mu{}_\mu = \Theta$, and the
+stationarity principle$^\dag$ would equate it with an entanglement coefficient, which cannot
+be negative. Does the principle then forbid what the neutron stars seem to show? This chapter
 reviews the physics of the trace in dense matter, computes realistic stars, and answers the
-question: it does not, because no neutron star, and more generally no static self-gravitating
-body, can host an equilibrium diamond at late times. The bound that shows this is new; it also
-gives an internal reason for the statement of the tensions article that the equilibrium exists
-only at the scale of the cosmological horizon.
+question: it does not, because the ratio that any static self-gravitating body can produce
+is bounded, and lies below the trace ratio of the Hubble diamond at every epoch since the
+matter era. If the coefficient is one number per cosmic time, no diamond around a star is
+stationary, and the principle is silent about their interiors. The bound that shows this is
+a result of this chapter.
 
 % -----------------------------------------------------------------------------
 \section{The trace of dense matter}\label{sec:de-lit}
@@ -72,7 +75,7 @@ $c_s^2 = 1$ above $300$~MeV\,fm$^{-3}$, which reaches $2.98\,M_\odot$.
 {\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-$M/M_\odot$ & $R$ (km) & $C = GM/R$ & $p_c/\varepsilon_c$ & $\Theta_c/\varepsilon_c$ & $\max_\ell I_{\rm req}$ \\
+$M/M_\odot$ & $R$ (km) & $C = GM/R$ & $p_c/\varepsilon_c$ & $\Theta_c/\varepsilon_c$ & $\max_\ell\mathcal{I}_\star$ \\
 \midrule
 $0.45$ & $12.4$ & $0.053$ & $0.039$ & $+0.88$ & $0.018$ \\
 $1.17$ & $11.8$ & $0.146$ & $0.116$ & $+0.65$ & $0.036$ \\
@@ -90,53 +93,61 @@ negative trace at the centre of stars above about $1.93\,M_\odot$; a maximally s
 $\Theta\simeq-\varepsilon$. The last column is explained in the next section.
 
 % -----------------------------------------------------------------------------
-\section{Does the trace law forbid a negative trace?$^\dag$}\label{sec:de-law}
+\section{Does the principle forbid a negative trace?$^\dag$}\label{sec:de-law}
 
-The flat form of the trace law of \emph{Book One} for a diamond of radius $\ell$ is
+The trace identity is a theorem for comoving balls in a Friedmann universe. For a diamond
+centred on a star the same two variations can be compared: under a homogeneous dilatation
+of a ball of radius $\ell$ in which the matter is transported adiabatically, the weighted
+energy changes by $d\langle K\rangle/d\omega = (\pi/\ell)\int(\ell^2-r^2)\,\Theta\,dV$ in
+the flat approximation (\emph{Book One}, Chapter~6), and the entropy of the edge by
+$2S_{\rm BH}$. Their ratio is
 \begin{equation}
-  2\,S_{\rm ent} = \frac{d\langle K\rangle}{d\omega}
-  \quad\Longrightarrow\quad
-  I_{\rm req}(\ell) = \frac{G}{2\ell^3}\int_{r<\ell}(\ell^2-r^2)\,\Theta\,dV ,
+  \mathcal{I}_\star(\ell) = \frac{1}{2S_{\rm BH}}\frac{d\langle K\rangle}{d\omega}
+  = \frac{G}{2\ell^3}\int_{r<\ell}(\ell^2-r^2)\,\Theta\,dV .
   \label{eq:de-Ireq}
 \end{equation}
-the saturation that the matter inside would require for the diamond to be in conformal
-equilibrium. For a uniform density it reduces to $I = 8\pi G\ell^2\Theta/30$. Read as a constraint
-on every diamond, with $I\ge0$, it would impose $\Theta\ge0$ everywhere, in tension with the
-analysis of Brandes and Weise. But the law is a condition of stationarity: it selects the
-diamonds that are in equilibrium, and says nothing about the others. The right question is
-whether any diamond around a neutron star can be in equilibrium at all.
+For a uniform density it reduces to $8\pi G\ell^2\Theta/30$, the trace ratio of a small
+ball. Under the stationarity principle, $\mathcal{I}_\star(\ell)$ is the entanglement
+coefficient that the matter inside would require for the diamond to be stationary. Read as
+a constraint on every diamond, with $I\ge0$, the principle would impose $\Theta\ge0$
+everywhere, in tension with the analysis of Brandes and Weise. But the principle is a
+condition of stationarity: for a given coefficient it selects the diamonds that satisfy
+it, and says nothing about the others. The right question is whether any diamond around a
+neutron star can satisfy it at all.
 
-\begin{proposition}[No equilibrium diamond around a static star$^\dag$]\label{prop:de-bound}
-For a static star with $p\ge0$ and a diamond centred on it, in the flat form of the law,
+\begin{proposition}[No stationary diamond around a static star$^\dag$]\label{prop:de-bound}
+For a static star with $p\ge0$ and a diamond centred on it, in the flat approximation,
 \begin{equation}
-  I_{\rm req}(\ell)\;\le\;\frac{G\,m_\Theta(\ell)}{2\ell}\;\le\;\frac{G\,m(\ell)}{2\ell}\;<\;\frac29 ,
+  \mathcal{I}_\star(\ell)\;\le\;\frac{G\,m_\Theta(\ell)}{2\ell}\;\le\;\frac{G\,m(\ell)}{2\ell}\;<\;\frac29 ,
   \label{eq:de-bound}
 \end{equation}
 where $m_\Theta(\ell) = \int_{r<\ell}\Theta\,dV\le m(\ell)$ and the last step is Buchdahl's bound
 $2Gm/r<8/9$~\cite{Buchdahl1959}. For a uniform star of compactness $C$, the maximum is
-$I_{\rm req} = (\sqrt5/9)\,C$, reached at $\ell = (9/5)^{1/2}R$, and at most $4\sqrt5/81 = 0.110$.
+$\mathcal{I}_\star = (\sqrt5/9)\,C$, reached at $\ell = (9/5)^{1/2}R$, and at most
+$4\sqrt5/81 = 0.110$.
 \end{proposition}
 
 \noindent
 The first inequality uses $\ell^2-r^2\le\ell^2$, the second $\Theta\le\varepsilon$ for $p\ge0$. For
-realistic stars the bound is far from saturated: the largest value we found is $0.041$, for a
-$1.6\,M_\odot$ SLy star, and the heaviest stars require \emph{less}, because their negative cores
-subtract from the integral. On the Hubble diamond, the saturation has been at least $1/10$ since
-the matter era and is $0.31$ today (Chapter~\ref{ch:history}). If the saturation is one number
-per cosmic time, as the closure assumes, no neutron star hosts an equilibrium diamond, and the
-trace law makes no statement about their interiors. A negative trace in their cores is allowed.
-The same holds a fortiori for ordinary stars, planets and galaxies, whose compactness is
+realistic stars the bound is far from reached: the largest value we found is $0.041$, for a
+$1.6\,M_\odot$ SLy star, and the heaviest stars give \emph{less}, because their negative cores
+subtract from the integral. On the Hubble diamond, the trace ratio has been at least $1/10$
+since the matter era and is $0.31$ today (Chapter~\ref{ch:history}). If the entanglement
+coefficient is one number per cosmic time, equal under the principle to the trace ratio of
+the Hubble diamond, no diamond centred on a neutron star is stationary, and the principle
+makes no statement about their interiors. A negative trace in their cores is allowed. The
+same holds a fortiori for ordinary stars, planets and galaxies, whose compactness is
 $10^{-6}$ or less.
 
-\paragraph{Why this matters for the framework.} The tensions article listed among its structural
-conditions that the entanglement equilibrium exists only for diamonds of the size of the
-cosmological horizon~\cite{HertaultTensions}. The proposition derives this from the law itself:
-the saturation that any static self-gravitating body can demand is bounded by $2/9$, and by about
-$0.04$ for real neutron stars, while the saturation of the universe is larger. Only the horizon
-reaches it. Under reading B of Chapter~\ref{ch:anomaly}, where $I = 1$, the conclusion is stronger
-still.
+\paragraph{Why this matters for the framework.} The uses of the trace ratio in cosmology
+assume that it is one number per cosmic time, attached to the Hubble diamond, without
+sub-horizon fluctuations; this is a working assumption of~\cite{HertaultTensions}, not a
+result, since the identity holds for a ball of any size. The proposition shows that the
+assumption is at least self-consistent: no static self-gravitating body produces, in a
+diamond centred on it, a ratio as large as the cosmological one. The ratio that such a body
+can produce is bounded by $2/9$, and by about $0.04$ for real neutron stars. Under reading B
+of Chapter~\ref{ch:anomaly}, where $I = 1$, the conclusion is stronger still.
 
-% -----------------------------------------------------------------------------
 \section{The clock around a compact star}\label{sec:de-clock}
 
 The mimetic constraint $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1$ makes $\nabla\varphi$ the
@@ -159,8 +170,9 @@ Neutron stars are a few percent of the stellar mass and stars about $0.3\%$ of t
 The negative-trace cores of the heaviest of them are therefore below $10^{-6}$ of the cosmic trace,
 and cannot be seen in the budget of Chapter~\ref{ch:smtrace}. They are nonetheless the only matter
 known, or suspected, to have $\Theta<0$. In the language of the clock they play the role of a local
-well, $V<0$, whose trace $4V$ is also negative; the transient wells that the tensions article tested
-as an analogue of anti-de Sitter early dark energy are their cosmological counterpart. Hot QCD at its
+well, $V<0$, whose trace $4V$ is also negative; the transient negative potentials tested
+in~\cite{HertaultTensions} as an analogue of anti-de Sitter early dark energy are their cosmological
+counterpart. Hot QCD at its
 transition and cold QCD in heavy stars thus bracket the trace from both sides: the first adds a
 positive anomaly to radiation, the second a negative trace to matter.
 
@@ -168,15 +180,18 @@ positive anomaly to radiation, the second a negative trace to matter.
 \section{Limits}\label{sec:de-limits}
 
 \begin{itemize}
-\item The proposition uses the flat form of the law and coordinate volumes. At compactness $0.2$--$0.3$
+\item The proposition uses the flat approximation and coordinate volumes. At compactness $0.2$--$0.3$
   the general-relativistic corrections are of order $C$; they change the numbers, not the margin
   between $0.04$ and $0.1$.
 \item Only diamonds centred on the star were considered. Off-centre diamonds contain less of the star
   and require less.
-\item The conclusion uses a saturation common to all diamonds at a given cosmic time. If the
-  saturation of a local diamond could be much smaller than that of the Hubble diamond, local
-  equilibria with $I\sim0.04$ would become possible around neutron stars; nothing in the present
-  framework suggests it.
+\item The conclusion uses an entanglement coefficient common to all diamonds at a given cosmic
+  time. If the coefficient of a local diamond could be much smaller than the trace ratio of the
+  Hubble diamond, stationary diamonds with $I\sim0.04$ would become possible around neutron
+  stars; nothing in the present framework suggests it.
+\item The star is static, and the dilatation of its diamond is a variation, not a flow that the
+  solution performs. The ratio~\eqref{eq:de-Ireq} is the analogue of the trace ratio, not an
+  instance of the theorem.
 \item The sign of the trace in neutron-star cores is a statistical inference, not yet a measurement.
 \end{itemize}
 
@@ -189,9 +204,9 @@ Result & Status \\
 \midrule
 Conformal bound $c_s^2\le1/3$ violated; $\Delta<0$ favoured in heavy cores & established / data-driven \\
 SLy: $\Theta_c<0$ above $1.93\,M_\odot$ & computed (known for stiff EoS) \\
-$I_{\rm req}\le Gm/2\ell<2/9$; uniform star $(\sqrt5/9)C$ & $\dag$ \\
-No equilibrium diamond around any static star at late times; negative trace allowed & $\dag$ \\
-Equilibrium only at the horizon, derived from the law & $\dag$ \\
+$\mathcal{I}_\star\le Gm/2\ell<2/9$; uniform star $(\sqrt5/9)C$ & $\dag$ \\
+No stationary diamond around any static star at late times; negative trace allowed & $\dag$ (under the principle) \\
+One trace ratio per cosmic time: self-consistent, not derived & $\dag$ \\
 Clock around a star: geodesic (Painlevé--Gullstrand) time, stars unchanged & reading of known results \\
 Negative-trace cores $<10^{-6}$ of the cosmic trace & $\dag$ estimate \\
 \bottomrule

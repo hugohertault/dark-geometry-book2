@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 """Book 2, ch.6: the NSVZ low-energy theorem read as a statement on the information metric of Chapter 4.
 (1) Spectral forms: chi = int d^4x <Theta Theta>_c = 2 sum |Theta_n0|^2/E_n ;  F = 2 int d^4x |tau| <Theta Theta>_c = 4 sum |Theta_n0|^2/E_n^2.
 (2) Free real scalar, Theta = m^2 phi^2: F/V = m^3/16pi from the position-space integral (independent of Chapter 4's mode sum);

@@ -1,7 +1,8 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 5: Spectra, Heat Kernels and the Trace Anomaly
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = k_B = 1; D = spacetime dimension; Euclidean signature in heat-kernel formulas.
 % Checks: derivations/b2_ch5_anomaly.py (all pass).
 % =============================================================================
@@ -23,24 +24,29 @@ classical trace vanishes, the one-loop effective action produces a trace, the
 \emph{trace anomaly}, fixed by two numbers, $a$ and $c$, that count the species. The same
 spectral object, the heat kernel of the field operator, gives three quantities that this
 series uses: the anomaly, the entanglement entropy of a region, and the Newton constant
-induced by the fields. Since the trace law of \emph{Book One} is a balance between
-entanglement and the trace, the heat kernel is the natural place to ask what fixes the
-saturation $I = S_{\rm ent}/S_{\rm BH}$.
+induced by the fields. \emph{Book One} left one question open about its
+stationarity principle$^\dag$: the principle equates the trace ratio $\mathcal{I}$ of a
+diamond, which the geometry fixes, with the entanglement coefficient
+$I = S_{\rm ent}/S_{\rm BH}$, which the fields fix. The heat kernel is the natural place
+to ask what fixes $I$.
 
 The chapter reviews the established material (heat kernel, anomaly, entanglement from the
-replica trick, induced gravity) and then draws three consequences for the trace law, which
-are new as far as we know.
+replica trick, induced gravity) and then draws four consequences, which we have not found
+stated.
 \begin{enumerate}
-\item The ultraviolet part of the saturation is a constant, equal to $1$ when gravity is
-  induced by the same fields and contact terms are counted. It cannot depend on the state.
-\item On the Hubble diamond the trace law asks $I$ to \emph{fall} as the matter fraction
-  rises, while the entanglement that matter adds to a fixed vacuum \emph{rises} with it. The
-  variation of $I$ over cosmic history is therefore not the entanglement of matter on top
-  of a fixed vacuum.
-\item The anomaly corrects the trace law at relative order $(a/\pi)\,GH^2$, that is
+\item The ultraviolet part of the entanglement coefficient is a constant, equal to $1$
+  when gravity is induced by the same fields and contact terms are counted. It cannot
+  depend on the state.
+\item On the Hubble diamond the trace ratio \emph{falls} as the matter fraction rises,
+  while the entanglement that matter adds to a fixed vacuum \emph{rises} with it. The
+  variation of $\mathcal{I}$ over cosmic history is therefore not the entanglement of
+  matter on top of a fixed vacuum. This is an obstruction to the stationarity principle
+  on the Hubble diamond, and it agrees with the direct computations of the entropy of
+  comoving spheres quoted in \emph{Book One}.
+\item The anomaly corrects the trace ratio at relative order $(a/\pi)\,GH^2$, that is
   $10^{-122}$ today and below $10^{-12}$ during inflation.
-\item The cosmological event horizon is never an equilibrium diamond: with the exact law its diamond
-  does not exist before $z = 1.52$, and after that it violates the second law.
+\item The cosmological event horizon is not an alternative to the Hubble diamond: its
+  diamond does not exist before $z = 1.52$, and after that its trace ratio decreases.
 \end{enumerate}
 
 % -----------------------------------------------------------------------------
@@ -132,7 +138,8 @@ Mottola~\cite{Mottola2010} that the vacuum energy might be a dynamical condensat
 This is the one place in the literature where the conformal factor acquires dynamics
 from matter alone. It is close in spirit to this series, and different in content: the
 anomaly-induced mode is a field sourced at order $a$, while the dark clock is a mimetic
-field whose equilibrium is fixed by the area law, at order $1/G$.
+field, a constrained mode of the metric whose equation is the trace of Einstein's
+equations, at order $1/G$.
 
 % -----------------------------------------------------------------------------
 \section{Entanglement from the heat kernel}\label{sec:an-ent}
@@ -170,7 +177,7 @@ it can make the conical entropy smaller than the von Neumann entropy, and negati
 $\xi > 1/6$~\cite{LarsenWilczek1996,Solodukhin2011}.
 
 % -----------------------------------------------------------------------------
-\section{Induced gravity and the saturation$^\dag$}\label{sec:an-induced}
+\section{Induced gravity and the entanglement coefficient$^\dag$}\label{sec:an-induced}
 
 Sakharov~\cite{Sakharov1967} proposed that the Einstein--Hilbert action is not fundamental
 but induced by the vacuum fluctuations of matter, through the coefficient $a_1$ of the heat
@@ -193,10 +200,10 @@ for non-minimal scalars when the contact term is counted as entropy~\cite{Solodu
 FrolovFursaevZelnikov1997}. If the contact term is left out, a scalar with coupling $\xi$
 contributes $\tfrac16$ to the entanglement and $\tfrac16-\xi$ to $1/G$.
 
-In the language of \emph{Book One}, where $I = S_{\rm ent}/S_{\rm BH}$, this is the
-following.
+In the language of \emph{Book One}, where $I = S_{\rm ent}/S_{\rm BH}$ is the
+entanglement coefficient, this is the following.
 
-\begin{proposition}[Ultraviolet saturation$^\dag$]\label{prop:an-IUV}
+\begin{proposition}[Ultraviolet coefficient$^\dag$]\label{prop:an-IUV}
 Let the Newton constant be induced by a set of free fields with a common regulator, and let
 $S_{\rm ent}$ be the coefficient of the area term of their entanglement entropy. Then
 \begin{equation}
@@ -215,28 +222,30 @@ wavelength $\epsilon$, which every state of finite energy leaves in their vacuum
 excitation changes the entanglement by a finite amount, which to first order is the change
 of modular energy, $\delta S = \delta\langle K\rangle$
 (Chapter~\ref{ch:relent}), and it never changes the coefficient of $A/\epsilon^2$. The
-proposition is a rewriting of known results; what is new is its use for the trace law,
-which follows.
+proposition is a rewriting of known results; what this chapter adds is its use for the
+stationarity principle, which follows.
 
 % -----------------------------------------------------------------------------
-\section{What a constant saturation does to the trace law$^\dag$}\label{sec:an-constant}
+\section{What a constant coefficient does to the stationarity principle$^\dag$}\label{sec:an-constant}
 
-The trace law of \emph{Book One}, in its flat form for a diamond of size $\ell$ in four
-dimensions, reads $I = 8\pi G\,\ell^2(-T)/30$. It is one equation for three quantities: the
-saturation, the size of the diamond and the trace. The previous section fixes the first
-of them at short distances. Two readings follow.
+The trace identity of \emph{Book One}, for a comoving ball of size $\ell$ in four
+dimensions, reads $\mathcal{I} = 8\pi G\,\ell^2(-T)/30 = R\ell^2/30$, and the stationarity
+principle asks that $I = \mathcal{I}$. This is one equation for three quantities: the
+entanglement coefficient, the size of the diamond and the trace. The previous section
+fixes the first of them at short distances. Two readings follow.
 
-\paragraph{Reading A: the diamond is the Hubble diamond.} With $\ell = 1/H$ and a constant $I$
-the law gives $-T\propto H^2/G$, hence a vacuum energy that follows $H^2$, which the data
-exclude (\emph{Book Zero}, Chapter~9, and \emph{Book One}, Chapter~6). On the Hubble
-diamond the law instead requires $I = (1-3w_{\rm tot})/10$. With matter and vacuum energy
-only, $w_{\rm tot} = -\Omega_\Lambda$, so
+\paragraph{Reading A: the diamond is the Hubble diamond.} With $\ell = 1/H$ the trace ratio
+is $\mathcal{I} = (1-3w_{\rm tot})/10$. A constant $I$ would then require a constant
+$w_{\rm tot}$, a single power law for the expansion, which cannot describe a universe that
+passes from radiation to matter to acceleration (\emph{Book One}, Chapter~7). On the
+Hubble diamond the principle instead requires $I(t) = (1-3w_{\rm tot})/10$. With matter and
+vacuum energy only, $w_{\rm tot} = -\Omega_\Lambda$, so
 \begin{equation}
-  I_{\rm Hubble} = \frac25 - \frac{3}{10}\,\Omega_{\rm m},
+  \mathcal{I}_{\rm Hubble} = \frac25 - \frac{3}{10}\,\Omega_{\rm m},
   \label{eq:an-IHubble}
 \end{equation}
 which rises from $1/10$ in the matter era to $2/5$ in the de Sitter future. Could the
-variation be the entanglement that matter adds to a vacuum whose saturation is fixed? The
+variation be the entanglement that matter adds to a vacuum whose coefficient is fixed? The
 first law answers no. For a uniform density in a diamond of size $\ell$,
 $\Delta\langle K\rangle = 2\pi\rho V\ell/5$, and with $\ell = 1/H$ and
 $\rho = 3H^2\Omega_{\rm m}/8\pi G$,
@@ -248,51 +257,61 @@ $\rho = 3H^2\Omega_{\rm m}/8\pi G$,
 the inequality being the positivity of relative entropy, $S(\rho\|\sigma) =
 \Delta\langle K\rangle - \Delta S\ge0$. The contribution of matter is of the right size,
 a fraction of order $\Omega_{\rm m}/5$, comparable with the range of~\eqref{eq:an-IHubble}.
-It has the wrong sign: it grows with $\Omega_{\rm m}$, while the law asks $I$ to decrease
-with slope $-3/10$. The cold-matter weight $f = 5/4$ of Chapter~\ref{ch:massive} changes the
-size and not the sign.
+It has the wrong sign: it grows with $\Omega_{\rm m}$, while the trace ratio decreases
+with slope $-3/10$. The conditional weight $f = 5/4$ of Chapter~\ref{ch:massive} changes
+the size and not the sign.
 
 \begin{proposition}[Sign obstruction$^\dag$]\label{prop:an-sign}
-On the Hubble diamond, the saturation required by the trace law cannot be written as a
-constant ultraviolet part plus the entanglement of matter in the diamond. Its variation over
-cosmic history, if reading A holds, belongs to the vacuum part of the entanglement, that is to
-the coefficient that the heat kernel fixes, and requires that coefficient to change with
-time relative to $1/G$.
+On the Hubble diamond, the trace ratio cannot be written as a constant ultraviolet
+coefficient plus the entanglement of matter in the diamond. If the stationarity principle
+holds there (reading A), the variation of $I$ over cosmic history belongs to the vacuum
+part of the entanglement, that is to the coefficient that the heat kernel fixes, and
+requires that coefficient to change with time relative to $1/G$.
 \end{proposition}
 
 \noindent
-In a fixed theory with a fixed regulator this cannot happen. It can happen if the
-regulator of the entangled fields and the Newton constant are measured in different metrics
-related by a time-dependent conformal factor, which is what a conformal mode coupled to
-matter does. The next section returns to this.
+In a fixed theory with a fixed regulator this cannot happen. Direct computations of the
+entanglement entropy of comoving spheres in Friedmann backgrounds find the same thing: an
+area law with a cutoff fixed in physical units, whose coefficient is a constant of the
+theory and does not follow $w_{\rm tot}$ (\emph{Book One}, Chapter~6). Reading A could hold
+only if the regulator of the entangled fields and the Newton constant were measured in
+different metrics related by a time-dependent conformal factor. The next section returns
+to this.
 
-\paragraph{Reading B: the saturation is fixed and the law gives the size.} With $I = 1$ the
-law determines the equilibrium size, $\ell_{\rm eq}H = \sqrt{10/(1-3w_{\rm tot})}$: $1.58$
-in de Sitter (the value $\ell_{\rm eq}^2 = \tfrac52 L^2$ of \emph{Book One}), $1.81$ today,
-$3.16$ in the matter era, and without bound in the radiation era. The vacuum energy is
-then not determined by the law; it is an input, and the law is consistent with any constant
-$\Lambda$. Reading B is the induced-gravity reading that \emph{Book One} keeps open with the
-maximal slice. It does not need a time-dependent coefficient, and it gives up the link
-between the law and the expansion history.
+\paragraph{Reading B: the coefficient is fixed and the principle selects a size.} With a
+constant $I$ the principle holds for one size at each time, $\ell^2 = 30\,I/R$. On the
+flat slices of the clock, with $I = 1$, this is
+$\ell_{\rm st}H = \sqrt{10/(1-3w_{\rm tot})}$: $1.58$ in de Sitter space, $1.81$ today,
+$3.16$ in the matter era, and without bound in the radiation era. These radii are larger
+than the Hubble radius. In de Sitter space the diamond of a ball on a flat slice lies
+within the spacetime only for $\ell\le L$, so on that slicing no diamond has ratio one;
+along the other families of \emph{Book One} the ratio reaches one at $0.956\,L$ (closed
+slicing) and at $0.877\,L$ (edge displaced in the static patch), and never on the horizon.
+The only statement that places the value one on the horizon is the Smarr relation of
+Jacobson and Visser, $K_\Lambda = S_{\rm GH}$ for the static patch in four dimensions,
+which is an identity and involves no entanglement entropy. In reading B the vacuum energy
+is not determined; it is an input, and the principle is consistent with any constant
+$\Lambda$. Reading B is the induced-gravity reading. It does not need a time-dependent
+coefficient, and it gives up the link between the entanglement coefficient and the
+expansion history.
 
-\paragraph{The event horizon is not an equilibrium diamond.} An intermediate choice is the
-diamond of the cosmological event horizon. The combination that the law fixes,
-$(1-3w_{\rm tot})(HR_{\rm eh})^2 = 10\,I$, takes in $\Lambda$CDM the values $4.0$ today and
-in the future, $4.8$ at $a = 1/2$ and $34$ at $a = 1/10$. The last value would need
-$I = 3.4$, larger than the induced-gravity bound $I\le1$. The event-horizon diamond is
-therefore excluded as the equilibrium diamond in the matter era, whatever the
-saturation.
-
-The exact treatment of \emph{Book One} makes the exclusion complete$^\dag$. In a flat Friedmann universe the diamond of a
-ball of comoving radius $\chi$ on the clock slice $\eta_0$ has its tips at $\eta_0\pm\chi$, and on that slice the flat
-formula is exact for a uniform density. For the event horizon, $\chi_{\rm eh} = \eta_\infty - \eta_0$, so the past tip lies after
-the big bang only if $\eta_0 > \eta_\infty/2$. In $\Lambda$CDM ($\eta_\infty = 4.33\,H_0^{-1}$) this holds only for $z<1.52$: before,
-the event-horizon diamond does not exist, whatever the law. After $z = 1.52$ it exists, and the required saturation,
-$(HR_{\rm eh})^2(f\,\Omega_m + 4\Omega_\Lambda)/10$, falls monotonically from $0.57$ ($0.67$ with the weight $f = 5/4$ of cold matter)
-to the de~Sitter value $2/5$. The second law is violated throughout $0<z<1.52$, in its total form and in the form restricted
-to the dark sector (where, with $f = 1$, the required share bottoms out at $0.397$ near $z = 0$ and rises by $0.003$
-afterwards). The event horizon is excluded at all epochs, and the choice is between the Hubble diamond (reading~A) and the
-equilibrium size fixed by the law (reading~B).
+\paragraph{The event horizon is not an alternative.} The Hubble radius is a choice of size.
+An intermediate choice is the ball bounded by the cosmological event horizon. In a flat
+Friedmann universe the diamond of a ball of comoving radius $\chi$ on the clock slice
+$\eta_0$ has its tips at $\eta_0\pm\chi$, and the identity holds on that slice for any
+size. For the event horizon, $\chi_{\rm eh} = \eta_\infty - \eta_0$, so the past tip lies
+after the big bang only if $\eta_0 > \eta_\infty/2$. In $\Lambda$CDM
+($\eta_\infty = 4.33\,H_0^{-1}$) this holds only for $z<1.52$: before, the event-horizon
+diamond does not exist. After $z = 1.52$ it exists, and its trace ratio,
+$(HR_{\rm eh})^2(1-3w_{\rm tot})/10$, falls monotonically from $0.57$ ($0.67$ for the
+variant with the weight $f = 5/4$ of cold matter) to the de~Sitter value $2/5$. A ratio
+above $2/5$ that decreases throughout $0<z<1.52$ contradicts the monotonicity conjecture
+of \emph{Book One} in its total form and in the form restricted to the dark sector (where
+the share bottoms out at $0.397$ near $z = 0$ and rises by $0.003$ afterwards). Attached
+to the event horizon, the trace ratio is neither defined at all epochs nor monotonic. The
+choice is between the Hubble diamond, with a coefficient that would have to vary
+(reading~A), and a constant coefficient with a size selected by the principle
+(reading~B).
 
 % -----------------------------------------------------------------------------
 \section{The exponent of the area in four dimensions$^\ast$}\label{sec:an-frame}
@@ -305,24 +324,27 @@ area in $g$, so
   \frac{S_{\rm ent}}{S_{\rm BH}} = I_{\rm UV}\,e^{(D-2)\sigma}.
   \label{eq:an-frame}
 \end{equation}
-In four dimensions, with $I_{\rm UV} = 1$, this is $e^{2\sigma} = I$, the relation of
-\emph{Book One} between the saturation and the conformal factor. The match is suggestive and
-must not be over-read. In \emph{Book One} the exponent $2$ is the difference between the
-weights $D$ and $D-2$ of the vacuum modular energy and of the area, and it is $2$ in every
-dimension; in~\eqref{eq:an-frame} it is $D-2$, and equals $2$ only for $D = 4$. The two
-$\sigma$ are also different objects: the logarithm of a size relative to a reference size,
-and a conformal factor between two metrics. We record the agreement as a coincidence of four
-dimensions. What it does show is that the escape from Proposition~\ref{prop:an-sign} has
-the expected form: a time-dependent saturation is what one obtains when matter and gravity
-measure areas with metrics that differ by the conformal mode.
+In four dimensions, with $I_{\rm UV} = 1$, this is $e^{2\sigma} = I$, the form that
+\emph{Book One} gives to the relation $(\ell/\ell_{\rm sat})^2 = I$ between the stationary
+radius and the coefficient, where it is a normalisation convention. The match is
+suggestive and must not be over-read. In \emph{Book One} the exponent $2$ is the difference
+between the weights $D$ and $D-2$ of the vacuum term and of the area, and it is $2$ in
+every dimension; in~\eqref{eq:an-frame} it is $D-2$, and equals $2$ only for $D = 4$. The
+two $\sigma$ are also different objects: the logarithm of a size relative to a reference
+size, and a conformal factor between two metrics. We record the agreement as a coincidence
+of four dimensions. What it does show is that the escape from
+Proposition~\ref{prop:an-sign} has the expected form: a time-dependent coefficient is what
+one obtains when matter and gravity measure areas with metrics that differ by the
+conformal mode.
 
 % -----------------------------------------------------------------------------
-\section{The anomaly in the trace law$^\dag$}\label{sec:an-tracelaw}
+\section{The anomaly in the trace ratio$^\dag$}\label{sec:an-tracelaw}
 
-The trace law balances the dilatation weight of the area against the trace. The anomaly
-enters on both sides.
+The identity compares the variation of the weighted energy, which is the trace, with that
+of the area; the principle adds the entropy. The anomaly enters both.
 \begin{itemize}
-\item \emph{In the trace.} In a de Sitter phase the anomaly adds~\eqref{eq:an-dS} to the
+\item \emph{In the trace.} The identity uses the full $T^\mu{}_\mu$, and the anomaly is a
+  contribution to it like any other. In a de Sitter phase it adds~\eqref{eq:an-dS} to the
   trace of the vacuum energy, $-T_\Lambda = 4\rho_\Lambda = 3H^2/2\pi G$. The ratio is
   \begin{equation}
     \frac{\langle T\rangle_{\rm anomaly}}{T_\Lambda} = \frac{a}{\pi}\,GH^2 .
@@ -335,12 +357,12 @@ enters on both sides.
   $2S_{\rm ent}\sim 2\pi\ell^2/G$ for the area. The relative size is again
   $a\,G/\ell^2$.
 \end{itemize}
-Both corrections are of order $a$ in absolute terms, against $1/G$ for the terms the law
-balances. They are the first quantum corrections to a law written at order $1/G$, and they
-are negligible at every epoch below the Planck scale. The trace law is safe from the
-anomaly. Conversely, the anomaly cannot be the source of the dark energy within the law;
-proposals in which it is~\cite{Mottola2010} rely on infrared effects of the
-anomaly-induced mode near horizons, which are outside the local estimate made here.
+Both corrections are of order $a$ in absolute terms, against $1/G$ for the terms that the
+identity relates. They are the first quantum corrections to a relation written at order
+$1/G$, and they are negligible at every epoch below the Planck scale. Conversely, the
+anomaly cannot be the source of the dark energy at this order; proposals in which it
+is~\cite{Mottola2010} rely on infrared effects of the anomaly-induced mode near horizons,
+which are outside the local estimate made here.
 
 % -----------------------------------------------------------------------------
 \section{Limits}\label{sec:an-limits}
@@ -350,10 +372,10 @@ anomaly-induced mode near horizons, which are outside the local estimate made he
   that carry the entanglement, with a common regulator. If part of $1/G$ is fundamental, or
   comes from a sector that does not entangle across the edge in the same way, $I_{\rm UV}$ is
   smaller than one by the corresponding fraction, and still constant.
-\item The sign obstruction uses the flat modular Hamiltonian for a diamond of Hubble size,
-  as the trace law itself does in its flat form. The exact treatment of \emph{Book One} on
-  the clock slice changes the numbers at order one; the sign of the first-law term is that
-  of the energy density and does not change.
+\item The sign obstruction uses the conformal weight for a diamond of Hubble size on the
+  slice of the clock, as the trace identity does. Another weight for cold matter, such as
+  the conditional $f = 5/4$, changes the numbers at order one; the sign of the first-law
+  term is that of the energy density and does not change.
 \item The anomaly estimates are local. They do not address the infrared, state-dependent
   effects of the anomaly near horizons.
 \item The Standard Model counting~\eqref{eq:an-aSM} is that of free fields above the
@@ -372,10 +394,10 @@ Heat kernel, anomaly, $a$-theorem, log term of the sphere & established \\
 $a_{\rm SM} = 2.77$, $c_{\rm SM} = 2.36$ & established (counting) \\
 $S_{\rm ent} = A/4G_{\rm ind}$ for induced gravity & established (Jacobson; edge modes for gauge fields) \\
 $I_{\rm UV}$ fixed by field content, independent of the state & $\dag$ (reading of known results) \\
-Hubble diamond: $I = 2/5 - 3\Omega_{\rm m}/10$; matter adds at most $+\Omega_{\rm m}/5$ & $\dag$ sign obstruction \\
-Reading B: $I = 1$, law fixes $\ell_{\rm eq}$, $\Lambda$ free & $\dag$ \\
-Event horizon excluded at all epochs: no diamond before $z = 1.52$ (exact law), second law violated for $0<z<1.52$ & $\dag$ \\
+Hubble diamond: $\mathcal{I} = 2/5 - 3\Omega_{\rm m}/10$; matter adds at most $+\Omega_{\rm m}/5$ to $I$ & $\dag$ sign obstruction to $I = \mathcal{I}$ \\
+Reading B: $I = 1$, the principle selects a size, $\Lambda$ free; in de Sitter space never the horizon & $\dag$ \\
+Event horizon: no diamond before $z = 1.52$; trace ratio decreasing for $0<z<1.52$ & $\dag$ \\
 $e^{(D-2)\sigma}$ versus $e^{2\sigma}$ & $\ast$ coincidence of $D = 4$ \\
-Anomaly correction to the law: $(a/\pi)GH^2$ & $\dag$, negligible \\
+Anomaly correction to the trace ratio: $(a/\pi)GH^2$ & $\dag$, negligible \\
 \bottomrule
 \end{longtable}}}

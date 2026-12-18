@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 """Book 2, ch.6: the cold-matter weight of a baryon whose mass is dynamical: the Gross-Neveu model at large N.
 L = sum_a psi_a (i dslash) psi_a + (g^2/2)(sum_a psi_a psi_a)^2 ; auxiliary sigma ; gap equation 1/g^2 = (N/pi) ln(Lambda/m).
 Dashen-Hasslacher-Neveu baryon with n = nu N valence fermions: y = sin(pi nu/2), M_B = (2 N m/pi) y,
@@ -6,7 +7,7 @@ sigma(x) = m [1 + y (tanh(y m x - k) - tanh(y m x + k))], k = artanh(y)/2.
     int (sigma - m)^2/(2 g^2) = (N/2 pi) ln(Lambda/m) int (sigma-m)^2 : the Gaussian part of the vacuum modular Hamiltonian
     overweights the baryon by a cutoff-dependent amount, which its collective (1/N) part must remove.
 (2) Wedge (Bisognano-Wichmann, exact): Delta K = 2 pi x0 M_B ; hence the collective part carries -2 pi x0 (N/2pi) ln(Lambda/m) int (sigma-m)^2.
-(3) Precision: the saturation of Chapter 3 lives in eigenvalues of the reduced state of order exp(-2 pi m R)."""
+(3) Precision: the tangent-wedge weight of Chapter 3 lives in eigenvalues of the reduced state of order exp(-2 pi m R)."""
 import numpy as np, sympy as sp
 from scipy.integrate import quad
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)
@@ -33,7 +34,7 @@ for nu in (0.25,0.5,0.75):
 y,J,f=prof(0.02); ok(abs(J/(2*np.pi)/(2*y/np.pi)/(y**2/3)-1)<1e-3,'weakly bound baryon (nu -> 0): excess/M_B -> (y^2/3) ln(Lambda/m), the free-particle limit')
 # Laue condition: a static baryon has int T^11 = 0, so int Theta = M_B (1+1: Theta = T00 - T11) for any mass mechanism
 print('  note: Laue (int T^11 = 0) gives int Theta = M_B for any static state, whatever the mass mechanism')
-# (3) precision of the saturation
+# (3) precision needed for the tangent-wedge weight
 for mR in (2,4,8):
     print('  mR = %d : reduced-state eigenvalues near exp(-2 pi m R) = %.1e'%(mR,np.exp(-2*np.pi*mR)))
 ok(np.exp(-2*np.pi*4)<1e-10,'at mR = 4 the relevant eigenvalues are below 1e-10: beyond tensor-network precision, within reach of Gaussian multiprecision')

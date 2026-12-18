@@ -1,6 +1,7 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.9: dense matter. TOV stars with piecewise-polytrope SLy (Read et al. 2009) and stiff variants;
-# sign of the trace Theta = eps - 3p, and the saturation that a centred diamond would require,
-# I_req(l) = (G/(2 l^3)) Int_{r<l} (l^2 - r^2) Theta dV   (flat form of the trace law, Book One)
+# sign of the trace Theta = eps - 3p, and the trace ratio of a centred diamond,
+# I_req(l) = (G/(2 l^3)) Int_{r<l} (l^2 - r^2) Theta dV   (flat form of the trace identity, Book One; I_star in the text)
 import math, numpy as np
 from scipy.integrate import solve_ivp
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)
@@ -80,7 +81,7 @@ ok(s2[3]<0,'maximally stiff cores have Theta < 0 at the centre (p > eps/3)')
 # --- bounds
 ok(max(x[5] for x in res+res2)<2/9,'every star: max I_req < 2/9 (Buchdahl bound on G m/l)')
 print('   uniform-density bound (sqrt5/9) C <= 4 sqrt5/81 = %.4f (Buchdahl); largest I_req found = %.4f'%(4*math.sqrt(5)/81,max(x[5] for x in res+res2)))
-ok(max(x[5] for x in res+res2)<0.1,'no star requires I >= 1/10: no equilibrium diamond around any neutron star at late times')
+ok(max(x[5] for x in res+res2)<0.1,'no star requires I >= 1/10: no stationary diamond around any neutron star at late times')
 # uniform star analytic: max I_req = C/5 at l = R
 R=1.0; Cc=0.3; rho=3*Cc/(4*math.pi*R**3)   # G=1 units, M = C R
 ls=np.linspace(0.05,3,2000)

@@ -1,6 +1,7 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
-% Front matter: Author's Note, reading conventions, What Is New, Opening Essay
+% (c) Hugo Hertault 2026, MIT License
+% Front matter: Author's Note, reading conventions, what the book adds, Opening Essay
 % =============================================================================
 
 \chapter*{Author's Note}
@@ -9,8 +10,9 @@
 
 \noindent
 \emph{Book Zero} of this series described the dark sector by one degree of freedom of the metric, its
-conformal mode, made into a clock. \emph{Book One} asked what fixes that mode, and proposed a condition of
-equilibrium on the entanglement of causal diamonds, the trace law. Neither book said much about ordinary
+conformal mode, made into a clock. \emph{Book One} asked what constrains that mode, and found an identity
+for the causal diamonds of the cosmic expansion: the ratio of two variations, a weighted energy and an
+area, is a pure number fixed by the trace of the stress-energy. Neither book said much about ordinary
 matter. This one does. The conformal mode sees matter through a single channel, the trace of its
 stress-energy, and in the Standard Model the trace has two sources only: the masses, and the trace anomaly
 that makes nine tenths of the visible mass. The book asks what matter puts in that channel, and what the
@@ -30,16 +32,25 @@ decomposition of the nucleon comes from QCD sum rules and the lattice. The equat
 universe comes from the lattice and perturbation theory. The idea that gravity is induced by matter is
 Sakharov's, and the spectral action is due to Chamseddine and Connes. I have tried to say in each chapter what
 is theirs, and to mark what is mine. What is mine is a set of calculations and three exclusions. The
-calculations are the weight of massive matter, the conformal Fisher metric, the saturation through cosmic history,
-and the bounds from neutron stars. The exclusions say that no star hosts an equilibrium diamond, that the clock
-does not couple to the QCD anomaly, and that its potential does not oscillate if the second law holds.
+calculations are the modular energy of massive matter in large diamonds, the conformal Fisher metric, the
+trace ratio through cosmic history, and the bounds from neutron stars. The exclusions say that no stationary
+diamond surrounds a star, that the clock does not couple to the QCD anomaly, and that its potential does not
+oscillate if the monotonicity conjecture holds.
 
 \medskip
 \noindent
-Several results are negative, and they are in the main text. Matter cannot explain the growth of saturation on
-the Hubble diamond, because the sign is wrong. The total second law fails in the radiation era. The axion-like
-potential that fits the data best violates the restricted second law. Most numerical coincidences between
-particle masses are what chance gives.
+The book rests on one theorem and two conjectures, and it keeps them apart. The theorem is the trace
+identity. The conjectures are the stationarity principle, which would read the identity as a statement
+about entanglement, and the monotonicity of the trace ratio. Neither is derived here, and the text says
+each time which of the three a result depends on.
+
+\medskip
+\noindent
+Several results are negative, and they are in the main text. The entanglement of matter cannot follow the
+growth of the trace ratio on the Hubble diamond, because the sign is wrong. The total form of the
+monotonicity conjecture fails in the radiation era. The axion-like potential that fits the data best
+violates its restricted form. The weight $5/4$ of cold matter holds under a hypothesis that is not proved.
+Most numerical coincidences between particle masses are what chance gives.
 
 \vspace{1.5em}
 \begin{flushright}
@@ -55,8 +66,8 @@ Papeete, Tahiti, 2026
 \markboth{Reading Conventions}{Reading Conventions}
 
 \noindent
-The conventions are those of the previous books. Every statement of substance carries, explicitly or by
-default, one of three statuses.
+The conventions are those of the other books of the series. Every statement of substance carries,
+explicitly or by default, one of three statuses.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
@@ -67,8 +78,8 @@ default, one of three statuses.
 \midrule
 (none) & \textbf{Established.} Derived in the text from stated assumptions, or quoted from the literature with
 its reference.\\
-$^{\dag}$ & \textbf{New or conjectural.} A result of this book that we have not found in the literature, or a
-conjecture. Which of the two is said each time.\\
+$^{\dag}$ & \textbf{Result of this book, or conjecture.} A result that we have not found in the literature, or
+a conjecture. Which of the two is said each time.\\
 $^{\ast}$ & \textbf{Numerical coincidence.} An agreement that no equation in this book forces. It carries no
 evidential weight. Chapter~\ref{ch:coincidences} tests them.\\
 \bottomrule
@@ -81,32 +92,44 @@ same way. A reader who wishes to know only what the book claims can read the ope
 
 \medskip
 \noindent
-Results that are new are checked by computer algebra or numerically. The scripts are listed in
+The results of this book are checked by computer algebra or numerically. The scripts are listed in
 Appendix~\ref{app:checks}, chapter by chapter.
 
 \medskip
 \noindent
 Units are $c = \hbar = k_B = 1$ unless a formula displays them. The signature is $(-,+,+,+)$. The dimension of
 spacetime is $D$, and $D = 4$ where numbers are given. The trace of the stress tensor is written
-$\Theta = \varepsilon - 3p = -T^\mu{}_\mu$, positive for ordinary matter. The saturation of a diamond is
-$I = S_{\rm ent}/S_{\rm BH}$; on the Hubble diamond the trace law gives $I = (1-3w_{\rm tot})/10$.
+$\Theta = \varepsilon - 3p = -T^\mu{}_\mu$, positive for ordinary matter.
+
+\medskip
+\noindent
+Two symbols must not be confused. The calligraphic $\mathcal{I}$ is the \emph{trace ratio} of a causal
+diamond, the ratio of the variations of its weighted energy and of its horizon entropy; it is fixed by a
+theorem, and without further specification it refers to the Hubble diamond, where
+$\mathcal{I} = (1-3w_{\rm tot})/10$. The plain $I$ is the \emph{entanglement coefficient}, the ratio of an
+entanglement entropy to a horizon entropy, $I = S_{\rm ent}/S_{\rm BH}$; it depends on a cutoff and on the
+state. That the two are equal is a conjecture$^\dag$, the stationarity principle of \emph{Book One}.
 
 \cleardoublepage
 
-% ---------- WHAT IS NEW ----------
-\chapter*{What Is New in This Book}
-\addcontentsline{toc}{chapter}{What Is New in This Book}
-\markboth{What Is New}{What Is New}
+% ---------- WHAT THIS BOOK ADDS ----------
+\chapter*{What This Book Adds}
+\addcontentsline{toc}{chapter}{What This Book Adds}
+\markboth{What This Book Adds}{What This Book Adds}
 
 \noindent
-This page lists what is, to our knowledge, new, with its status and the chapter where it is derived. ``To our
-knowledge'' means after a search of the literature that was targeted and not exhaustive.
+Most of this book assembles and orders results that are published. This page lists what is, to our
+knowledge, its own contribution, with its status and the chapter where it is derived. ``To our knowledge''
+means after a search of the literature that was targeted and not exhaustive.
 
 \subsection*{Results}
 
 \begin{enumerate}
-\item \textbf{The excess of the modular energy of massive matter is carried by the trace.} The weight of a
-species in a large diamond is $f(w) = 1 + (1-3w)/D$, checked on the lattice (Chapter~\ref{ch:massive}).
+\item \textbf{The modular energy of massive matter in a large diamond.} It is bounded by the tangent-wedge
+weight, $0\le\Delta\langle K\rangle\le2\pi(RE-|M|)$, and on the lattice it reaches that weight up to the
+half-chain coefficient. If the weight is additive over the constituents of a body, a species of equation of
+state $w$ weighs $f(w) = 1 + (1-3w)/D$, that is $5/4$ for cold matter; the additivity is a hypothesis
+(Chapter~\ref{ch:massive}).
 \item \textbf{The Fisher information of the vacuum along the conformal direction.} It vanishes for conformal
 matter, is $m^3/16\pi$ per unit volume for a scalar, and grows with the cutoff as $m^2\Lambda/\pi^2$ for a Dirac fermion. This
 gives a Cram\'er--Rao bound on the scale (Chapter~\ref{ch:confmetric}).
@@ -114,54 +137,55 @@ gives a Cram\'er--Rao bound on the scale (Chapter~\ref{ch:confmetric}).
 $\beta m^2A$ with $\beta = 0.00225$ (lattice, Chapter~\ref{ch:confmetric}).
 \item \textbf{The crossover of the modular temperature at $l = 0$} is reached first at the edge,
 $\phi\simeq1-\exp[-0.16\,mR^2/(R-r)]$ (lattice fit, Chapter~\ref{ch:massive}).
-\item \textbf{A Cram\'er--Rao floor on the saturation}, $\delta I\ge\sqrt{I/S_{\rm BH}}$
+\item \textbf{A Cram\'er--Rao floor on the entanglement coefficient}, $\delta I\ge\sqrt{I/S_{\rm BH}}$
 (Chapter~\ref{ch:infogeo}).
-\item \textbf{The event horizon is never an equilibrium diamond}: with the exact law its diamond does not exist before
-$z = 1.52$, and after that it violates the second law (Chapter~\ref{ch:anomaly}).
+\item \textbf{The event horizon is not the diamond of the framework}: with the exact identity its diamond does
+not exist before $z = 1.52$, and after that its trace ratio decreases (Chapter~\ref{ch:anomaly}).
 \item \textbf{The sign obstruction.} On the Hubble diamond the entanglement of matter on a fixed vacuum adds at
-most $+\Omega_m/5$ to $I$, where the law requires $-3\Omega_m/10$ (Chapter~\ref{ch:anomaly}).
+most $+\Omega_m/5$ to the coefficient, where the stationarity principle requires $-3\Omega_m/10$
+(Chapter~\ref{ch:anomaly}).
 \item \textbf{The cosmic trace budget}: $90\%$ vacuum, $9\%$ dark matter, $1.5\%$ gluonic, $0.15\%$ Higgs
 (Chapter~\ref{ch:smtrace}).
 \item \textbf{A baryon whose mass is dynamical} (Gross--Neveu at large $N$, on a lattice in multiprecision): its valence
-fermions saturate the cold weight, its Dirac sea carries $0.75$ of it, and the baryon weighs as a free particle to within
+fermions reach the tangent-wedge weight, its Dirac sea carries $0.75$ of it, and the baryon weighs as a free particle to within
 $4$--$9\%$ if the collective part is weighted like the sea it cancels (Chapter~\ref{ch:smtrace}).
 \item \textbf{The low-energy theorem of QCD fixes the susceptibility, not the information metric}; in pure gauge theory the
 lattice brackets the infrared part of the latter between $0.27$ and $0.54~{\rm GeV}^3$, and the scalar glueball carries half of the
 low-energy theorem (Chapter~\ref{ch:smtrace}).
-\item \textbf{The saturation through the thresholds of the Standard Model}: $0.004$ at the electroweak crossover,
-$0.031$ at $176$~MeV, $0.0100$ at the pair threshold. The total second law fails by $\Delta I = -0.045$
-(Chapter~\ref{ch:history}).
-\item \textbf{The EDE bound under the second law restricted to the dark sector} is stricter by about $15\%$; the
-switch-off of the electron coupling moves between $z = 11.3$ and $12.8$ with the neutrino masses
-(Chapter~\ref{ch:melectron}).
-\item \textbf{No static star hosts an equilibrium diamond}: $I_{\rm req}<2/9$ by the Buchdahl bound, and at most
+\item \textbf{The trace ratio through the thresholds of the Standard Model}: $0.004$ at the electroweak crossover,
+$0.031$ at $176$~MeV, $0.0100$ at the pair threshold. The total form of the monotonicity conjecture fails by
+$\Delta\mathcal I = -0.045$ (Chapter~\ref{ch:history}).
+\item \textbf{The bound on early dark energy under monotonicity restricted to the dark sector} is stricter by
+about $15\%$; the switch-off of the electron-mass ansatz moves between $z = 11.3$ and $12.8$ with the neutrino
+masses (Chapter~\ref{ch:melectron}).
+\item \textbf{No stationary diamond surrounds a static star}: $\mathcal I_\star<2/9$ by the Buchdahl bound, and at most
 $0.041$ for realistic equations of state (Chapter~\ref{ch:dense}).
-\item \textbf{Neutrinos never violate the second law}, and the matter deficit of DESI can be carried by dust
-returned to a rising potential without a phantom phase; fitted with a free neutrino mass, the dark clock halves the
+\item \textbf{Neutrinos never violate the monotonicity conjecture}, and the matter deficit of DESI can be carried by dust
+returned to a rising potential with no phantom component; fitted with a free neutrino mass, the dark clock halves the
 tension with the oscillation minimum, from $1.9\sigma$ to about $1\sigma$, with distance priors and with the full CMB spectra and
 lensing (Chapter~\ref{ch:neutrinos}).
-\item \textbf{A neutrino mass that follows the saturation}, $m_\nu\propto I$, brings the tension below $1\sigma$ in the dark clock
+\item \textbf{A neutrino mass that follows the trace ratio}, $m_\nu\propto\mathcal I$, brings the tension below $1\sigma$ in the dark clock
 and predicts a cosmological sum of about half the laboratory value, testable against Project~8 and double-beta decay; it shares
-the zero-point caveat of the electron coupling (Chapter~\ref{ch:neutrinos}).
+the zero-point caveat of the electron-mass ansatz (Chapter~\ref{ch:neutrinos}).
 \item \textbf{The exchange law is exact in quantum cosmology}: with the clock as time the Wheeler--DeWitt equation becomes a
 Schr\"odinger equation, and the exchange of dust and potential is its energy theorem (Chapter~\ref{ch:comparison}).
 \item \textbf{A gradient coupling of the clock to a conserved current is unobservable}, and a coupling to the
 QCD anomaly is excluded below $3\times10^{-39}$~s$^{-1}$ (Chapter~\ref{ch:anomalies}).
 \item \textbf{A description-length test of mass coincidences}: $6\pi^5$ is chance, and Koide is mildly surprising
 (Chapter~\ref{ch:coincidences}).
-\item \textbf{The second law forbids an oscillating potential.} In the de Sitter future the bound becomes
+\item \textbf{Monotonicity forbids an oscillating potential.} In the de Sitter future the bound becomes
 $\dot V\ge-3H\varepsilon$. The best-fit cosine violates it from $z = 0.03$, and it later drives the dust density
-negative (Chapter~\ref{ch:potential}). On DESI~DR2, Pantheon+ and the CMB distance priors the restricted law costs
-$\Delta\chi^2 = 0.04$, and nothing with the full CMB: it leaves the preference for evolving dark energy intact and constrains
-only the future.
+negative (Chapter~\ref{ch:potential}). Against DESI~DR2, Pantheon+ and the CMB distance priors the conjecture
+costs between $0$ and $0.7$ in $\chi^2$ according to the parametrisation: it leaves the preference for evolving
+dark energy intact and constrains the future.
 \end{enumerate}
 
 \subsection*{Conjectures and connections$^\dag$}
 
 \begin{enumerate}
-\item The ultraviolet saturation is fixed by the field content, and equals $1$ if gravity is induced (reading~B,
-Chapter~\ref{ch:anomaly}); the spectral action realises it (Chapter~\ref{ch:gauge}).
-\item The weight $5/4$ holds for baryons, whose mass is anomalous. It is exact near the edge of a diamond, and holds at large
+\item The entanglement coefficient is fixed in the ultraviolet by the field content, and equals $1$ if gravity is
+induced (reading~B, Chapter~\ref{ch:anomaly}); the spectral action realises it (Chapter~\ref{ch:gauge}).
+\item The weight $5/4$ holds for baryons, whose mass is anomalous. It rests on the additive hypothesis, and holds at large
 $N$ to within $10\%$ under one assumption on the finite part of the collective modular Hamiltonian (Chapter~\ref{ch:smtrace}).
 \item A hidden confining sector whose $\theta$-angle is driven by the clock produces the axion-like potential,
 with a confinement scale of $2$~meV (Chapter~\ref{ch:potential}).
@@ -195,45 +219,50 @@ there are two such things. One is the mass parameter of the Higgs, the only dime
 Lagrangian, which gives the $W$, the $Z$, the quarks and the leptons their masses. The other is the trace anomaly:
 the running of the couplings, which gives the proton its mass even when the quarks are massless.
 
-The dark clock of the previous books is the conformal mode made into a time. Whatever matter does to it, it does
+The dark clock of the series is the conformal mode made into a time. Whatever matter does to it, it does
 through the trace $\Theta = \varepsilon - 3p$. Radiation, with $\Theta = 0$, passes through unseen. Everything else is
-counted by its masses and by its anomaly.
+counted by its masses and by its anomaly. \emph{Book One} made this exact for the causal diamonds of the
+expansion: the trace ratio of the Hubble diamond is $\mathcal I = (1-3w_{\rm tot})/10$, and conserved radiation
+does not enter it.
 
 \section*{The questions}
 
 The book asks four things of this narrow door. What information does matter carry along the conformal direction,
 in the precise sense of information geometry? How much of the trace does each part of the Standard Model contribute,
-today and at each threshold of the thermal history? Can the trace law hold where matter is densest, in neutron
-stars? And what do the anomalies, which fix so much of the structure of the Standard Model, say about the possible
-couplings of the clock?
+today and at each threshold of the thermal history? What becomes of the trace ratio where matter is densest, in
+neutron stars? And what do the anomalies, which fix so much of the structure of the Standard Model, say about the
+possible couplings of the clock?
 
 \section*{What the book achieves}
 
 \begin{itemize}
 \item The information geometry of the conformal direction: zero for conformal matter, set by the masses otherwise,
-  with the weight $5/4$ of massive matter in the first law of entanglement.
-\item The saturation through cosmic history, threshold by threshold, and the proof that the total second law fails in
-  the radiation era, so that only the law restricted to the dark sector can hold.
-\item Three exclusions: no equilibrium diamond in a star, no coupling of the clock to the QCD anomaly, and, if the
-  second law holds, no oscillating potential.
-\item Two confrontations with data: the restricted second law costs $\Delta\chi^2 = 0.04$ against DESI, Pantheon+ and the
-  microwave background, and the dark clock with a free neutrino mass halves the tension with oscillations.
-\item A classification of the couplings of the clock to matter, of which the coupling to the electron mass used in
-  the companion article on the tensions is the least costly.
+  with a bound on the modular energy of massive matter and, under one hypothesis, the weight $5/4$ of cold matter.
+\item The trace ratio through cosmic history, threshold by threshold, and the proof that the total form of the
+  monotonicity conjecture fails in the radiation era, so that only the form restricted to the dark sector can hold.
+\item Three exclusions: no stationary diamond around a star, no coupling of the clock to the QCD anomaly, and, if
+  monotonicity holds, no oscillating potential.
+\item Two confrontations with data: the restricted monotonicity costs at most $0.7$ in $\chi^2$ against DESI,
+  Pantheon+ and the microwave background, and the dark clock with a free neutrino mass halves the tension with
+  oscillations.
+\item A classification of the couplings of the clock to matter, of which an electron mass tied to the total
+  pressure is the least costly.
 \item A statistical treatment of numerical coincidences.
 \end{itemize}
 
 \section*{What it does not do}
 
-It does not derive the gauge group, the number of generations or the masses of the fermions; the trace does not see
-them. It does not solve the strong CP problem. It does not explain the late value of the saturation, of order $0.3$,
-which matter cannot produce. And it does not solve the zero-point energy problem of a mass that varies.
+It does not derive the stationarity principle or the monotonicity conjecture. It does not derive the gauge group,
+the number of generations or the masses of the fermions; the trace does not see them. It does not solve the strong
+CP problem. It does not explain the late value of the trace ratio, of order $0.3$, which is the share of the
+potential and not of matter. And it does not solve the zero-point energy problem of a mass that varies.
 
 \section*{What would break it}
 
-A measured slope of dark energy at $z<0.3$ that turns back down would refute the second law. An electron mass at
-recombination equal to today's would refute the coupling of the tensions article. A fifth force from the clock would
-show that it is not a constrained mode of the metric. Chapter~\ref{ch:open} lists these and the rest.
+A total equation of state that turns back up at $z<0.3$ would refute the monotonicity conjecture. An electron mass
+at recombination equal to today's would refute the electron-mass ansatz of Chapter~\ref{ch:melectron}. A fifth
+force from the clock would show that it is not a constrained mode of the metric. Chapter~\ref{ch:open} lists these
+and the rest.
 
 \section*{How to read this book}
 
@@ -257,16 +286,16 @@ groups, coincidences, the potential of the clock.\\
 \emph{The short route.} This essay, Chapters~\ref{ch:massive}, \ref{ch:smtrace}, \ref{ch:history},
 \ref{ch:potential} and~\ref{ch:open}. \emph{The route of the particle physicist.} Chapters~\ref{ch:anomaly},
 \ref{ch:smtrace}, \ref{ch:anomalies}, \ref{ch:gauge} and~\ref{ch:coincidences}, which use the clock only through the
-trace law. \emph{The route of the sceptic.} The sign obstruction of Chapter~\ref{ch:anomaly}, the failure of the
-total second law in Chapter~\ref{ch:history}, Chapters~\ref{ch:coincidences}, \ref{ch:potential}
+trace identity. \emph{The route of the sceptic.} The sign obstruction of Chapter~\ref{ch:anomaly}, the failure of the
+total form of monotonicity in Chapter~\ref{ch:history}, Chapters~\ref{ch:coincidences}, \ref{ch:potential}
 and~\ref{ch:open}.
 
 \medskip
 \noindent
-A reader who has not read the previous books needs only this from them: the dark clock is a scalar field $\varphi$ with
+A reader who has not read the other books needs only this from them: the dark clock is a scalar field $\varphi$ with
 $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1$, carrying a dust of density $\varepsilon$ and a potential $V(\varphi)$,
-with the exchange $\dot\varepsilon + 3H\varepsilon = -\dot V$; and the trace law relates the saturation of the Hubble diamond
-to the equation of state, $I = (1-3w_{\rm tot})/10$, with a second law, restricted to the clock, that bounds the fall
-of $V$.
+with the exchange $\dot\varepsilon + 3H\varepsilon = -\dot V$; the trace identity fixes the trace ratio of the Hubble diamond
+by the equation of state, $\mathcal I = (1-3w_{\rm tot})/10$; and a conjecture, the monotonicity of the share of the clock
+in that ratio, bounds the fall of $V$.
 
 \cleardoublepage

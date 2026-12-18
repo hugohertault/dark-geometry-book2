@@ -1,9 +1,10 @@
+# (c) Hugo Hertault 2026, MIT License
 """Book 2, ch.15: the dark clock as the time of quantum cosmology (flat FRW minisuperspace, mimetic dust with potential).
 H_tot = N [ -(2 pi G/3) p_a^2/a + p_phi + a^3 V(phi) ]  (Brown-Kuchar form of a dust clock with a potential).
 Checks: (1) Hamilton's equations give phi = t, Friedmann with eps = p_phi/a^3, and the exchange law eps' + 3 H eps = -V'.
 (2) Quantum: i d_phi Psi = h(phi) Psi with h = (2 pi G/3) p_a^2/a - a^3 V(phi) (sign of the dust amount); for any state,
     d<h>/dphi = <d h/d phi> = -<a^3> dV/dt: the exchange law holds for expectation values exactly (checked on a grid).
-(3) Mean-field closure: V is fixed by the trace law through <rho>, <eps>; its relative fluctuation is bounded below by the
+(3) Mean-field closure: V is fixed by the closure through <rho>, <eps>; its relative fluctuation is bounded below by the
     Cramer-Rao floor of Chapter 1, sqrt(I/S_BH) ~ 1e-61 today."""
 import numpy as np, sympy as sp
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)
@@ -40,5 +41,5 @@ lhs=np.gradient(Es,ts); err=np.max(np.abs(lhs[1:-1]-Ds[1:-1]))/np.max(np.abs(Ds)
 ok(err<2e-2,'quantum: d<h>/dt = <dh/dt> = -<a^3> dV/dt along a wave packet (relative error %.1e)'%err)
 # (3) size of the mean-field nonlinearity
 I=0.31; SBH=2.3e122
-print('   Cramer-Rao floor on the saturation today: sqrt(I/S_BH) = %.1e'%np.sqrt(I/SBH))
+print('   Cramer-Rao floor on the entanglement coefficient today: sqrt(I/S_BH) = %.1e'%np.sqrt(I/SBH))
 ok(np.sqrt(I/SBH)<1e-60,'the closure, a law for expectation values, departs from linear quantum evolution by less than 1e-60')

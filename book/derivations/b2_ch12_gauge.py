@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.12: gauge groups. One-loop running (non-unification in the SM), a-coefficient shares, sin^2 theta_W = 3/8
 import math, numpy as np
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)

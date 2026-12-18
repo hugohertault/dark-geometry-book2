@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 """Book 2, ch.4: Fisher information of the vacuum of a ball along the conformal direction (m -> m e^{d sigma}),
 free massive scalar in 3+1 dimensions on the radial lattice of Book One (b1_ch6_modular_ball.py), lattice spacing 1.
 Reduced Gaussian state of the ball, sigma = 2 cov = diag(2X, 2P). The quantum Fisher information solves the Lyapunov

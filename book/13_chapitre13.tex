@@ -1,7 +1,8 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 13: Mass Relations and Coincidences
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
 % Conventions: masses in MeV (PDG 2024) unless stated.
 % Checks: derivations/b2_ch13_masses.py (all pass).
 % =============================================================================
@@ -69,11 +70,11 @@ A formula that reproduces a measured number to relative precision $\epsilon$ sup
 bits. To be specified, it must be chosen among the formulas of comparable simplicity that one would have tried,
 which costs $\log_2 N$ bits if there are $N$ of them. The net information is
 \begin{equation}
-  \mathcal I_{\rm net} = \log_2\frac1\epsilon - \log_2 N ,
+  b_{\rm net} = \log_2\frac1\epsilon - \log_2 N ,
   \label{eq:co-mdl}
 \end{equation}
-and a coincidence is evidence for a structure only when $\mathcal I_{\rm net}$ is large and positive. Equivalently,
-$2^{-\mathcal I_{\rm net}}$ is the expected number of chance matches. We apply it to two cases.
+and a coincidence is evidence for a structure only when $b_{\rm net}$ is large and positive. Equivalently,
+$2^{-b_{\rm net}}$ is the expected number of chance matches. We apply it to two cases.
 
 \paragraph{The proton-to-electron mass ratio.} $6\pi^5 = 1836.118$ agrees with $m_p/m_e = 1836.153$ to
 $1.9\times10^{-5}$~\cite{Lenz1951}, that is $15.7$ bits. Among the $3.6\times10^5$ formulas
@@ -84,7 +85,7 @@ costs $18.5$ bits. The net information is negative, $-2.8$ bits: the agreement i
 drawn log-uniformly over five decades, $Q$ falls within the observed distance of one of the $31$ fractions
 between $1/3$ and $1$ with denominator at most $12$ with probability $4.6\times10^{-4}$. Allowing a few tens of
 alternative symmetric forms of comparable simplicity brings the chance probability to about $10^{-2}$, that is
-$\mathcal I_{\rm net}\approx5$--$7$ bits. Koide is mildly surprising, at the level of two to three standard
+$b_{\rm net}\approx5$--$7$ bits. Koide is mildly surprising, at the level of two to three standard
 deviations after the search is accounted for, and not compelling.
 
 % -----------------------------------------------------------------------------
@@ -99,10 +100,9 @@ Every numerical coincidence met in this book is listed here, with the reason it 
 Coincidence & Where & Status \\
 \midrule
 The angle $\theta_H$ is the Bhattacharyya angle of $p = 2/3$ & Ch.~\ref{ch:infogeo} & $\ast$, no family derives it \\
-The weight $\Delta = D$ matches the trace law & Ch.~\ref{ch:relent}, \ref{ch:massive} & $\ast$, a coincidence of moments \\
+The factor $(D+1)/D$ equals the small-ball formula at $\Delta = D$ & Ch.~\ref{ch:relent}, \ref{ch:massive} & $\ast$, a coincidence of moments \\
 $e^{(D-2)\sigma}$ equals $e^{2\sigma}$ & Ch.~\ref{ch:anomaly} & $\ast$, only for $D = 4$ \\
 $\rho_\Lambda^{1/4}$ close to the neutrino masses & Ch.~\ref{ch:neutrinos} & $\ast$, factor $4$ to $22$ \\
-$\delta_*$ of the order of $2\alpha$ & Ch.~\ref{ch:melectron} & $\ast$, not used \\
 Koide's $Q = 2/3$ & this chapter & $\ast$, $\sim5$--$7$ net bits \\
 $m_p/m_e\simeq6\pi^5$ & this chapter & $\ast$, negative net bits \\
 \bottomrule
@@ -116,7 +116,7 @@ kind~\eqref{eq:co-mdl} with a large margin. No relation in the table does.
 % -----------------------------------------------------------------------------
 \section{What the framework says about masses}\label{sec:co-framework}
 
-The trace law and the clock involve masses only through the trace. They are blind to the origin of a mass
+The trace identity and the clock involve masses only through the trace. They are blind to the origin of a mass
 (Chapter~\ref{ch:smtrace}), they cannot see a universal rescaling (Chapter~\ref{ch:confmetric}), and the
 couplings of the clock that would make masses evolve are bounded by the zero-point energy
 (Chapters~\ref{ch:melectron} and~\ref{ch:neutrinos}). Nothing in them predicts a mass ratio. This is the
@@ -146,6 +146,6 @@ Georgi--Jarlskog: double ratio $10.4$ vs $9$ & approximate, with a mechanism \\
 Koide: $Q = 0.6666645(51)$; pole masses only; fails for quarks & $\ast$ \\
 Description-length test & $\dag$ (method applied here) \\
 $6\pi^5$: $-2.8$ net bits; Koide: $5$--$7$ net bits & $\dag$ verdicts \\
-No mass ratio follows from the trace law or the clock & statement of scope \\
+No mass ratio follows from the trace identity or the clock & statement of scope \\
 \bottomrule
 \end{longtable}}}

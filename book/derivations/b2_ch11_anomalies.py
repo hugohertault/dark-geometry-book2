@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.11: anomalies of the Standard Model and the couplings of the clock
 import sympy as sp, math
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)

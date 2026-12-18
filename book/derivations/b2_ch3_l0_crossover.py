@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 """Book 2, ch.3: the l = 0 crossover of the local modular inverse temperature between the conformal profile
 (R^2 - r^2)/2R and the bound R - r, as a function of mR. Lattice: free scalar, 3+1, 40 sites in the ball, probe width s,
 260 digits (runs in lattice_runs/l0_crossover.json, produced with the lattice code of Book One).

@@ -1,4 +1,5 @@
-# Book 2, ch.7: the saturation I = (1-3 w_tot)/10 of the Hubble diamond through the thermal history of the Standard Model
+# (c) Hugo Hertault 2026, MIT License
+# Book 2, ch.7: the trace ratio I = (1-3 w_tot)/10 of the Hubble diamond through the thermal history of the Standard Model
 # T > 10 MeV: w(T) from Saikawa & Shirai (2018, updated 2024), data file eos_w.dat (lattice QCD + perturbative SM), sampled values below.
 # T < 10 MeV: e+e- annihilation computed here with exact Fermi-Dirac statistics and entropy conservation.
 import math, numpy as np
@@ -57,7 +58,7 @@ print('   total decrease of I in the radiation era (sum of falls): %.4f'%tot)
 x=me/Ts[k]; re,pe=fd(x,1); we_=pe/re
 f=1+(1-3*we_)/4
 print('   at the e+e- peak: w(e+-) = %.3f, f = %.3f -> I_peak with the weight = %.4f'%(we_,f,f*I(ws[k])))
-# --- the electron-mass coupling of the tensions article: X = max(0, 3 w_tot), delta(T) = delta* (X/X*)^(1/2)
+# --- the electron-mass coupling of the tensions paper: X = max(0, 3 w_tot), delta(T) = delta* (X/X*)^(1/2)
 Orh2,Omh2,zrec=4.15e-5,0.1430,1090
 rr=Orh2*(1+zrec)/Omh2; Xstar=3*(rr/3)/(1+rr)
 print('   X* = 3 w_tot(z=1090) = %.4f'%Xstar)

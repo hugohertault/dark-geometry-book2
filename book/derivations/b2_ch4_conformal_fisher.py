@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.4: Fisher information of the vacuum along the conformal direction (sigma -> sigma + d sigma
 # rescales every mass, m -> m e^{d sigma}, at fixed reference lengths).
 import math, numpy as np, sympy as sp

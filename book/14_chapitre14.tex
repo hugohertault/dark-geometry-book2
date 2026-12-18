@@ -1,7 +1,8 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 14: The Clock's Potential and Particle Physics
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
 % Conventions: units H_0 = 1 and \rho_{crit,0} = 1 in the numerics; \varphi = t.
 % Checks: derivations/b2_ch14_potential.py (all pass).
 % =============================================================================
@@ -10,7 +11,7 @@
 
 \begin{flushright}\itshape
 ``A potential that is a function of time is a history.\\
-The second law decides which histories are allowed.''
+Not every history is allowed.''
 \end{flushright}
 
 \bigskip
@@ -26,17 +27,18 @@ of the universe, and that among potentials chosen in advance the axion-like form
 \end{aligned}
   \label{eq:po-cos}
 \end{equation}
-captures most of the preference of DESI for an evolving dark energy~\cite{HertaultClock}. The closure fixes $V$
-in terms of the saturation, and moves the question to $I(t)$. The question of this chapter is the one left
-open since the beginning: what physics could give the clock its potential?
+captures most of the preference of DESI for an evolving dark energy~\cite{HertaultClock}; it is the best of the
+forms tested, and the data do not prefer it to the CPL form. The closure of \emph{Book One} trades $V(t)$ for the
+trace ratio $\mathcal{I}(t)$ of the Hubble diamond, and moves the question to that function. The question of
+this chapter is the one left open since the beginning: what physics could give the clock its potential?
 
-The answer has two parts, both new. A concrete mechanism exists: a hidden confining gauge sector whose
+The answer has two parts. A concrete mechanism exists: a hidden confining gauge sector whose
 $\theta$-angle is driven by the clock produces exactly the form~\eqref{eq:po-cos}, with a confinement scale of
-$2$~meV. But the second law of saturation, in either form, forbids it: an oscillating potential must decline,
-and in a universe approaching de Sitter the law allows the potential to decline only as fast as the remaining
-dust. If the second law holds, the potential of the clock is not periodic, and the thawing of dark energy
-suggested by DESI stops, as the closure article predicted~\cite{HertaultClosure}. The data do not object: imposed
-on the free reconstruction, the restricted law costs $\Delta\chi^2 = 0.04$.
+$2$~meV. But the monotonicity conjecture$^\dag$ of \emph{Book One}, in either form, forbids it: an oscillating
+potential must decline, and in a universe approaching de Sitter space the conjecture allows the potential to
+decline only as fast as the remaining dust. If the conjecture holds, the potential of the clock is not periodic.
+The data on the past do not object: imposed on free reconstructions of the dark energy, monotonicity costs less
+than one unit of $\chi^2$~\cite{HertaultClosure}.
 
 % -----------------------------------------------------------------------------
 \section{Potentials for a dark energy}\label{sec:po-lit}
@@ -75,14 +77,14 @@ $G_h$ confines at about a millielectronvolt. Its glueballs have masses of a few 
 colder than the photons, or never in equilibrium with them, to respect the bound on extra radiation. The coupling
 of the clock to $G_h$ exceeds the bound on its coupling to QCD (Chapter~\ref{ch:anomalies}) by more than
 $10^{21}$, which is acceptable if the clock couples to $G_h$ and not to $SU(3)$. As a mechanism this is
-economical: one gauge group, one coupling, no new field, and the form of the best potential is reproduced, not
-assumed.
+economical: one gauge group, one coupling, no further field, and the form of the benchmark potential is
+reproduced, not assumed.
 
 % -----------------------------------------------------------------------------
-\section{\texorpdfstring{The second law forbids an oscillating potential$^\dag$}{The second law forbids an oscillating potential}}\label{sec:po-second}
+\section{\texorpdfstring{Monotonicity forbids an oscillating potential$^\dag$}{Monotonicity forbids an oscillating potential}}\label{sec:po-second}
 
-\emph{Book One} wrote the restricted second law, $dI_{\rm clock}/dt\ge0$, as a bound on how fast the potential may
-fall:
+\emph{Book One} wrote the restricted form of the conjecture, $d\mathcal{I}_{\rm clock}/dt\ge0$, as a bound on
+how fast the potential may fall:
 \begin{equation}
   \dot V\;\ge\;-H\big[w_{\rm tot}\,\varepsilon + 4(1+w_{\rm tot})\,V\big].
   \label{eq:po-bound}
@@ -90,7 +92,7 @@ fall:
 We integrated the background of the dark clock with the benchmark~\eqref{eq:po-cos} (age $0.947\,H_0^{-1}$, dust
 fraction $0.38$ today, potential peaking at $z\simeq0.6$). The bound is violated from $z = 0.03$ onward, during the
 whole decline of the potential that follows, until $V$ reaches its minimum at $a = 1.9$, some twelve billion years
-from now. The total law $dw_{\rm tot}/dt\le0$ is violated from $z = 0.04$. Every later period of the cosine opens a
+from now. The total form, $dw_{\rm tot}/dt\le0$, is violated from $z = 0.04$. Every later period of the cosine opens a
 new window of violation (five up to $t = 12\,H_0^{-1}$).
 
 The cosine also fails in a second, independent way. Once the potential rises again after its minimum, the exchange
@@ -99,7 +101,7 @@ from now. From then on the dark sector is phantom, $w_{\rm dark}<-1$, which the 
 forbids as long as the dust density is positive. A periodic potential cannot keep rising without emptying the
 dust that pays for the rise.
 
-The violation is not specific to the parameters. As the universe approaches de Sitter, $\varepsilon\to0$ and
+The violation is not specific to the parameters. As the universe approaches de Sitter space, $\varepsilon\to0$ and
 $1+w_{\rm tot}\simeq\varepsilon/\rho$, and~\eqref{eq:po-bound} becomes
 \begin{equation}
   \dot V\;\ge\;-3H\varepsilon .
@@ -107,10 +109,10 @@ $1+w_{\rm tot}\simeq\varepsilon/\rho$, and~\eqref{eq:po-bound} becomes
 \end{equation}
 The potential can fall only as fast as the dilution of the dust that is left, which with the exchange
 equation $\dot\varepsilon + 3H\varepsilon = -\dot V$ means that the dust can at most stay constant. A potential that falls
-by more than the remaining dust density violates the law.
+by more than the remaining dust density violates the conjecture.
 
 \begin{proposition}[No oscillating potential$^\dag$]\label{prop:po-osc}
-If the second law of saturation holds in its restricted form, the potential of the dark clock cannot oscillate
+If the monotonicity conjecture holds in its restricted form, the potential of the dark clock cannot oscillate
 with an amplitude larger than the dust density at late times. In particular the form~\eqref{eq:po-cos}, and any
 periodic potential reaching its minimum in a dark-energy-dominated era, is excluded, and its rise after the minimum
 makes the dust density negative; so is a hidden
@@ -118,31 +120,39 @@ $\theta$-angle driven linearly by the clock, unless its susceptibility is far be
 \end{proposition}
 
 \noindent
-The two results of this chapter are therefore in conflict, and the conflict is useful. Either the second law
-holds, and the clock potential is monotonic at late times, with the thawing of dark energy stopping now;
-or the potential oscillates, as the best simple fit and the hidden-sector mechanism suggest, and the second
-law is false. The data decide between them through the slope of $w_{\rm tot}$ at $z<0.3$, which DESI and the
-next surveys will measure. This sharpens the prediction of the closure article into a statement about particle
-physics.
+The two results of this chapter are therefore in conflict, and the conflict is useful. Either the conjecture
+holds, and the potential of the clock falls at late times no faster than the bound~\eqref{eq:po-dS} allows; or the
+potential oscillates, as the benchmark and the hidden-sector mechanism suggest, and the conjecture is false.
+The conjecture does not ask dark energy to stop evolving: it bears on the total equation of state, and a slow,
+continued thawing is compatible with it (\emph{Book One}, Chapter~7). What it excludes is a total equation of
+state that turns back up, as it does along the cosine from $z = 0.04$ and along the future branch of the
+extrapolated CPL fit. The data decide through the expansion at low redshift, where the condition reads
+$j\ge q(1+2q)$ for the jerk and the deceleration parameter, and through the concavity of $\ln D_H$ in
+$\ln(1+z)$, which the radial distances of the next surveys will test. A question about the kinematics of the
+expansion thus becomes a statement about particle physics.
 
-\paragraph{What the data say about the law$^\dag$.} The past history can be tested now. We took the free reconstruction of
-the closure article, a dark-energy density with four spline nodes fitted to DESI~DR2, Pantheon+ and the Planck distance
-priors~\cite{HertaultClosure}, and evaluated on each sample of its chain the dark-sector saturation
-$I_{\rm clock} = \Theta_{\rm dark}/(10\rho_{\rm tot})$, with $\Theta_{\rm dark} = \omega_c a^{-3} + \rho_{\rm DE} - 3p_{\rm DE}$, which does not
-depend on how the exchange splits dust and potential. Half of the posterior ($50\%$ for $z\le2$, $41\%$ for $z\le3$) obeys
-the restricted law, against $47\%$ and $39\%$ for the total law ($49\%$ for $z\le2$ in the chain of the article; the
-difference is sampling); the violations sit near $z\simeq0.8$ and are a few
-$10^{-4}$ of $I_{\rm clock}$. The best history that obeys the law has $\chi^2$ higher by $0.04$ than the best overall, and lower
-by $11.9$ than $\Lambda$CDM, with four more parameters. The second law therefore does not remove the preference of DESI for an
-evolving dark energy; it constrains only the future, where the cosine and every periodic potential fail. Script
-\texttt{b2\_ch14\_restricted\_fit.py}.
+\paragraph{What the data say about the conjecture.} The past history can be tested now.
+In~\cite{HertaultClosure} the dark-energy density is a cubic spline through four free nodes, fitted to DESI~DR2,
+Pantheon+ and the Planck distance priors, in three spline families that differ by the position of the nodes and
+by the boundary condition today. After optimisation, imposing the monotonicity of the total ratio on $0\le z\le2$
+raises $\chi^2$ by $0.02$, $0.69$ and $0$ in the three families. A history with $\mathcal{I}\ge1/10$ that
+satisfies the total form satisfies the restricted one, which therefore costs no more. The fraction of the
+posterior for which $\mathcal{I}_{\rm clock}$ is monotonic is $0.41$, $0.20$ and $0.74$, against $0.38$, $0.18$
+and $0.70$ for the total ratio (\emph{Book One}, Chapter~7); these fractions vary by a factor of four with the
+interpolation and are not a measure of support. The monotonic histories keep the advantage of about $12$ in
+$\chi^2$ over $\Lambda$CDM, with four more parameters. A check on the radial distances of DESI alone, which
+needs no interpolation, finds no significant departure from concavity. The conjecture is compatible with the
+data and is not tested by them at a significant level. It does not remove the preference of DESI for an evolving
+dark energy; its content lies in the continuation, where the cosine and every periodic potential fail.
 
-The same test with the full microwave background (CLASS, Planck \texttt{plik-lite} and PR4 lensing, DESI~DR2, Pantheon+, free
-neutrino mass; Chapter~\ref{ch:neutrinos}) uses the narrower $w_0w_a$ family. There $71\%$ of the posterior obeys the restricted law
-on $0<z<2$ ($65\%$ the total law), the best fit obeys it, and its $\chi^2$ is lower than that of $\Lambda$CDM by $7.2$. The conclusion is
-unchanged: the past does not object to the law.
+The same test with the full microwave background (CLASS, Planck \texttt{plik-lite} and PR4 lensing, DESI~DR2,
+Pantheon+, free neutrino mass; Chapter~\ref{ch:neutrinos}) uses the narrower CPL family. There $71\%$ of the
+posterior obeys the restricted form on $0<z<2$ ($65\%$ the total form), the best fit obeys it, and its $\chi^2$
+is lower than that of $\Lambda$CDM by $7.2$. On the CPL chains of~\cite{HertaultTensions}, with the Planck PR4
+likelihood, about a quarter of the samples violate the restricted form, always at $z = 0$. The conclusion is the
+same: the past does not object to the conjecture, and a measurement of $w_0$ and $w_a$ that tightened around
+the present central values would decide.
 
-% -----------------------------------------------------------------------------
 \section{The strong CP problem}\label{sec:po-cp}
 
 The QCD axion solves the strong CP problem because it is a dynamical field that relaxes $\theta_{\rm QCD}$ to zero.
@@ -156,8 +166,8 @@ alongside the clock, as a component of the dark matter in addition to the mimeti
 
 Chapter~\ref{ch:anomalies} found that a derivative coupling of the clock to baryon number is unobservable today and
 biases sphalerons above the electroweak crossover, generating a baryon asymmetry $n_B/s\sim\mu/(g_*T_F)$ with
-$\mu\simeq10^{-6}$~GeV~\cite{Shen2018,CarrollShu2006}. The second law plays no role there: the radiation era has
-$I\simeq0$ and the coupling does not touch the potential. Nothing relates $\mu$ to the parameters of the potential;
+$\mu\simeq10^{-6}$~GeV~\cite{Shen2018,CarrollShu2006}. The monotonicity conjecture plays no role there: the
+radiation era has $\mathcal{I}\simeq0$ and the coupling does not touch the potential. Nothing relates $\mu$ to the parameters of the potential;
 the two couplings would be independent inputs. We record the mechanism as available, with the caveats of
 Chapter~\ref{ch:anomalies}, and not as a prediction.
 
@@ -168,9 +178,10 @@ Chapter~\ref{ch:anomalies}, and not as a prediction.
 \item The hidden-sector mechanism uses the dilute-instanton form of $E(\theta)$; for large-$N$ gauge groups $E(\theta)$
   is multi-branched and not periodic in the same way, which changes the shape but not the conclusion that the
   potential falls periodically.
-\item The second-law test uses the benchmark parameters and a $\Lambda$CDM-like background with no other component;
+\item The test of the benchmark uses its best-fit parameters and a background with no other component;
   the asymptotic argument~\eqref{eq:po-dS} does not depend on them.
-\item The proposition assumes the restricted second law, itself a conjecture (\emph{Book One}, Chapter~7).
+\item The proposition assumes the restricted form of the monotonicity conjecture, which has no derivation
+  (\emph{Book One}, Chapter~7).
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -182,11 +193,11 @@ Result & Status \\
 \midrule
 Axion-like benchmark fits DESI ($\Delta\chi^2 = -6.7$) & \emph{Book Zero} \\
 Hidden $\theta$-angle driven by the clock gives the benchmark; $\chi_h^{1/4} = 1.9$~meV & $\dag$ mechanism \\
-Benchmark violates the second law from $z = 0.03$ to the minimum of $V$ ($a = 1.9$), and again each period & $\dag$ \\
+Benchmark violates the restricted monotonicity from $z = 0.03$ to the minimum of $V$ ($a = 1.9$), and again each period & $\dag$ \\
 Benchmark drives the dust density negative at $a = 2.3$ (phantom) & $\dag$ \\
 Late de Sitter: $\dot V\ge-3H\varepsilon$; no oscillating potential & $\dag$ proposition \\
-Second law $\Leftrightarrow$ thawing stops: testable through $dw_{\rm tot}/dz$ at $z<0.3$ & $\dag$ prediction \\
-Restricted law on DESI + SN + CMB: costs $\Delta\chi^2 = 0.04$ (distance priors), $0$ (CMB spectra and lensing, $w_0w_a$) & $\dag$ \\
+Monotonicity excludes a total equation of state that turns back up; a slow thawing may continue & \emph{Book One}; testable through $j\ge q(1+2q)$ at low redshift \\
+Monotonicity on DESI + SN + CMB priors: costs $0$ to $0.7$ in $\chi^2$ depending on the spline; CPL with CMB spectra: best fit obeys it & \cite{HertaultClosure}; $\dag$ for the CPL chains \\
 Clock cannot solve strong CP & $\dag$ \\
 Spontaneous baryogenesis available, independent of the potential & known mechanism \\
 \bottomrule

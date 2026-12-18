@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.3: the excess of the modular energy of massive matter is carried by the trace.
 # Usage: python -I b2_ch3_trace_weight.py <dir>, where <dir> holds the JSON files of
 #   massive-modular-energy/results plus derivations/lattice_runs/ (l = 4, 8, 10, made for this chapter with

@@ -1,7 +1,8 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 2: Relative Entropy and Modular Flow
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = k_B = 1; D = spacetime dimension; entropies in nats.
 % Checks: derivations/b2_ch2_relent.py (all pass).
 % =============================================================================
@@ -25,13 +26,15 @@ its second order is the Fisher information, which in holography equals the canon
 energy of gravitational perturbations. These are established results, and the first
 four sections review them.
 
-The last three sections apply them to the trace law of \emph{Book One}. The result is a
-clean separation of what enters it. The vacuum energy and the vacuum entanglement are
-numbers that relative entropy cannot see; they enter through the normalisation of the
-modular Hamiltonian and the area law, and they are what the trace law balances. Matter
-enters only through its relative entropy to the vacuum, which is positive. Radiation
-drops out to all orders. Massive matter carries a term in the trace whose coefficient
-changes with the size of the diamond, and its two known limits fit a single formula.
+The last three sections apply them to the trace identity of \emph{Book One} and to
+the stationarity principle$^\dag$ that would read it as a statement about
+entanglement. The result is a clean separation of what enters them. The vacuum energy
+and the vacuum entanglement are numbers that relative entropy cannot see; they enter
+through the normalisation of the weighted energy and through the area law, and they
+are what the principle balances. Matter enters only through its relative entropy to
+the vacuum, which is positive. Thermal radiation drops out to all orders. Massive
+matter carries a term in the trace whose coefficient changes with the size of the
+diamond.
 
 % -----------------------------------------------------------------------------
 \section{Relative entropy in quantum field theory}\label{sec:re-qft}
@@ -82,7 +85,7 @@ $\rho = \sigma$, for any small perturbation of the vacuum
 \end{equation}
 the \emph{first law of entanglement}~\cite{Blanco2013}. Positivity of the finite version,
 $\Delta S \le \Delta\langle K\rangle$, is Casini's form of the Bekenstein
-bound~\cite{Casini2008}, already met in \emph{Book One}, Chapter~3.
+bound~\cite{Casini2008}, met in \emph{Book One}, Chapter~3.
 
 % -----------------------------------------------------------------------------
 \section{Second order: Fisher information and canonical energy}\label{sec:re-second}
@@ -127,7 +130,7 @@ theory~\cite{Speranza2016}. For a uniform perturbation,
   + O\big(R^{2\Delta}\big),
   \label{eq:cgm}
 \end{equation}
-for $D/2 < \Delta < D$. Three features matter for this book. The correction is a term in
+for $D/2 < \Delta < D$ and to first order in the state. Three features matter for this book. The correction is a term in
 the \emph{trace} of the stress tensor. Its coefficient depends on the operator that
 breaks conformal invariance. And for $\Delta \le D/2$ the last term, which is not of
 first-law type, dominates at small $R$; at $\Delta = D/2$ the coefficient diverges and is
@@ -141,11 +144,22 @@ what the thermodynamic derivations cannot fix.
 % -----------------------------------------------------------------------------
 \section{The modular free energy of a diamond$^\dag$}\label{sec:re-free}
 
-The trace law of \emph{Book One} (Chapter~6) follows from one principle: the conformal
-mode of a causal diamond extremises its modular free energy
-$\Phi = \langle K\rangle - S_{\rm ent}$ under dilatations~\cite{HertaultTrace}. It is
-tempting to read $\Phi$ as a relative entropy, since~\eqref{eq:relent-dk-ds} has the
-same shape. This reading is wrong, and correcting it clarifies what the trace law is.
+\emph{Book One} (Chapter~6) proves the trace identity~\cite{HertaultTrace}: along the
+flow of a comoving ball of radius $\ell$ in a Friedmann universe, the weighted
+energy $K$, defined by~\eqref{eq:kball} with the total energy density, and the
+Bekenstein--Hawking entropy of the edge vary in the ratio
+\begin{equation}
+  \mathcal{I}\equiv\frac{dK}{dS_{\rm BH}} = \frac{R\,\ell^2}{2(D^2-1)} ,
+  \label{eq:re-identity}
+\end{equation}
+which is $R\ell^2/30$ in four dimensions and $(1-3w_{\rm tot})/10$ at the Hubble radius.
+The identity is a theorem of general relativity and involves no entropy of matter. The
+stationarity principle$^\dag$ is the conjecture that links it to entanglement: with
+an area-law entropy $S_{\rm ent} = I\,A/4G$ of constant coefficient, the modular free
+energy $\Phi = \langle K\rangle - S_{\rm ent}$ is stationary along the flow, which is
+equivalent to $I = \mathcal{I}$. It is tempting to read $\Phi$ as a relative entropy,
+since~\eqref{eq:relent-dk-ds} has the same shape. This reading is wrong, and correcting
+it clarifies what the identity measures and what the principle adds.
 
 \begin{proposition}[Decomposition]\label{prop:decomp}
 Let $\sigma_\ell$ be the vacuum of a ball of radius $\ell$, $\hat K_\ell$ its normal-ordered
@@ -172,13 +186,18 @@ Four consequences follow, each checked in \texttt{b2\_ch2\_relent.py}.
 
 \paragraph{1. $\Phi$ is a free energy, and it is negative.} The second bracket
 of~\eqref{eq:decomp} contains the full area-law entropy of the vacuum, with the
-weight $D-2$ under dilatations, and it is this term that the trace law balances against
-the vacuum energy, of weight $D$. At the equilibrium of \emph{Book One},
-$\Phi_{\rm eq} = -(2/D)\,S_{\rm eq}$, that is $-S_{\rm eq}/2$ in four dimensions.
-The trace law is not a statement of positivity of relative entropy; it is the
-stationarity of a free energy whose leading terms are both properties of the vacuum.
-The companion paper~\cite{HertaultTrace} states the same decomposition and checks it
-numerically.
+weight $D-2$ under dilatations, and it is this term that the stationarity principle
+balances against the vacuum energy, of weight $D$. For a pure vacuum the stationary
+point of \emph{Book One} has $\Phi_* = -(2/D)\,S_*$, that is $-S_*/2$ in four
+dimensions. The principle is not a statement of positivity of relative entropy; it is
+the stationarity of a free energy whose leading terms are both properties of the
+vacuum. The decomposition also gives the reading of the identity that needs no
+principle: if the expansion is adiabatic, so that the entropy of the content does not
+change, $\mathcal{I}\,dS_{\rm BH} = d\big[S(\rho_\ell\|\sigma_\ell) + K_\Lambda\big]$, the
+growth of the distinguishability of the content of the diamond from its vacuum, plus
+the growth of the vacuum term, per unit of horizon entropy~\cite{HertaultTrace}. This
+holds to the extent that the weighted energy is the modular energy, which is
+established for conformal fields only; Chapter~\ref{ch:massive} takes up the others.
 
 \paragraph{2. Relative entropy cannot see the cosmological constant.} A c-number added
 to $K$ leaves the state $\sigma = e^{-K}/Z$ unchanged and drops out of
@@ -187,60 +206,70 @@ the modular Hamiltonian, that is, through the requirement that $K$ be $2\pi$ tim
 \emph{gravitating} Killing energy of the diamond, as in the first law of causal diamonds
 of Jacobson and Visser~\cite{JacobsonVisser2019}. This is the modular form of the
 statement of \emph{Book One}, Chapter~5, that vacuum energy carries no heat across a
-horizon. It also says where the trace law can and cannot be tested: no measurement of
+horizon. It also says where the vacuum term can and cannot be seen: no measurement of
 the state of matter alone, however precise, constrains it; only gravity does.
 
 \paragraph{3. Classical matter enters through its relative entropy.} A state created
 from the vacuum by a unitary localised in the ball has the same spectrum as the
 vacuum, so $\Delta S = 0$ and $S(\rho\|\sigma) = \Delta\langle K\rangle$ exactly. A
-lump of cold matter is of this kind, and this is the setting of the bound
-$\Delta\langle K\rangle \le 2\pi\int(R-r)T_{00}$~\cite{HertaultMME}. The dust of the
-dark clock therefore enters the trace law through a positive, monotone quantity, with
-the weight $1$ derived in \emph{Book One}.
+coherent lump of matter is of this kind, and this is the setting of the bound
+$0\le\Delta\langle K\rangle \le 2\pi(RE - |\mathbf{M}|)$ of~\cite{HertaultMME}, with $E$
+the energy of the excitation and $\mathbf{M}$ its first moment
+(Chapter~\ref{ch:massive}). The dust of the dark clock therefore enters through a
+positive, monotone quantity. In the identity it has the weight $1$ under the
+dilatation, that of a density that dilutes as the volume grows.
 
 \paragraph{4. Radiation drops out to all orders.} For a conformal field in a thermal
 state at temperature $T$, the relative entropy to the vacuum on a ball of radius $\ell$
-depends only on $T\ell$. Under the dilatation of the trace law radiation redshifts
+depends only on $T\ell$. Along the cosmic flow radiation redshifts
 adiabatically, $T \propto e^{-\sigma}$, so $T\ell$ is constant and $S(\rho\|\sigma)$ is
 exactly invariant, not only its first-order part $\langle K\rangle$. The script
 verifies it on the two-dimensional example, where
 $S(\rho\|\sigma) = \pi^2 c\,x^2/18 - (c/3)\ln[\sinh(\pi x)/\pi x]$ with $x = \ell T$:
 it is positive, of order $x^4$ (the first law removes the $x^2$ term), and a function
-of $x$ only. The statement of \emph{Book One} that radiation drops out of the trace law
-is thus exact for thermal radiation, entropy included.
+of $x$ only. The statement of \emph{Book One} that conserved radiation does not
+contribute to the trace identity thus extends, for thermal radiation, from the weighted
+energy to the relative entropy. It is conditional on adiabatic transport, which the
+expansion provides.
 
 % -----------------------------------------------------------------------------
 \section{Two regimes, one trace}\label{sec:re-regimes}
 
 The trace term of~\eqref{eq:cgm} was computed for balls much smaller than the Compton
-wavelength. The cosmological regime is the opposite one. In~\cite{HertaultMME} we found,
-on a lattice and with a rigorous upper bound, that cold matter in a diamond much larger
-than its Compton wavelength has the modular energy of the conformal formula multiplied
-by $f = (D+1)/D$, that is $5/4$ in four dimensions. Written in the form of~\eqref{eq:cgm},
-for matter at rest ($T_{00} = \rho$, $T^a{}_a = -\rho$),
+wavelength. The cosmological regime is the opposite one. There the modular energy of a
+localised excitation at rest is bounded by the weight of the half-space tangent to the
+ball, $2\pi(R-r)$, and lattice computations for a free scalar follow that weight
+(\cite{HertaultMME} and Chapter~\ref{ch:massive}). If this tangent-wedge weight applies
+additively to a uniform density of cold matter, which is a hypothesis, its modular
+energy is the conformal one multiplied by $f = (D+1)/D$, that is $5/4$ in four
+dimensions. Written in the form of~\eqref{eq:cgm}, for matter at rest ($T_{00} = \rho$,
+$T^a{}_a = -\rho$),
 \begin{equation}
   \delta\langle K\rangle_{mR\gg1} = 2\pi\,\frac{\Omega_{D-2}R^D}{D^2-1}
   \Big(\delta\langle T_{00}\rangle - \frac{1}{D}\,\delta\langle T^a{}_a\rangle\Big).
   \label{eq:ir-trace}
 \end{equation}
-The large-diamond result is therefore~\eqref{eq:cgm} with $2\Delta - D = D$, that is
+The large-diamond expression is therefore~\eqref{eq:cgm} with $2\Delta - D = D$, that is
 with $\Delta = D$, the dimension of a marginal operator and of the trace itself. The identity $(D+1)/D = 1 + 1/(2\Delta - D)|_{\Delta = D}$ holds for every $D$ (checked
-for $D = 3$ to $7$). Chapter~\ref{ch:massive} shows that the large-diamond excess is indeed
-a term in the trace, but with a weight function of its own, and that the factor $1/D$ is a
+for $D = 3$ to $7$). Chapter~\ref{ch:massive} writes the large-diamond excess as a term
+in the trace with a weight function of its own, and shows that the factor $1/D$ is a
 ratio of uniform moments of two weights. The match with $\Delta = D$ is therefore a
 coincidence$^\ast$ of moments, not a statement about operator dimensions.
 
 Two remarks bound the claim. First, the coefficient $1/D$ has the opposite sign to the
 one Jacobson first suggested for $X$ in his argument~\cite{CGM2016}: the large-diamond
 term adds to the energy density rather than removing its trace. Second, the formula
-holds for matter at rest; for relativistic matter $f \to 1$ and~\eqref{eq:ir-trace}
-reduces to the conformal result, consistently with $T^a{}_a \to 0$.
+is written for matter at rest; for relativistic matter $f \to 1$ and~\eqref{eq:ir-trace}
+reduces to the conformal result, consistently with $T^a{}_a \to 0$. Third, it concerns
+the modular energy. The trace identity~\eqref{eq:re-identity} is written with the
+conformal weight for all matter, and is exact as it stands.
 
 % -----------------------------------------------------------------------------
 \section{The vacuum entanglement of matter keeps the area weight$^\dag$}\label{sec:re-weight}
 
-The trace law treats the vacuum entanglement as a pure area term, of weight $D-2$. For
-the matter of the Standard Model this is true to an accuracy that can be estimated.
+The stationarity principle treats the vacuum entanglement as a pure area term, of
+weight $D-2$. For the matter of the Standard Model, and at fixed cutoff, the weight is
+that of the area to an accuracy that can be estimated.
 \begin{itemize}
   \item \emph{Massless fields} add the universal term $-4a\ln(\ell/\epsilon)$ in four
   dimensions, where $a$ is the coefficient of the Euler density in the trace
@@ -256,14 +285,17 @@ the matter of the Standard Model this is true to an accuracy that can be estimat
 \end{itemize}
 The vacuum side of~\eqref{eq:decomp} is therefore fixed by two numbers, the vacuum
 energy and the area coefficient, to better than one part in $10^{60}$. Everything else
-that matter puts into the trace law goes through the relative entropy. The anomaly
-coefficient $a$ will return in Chapter~5, where it enters the trace directly.
+that matter puts into $\Phi$ goes through the relative entropy. Whether the area
+coefficient itself can vary along the flow, as the equality $I = \mathcal{I}$ would
+require on the Hubble diamond, is a separate question, taken up in
+Chapter~\ref{ch:anomaly}. The anomaly coefficient $a$ returns there, where it enters the
+trace directly.
 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:re-next}
 
-The modular free energy splits into a vacuum part, which the trace law balances, and a
-relative entropy, which carries matter. The next chapter studies the second part for the
+The modular free energy splits into a vacuum part, which the stationarity principle
+balances, and a relative entropy, which carries matter. The next chapter studies the second part for the
 matter that dominates the universe: cold, massive and at rest, in diamonds far larger
 than its Compton wavelength.
 
@@ -275,12 +307,16 @@ than its Compton wavelength.
 monotonicity; the ball modular Hamiltonian and the first law; Fisher information as
 canonical energy; the trace correction of Casini--Galante--Myers and Speranza for small
 balls.\\
-\textbf{New$^\dag$} & the decomposition~\eqref{eq:decomp} of the modular free energy
-into relative entropy and vacuum terms; radiation drops out of the trace law to all
-orders; the vacuum entanglement of Standard Model
+\textbf{Book One} & the trace identity~\eqref{eq:re-identity} (theorem); the
+stationarity principle$^\dag$, equivalent to $I = \mathcal{I}$ (conjecture).\\
+\textbf{This book$^\dag$} & the decomposition~\eqref{eq:decomp} of the modular free energy
+into relative entropy and vacuum terms; thermal radiation drops out to all
+orders, entropy included; the vacuum entanglement of Standard Model
 fields keeps the area weight to $10^{-60}$.\\
-\textbf{Clarified} & $\Phi$ is a free energy, negative at equilibrium, and not a
-relative entropy.\\
+\textbf{Clarified} & $\Phi$ is a free energy, negative at its stationary point, and not
+a relative entropy.\\
+\textbf{Conditional} & the factor $(D+1)/D$ for cold matter in a large diamond, under
+the additive tangent-wedge hypothesis (Chapter~\ref{ch:massive}).\\
 \textbf{Coincidence$^\ast$} & the large-diamond trace coefficient $1/D$ equals the
 small-ball formula at $\Delta = D$ (Chapter~\ref{ch:massive}).\\
 \bottomrule

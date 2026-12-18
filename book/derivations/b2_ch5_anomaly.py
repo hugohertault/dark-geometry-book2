@@ -1,4 +1,5 @@
-# Book 2, ch.5: trace anomaly, induced gravity and the saturation I
+# (c) Hugo Hertault 2026, MIT License
+# Book 2, ch.5: trace anomaly, induced gravity and the entanglement coefficient I
 import math, numpy as np, sympy as sp
 from scipy.integrate import quad
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)
@@ -30,10 +31,10 @@ print('   I for a scalar: ',sp.simplify(Is),'; xi=0 ->',Is.subs(xi,0),'; xi=1/6 
 eps=sp.symbols('epsilon',positive=True); Aa=sp.symbols('A',positive=True)
 G_ind=1/(16*sp.pi*(sp.Rational(1,6))/(32*sp.pi**2*eps**2))
 ok(sp.simplify(Aa/(4*G_ind)-Aa/(48*sp.pi*eps**2))==0,'minimal scalar: A/4G_ind = A/(48 pi eps^2) = S_ent  (I = 1)')
-# 4. Constant I: the trace law fixes the equilibrium size l_eq H = sqrt(10 I/(1 - 3 w_tot))
+# 4. Constant I: the stationarity principle selects the stationary size l_eq H = sqrt(10 I/(1 - 3 w_tot))
 for w,name in ((-0.685/1.0,'today (w_tot=-0.685)'),(0.0,'matter era'),(-1.0,'de Sitter'),(1/3-1e-9,'radiation era')):
     print('   I=1, %-22s l_eq H = %.3f'%(name,math.sqrt(10/(1-3*w))))
-ok(abs(math.sqrt(10/4)-math.sqrt(2.5))<1e-12,'de Sitter: l_eq^2 = 2.5 L^2 (matches the companion paper for I=1)')
+ok(abs(math.sqrt(10/4)-math.sqrt(2.5))<1e-12,'de Sitter: l_eq^2 = 2.5 L^2 (flat slicing, I=1)')
 # 5. Event horizon in LCDM: H R_eh today, and the combination (1-3w)(H R_eh)^2 along the history
 Om,OL,Orad=0.315,0.685,9.1e-5
 Ez=lambda a_: math.sqrt(Orad/a_**4+Om/a_**3+OL)
@@ -58,9 +59,9 @@ for f in (1.0,1.25):
     It=np.array([HReh(x)**2*(f*Om/x**3+4*OL)/(10*Ez(x)**2) for x in aa]); Ic=np.array([HReh(x)**2*(f*(Om-Ob5)/x**3+4*OL)/(10*Ez(x)**2) for x in aa])
     mono&=bool(np.all(np.diff(It)<0) and np.all(np.diff(Ic)<0))
     print('   f = %.2f: required I from %.3f (z = 1.52) to %.3f (z = 0); dark share from %.3f to %.3f'%(f,It[0],It[-1],Ic[0],Ic[-1]))
-ok(mono,'for 0 < z < 1.52 the required saturation decreases: second law violated (total and dark-sector forms, f = 1 and 5/4)')
+ok(mono,'for 0 < z < 1.52 the trace ratio decreases: monotonicity violated (total and dark-sector forms, f = 1 and 5/4)')
 # 6. Sign obstruction. Hubble diamond, flat approximation, D=4.
-#    trace law: I = (1-3w)/10 ; matter + Lambda: w = -Omega_L  ->  I = 2/5 - (3/10) Omega_m
+#    trace identity: I = (1-3w)/10 ; matter + Lambda: w = -Omega_L  ->  I = 2/5 - (3/10) Omega_m
 Om_=sp.symbols('Omega_m',positive=True)
 I_law=(1-3*(-(1-Om_)))/10
 ok(sp.simplify(I_law-(sp.Rational(2,5)-sp.Rational(3,10)*Om_))==0,'Hubble diamond: I = 2/5 - (3/10) Omega_m')
@@ -70,7 +71,7 @@ rho=3*Hh**2*Om_/(8*sp.pi*GG); V=sp.Rational(4,3)*sp.pi*l**3
 dK=2*sp.pi*rho*V*l/5; SBH=sp.pi*l**2/GG
 r=sp.simplify((dK/SBH).subs(l,1/Hh))
 ok(sp.simplify(r-Om_/5)==0,'first-law matter entanglement of the Hubble diamond: Delta S <= Delta K = (Omega_m/5) S_BH')
-print('   dI/dOmega_m: trace law %.2f, UV constant + matter entanglement at most +%.2f (opposite sign)'%(-0.3,0.2))
+print('   dI/dOmega_m: trace identity %.2f, UV constant + matter entanglement at most +%.2f (opposite sign)'%(-0.3,0.2))
 # 7. Frame reading: S_ent ~ A_matter/eps^2 with A_matter = e^{(D-2) sigma} A_Einstein ; S_BH ~ A_Einstein/G
 sig=sp.symbols('sigma',real=True)
 for Dd in (3,4,5,6):

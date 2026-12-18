@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 """Book 2, ch.10 and ch.14: the dark clock with the full CMB.
 Likelihood (from the tensions repository, passes/05_mechanisms_mcmc/classlike2.py): CLASS + Planck 2018 plik-lite TTTEEE
 + two low-l TT bins + tau prior + Planck PR4 lensing + DESI DR2 BAO + Pantheon+.
@@ -128,7 +129,7 @@ if len(sys.argv)>2:
             mt,mc=mono(It),mono(Ic); cs=c2c[sel]
             law=dict(frac_total=float(mt.mean()),frac_restricted=float(mc.mean()),chi2min=float(cs.min()),
                      chi2min_total=float(cs[mt].min()) if mt.any() else None,chi2min_restricted=float(cs[mc].min()) if mc.any() else None)
-            print(var,'second law',law,flush=True)
+            print(var,'monotonicity',law,flush=True)
         # profile: emulated chi2 minimum with sum m_nu fixed
         from scipy.optimize import minimize
         def prof(m):
@@ -158,11 +159,11 @@ for k,v in r.items():
     pr={a:b-min(v['profile'].values()) for a,b in v['profile'].items()}
     print('%-5s sum m_nu < %.3f eV (95%%, reweighted %.3f) | Delta chi2 at 0.059 eV = %.2f (%.1f sigma) | chi2_min %.2f | validation rms %.2f, ESS %.0f/%d | H0 %.2f +- %.2f'%(
         k,v['mnu_95'],v['mnu_95_reweighted'],pr['0.059'],np.sqrt(pr['0.059']),min(v['profile'].values()),v['val']['resid_rms'],v['val']['ess'],v['val']['n'],*v['H0']))
-    if v.get('second_law'): print('      second law on 0<z<2: restricted %.0f%%, total %.0f%% of the posterior; best fit obeys: %s'%(100*v['second_law']['frac_restricted'],100*v['second_law']['frac_total'],abs(v['second_law']['chi2min_restricted']-v['second_law']['chi2min'])<0.05))
+    if v.get('second_law'): print('      monotonicity on 0<z<2: restricted %.0f%%, total %.0f%% of the posterior; best fit obeys: %s'%(100*v['second_law']['frac_restricted'],100*v['second_law']['frac_total'],abs(v['second_law']['chi2min_restricted']-v['second_law']['chi2min'])<0.05))
 L,K=r['lcdm'],r['clock']; pL={a:b-min(L['profile'].values()) for a,b in L['profile'].items()}; pK={a:b-min(K['profile'].values()) for a,b in K['profile'].items()}
 ok(0.055<L['mnu_95']<0.08,'LCDM with CMB spectra and lensing: sum m_nu < %.3f eV, as DESI DR2 (0.064 eV)'%L['mnu_95'])
 ok(L['val']['resid_rms']<0.2 and K['val']['resid_rms']<1.0,'emulators validated on exact CLASS points')
 ok(pL['0.059']>3 and pK['0.059']<1.5,'the dark clock reduces the cost of the oscillation minimum from %.1f to %.1f'%(pL['0.059'],pK['0.059']))
 ok(min(K['profile'].values())-min(L['profile'].values())<-5,'the dark clock fits better than LCDM by %.1f'%(min(L['profile'].values())-min(K['profile'].values())))
 w=r['w0wa'].get('second_law') or {}
-if w: ok(w['frac_restricted']>0.5 and abs(w['chi2min_restricted']-w['chi2min'])<0.5,'restricted second law: obeyed by the best fit and most of the posterior')
+if w: ok(w['frac_restricted']>0.5 and abs(w['chi2min_restricted']-w['chi2min'])<0.5,'restricted monotonicity: obeyed by the best fit and most of the posterior')

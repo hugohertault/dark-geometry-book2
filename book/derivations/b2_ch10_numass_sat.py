@@ -1,7 +1,8 @@
-"""Book 2, ch.10: neutrino masses that follow the saturation, m_nu(a) = m_nu0 I(a)/I_0, fitted at the background level.
+# (c) Hugo Hertault 2026, MIT License
+"""Book 2, ch.10: neutrino masses that follow the trace ratio, m_nu(a) = m_nu0 I(a)/I_0, fitted at the background level.
 I(a) = (1 - 3 w_tot)/10 from the background itself (neutrino feedback on I neglected, below 1%). The exchange of energy with
 the clock is absorbed in the free dark-energy history (models free/clock) or ignored (lcdm: Lambda + coupled neutrinos).
-Likelihood: DESI DR2 BAO + Pantheon+ + Planck 2018 distance priors, from the companion code of 'Closing the dark clock'
+Likelihood: DESI DR2 BAO + Pantheon+ + Planck 2018 distance priors, from the code of 'Closing the dark clock'
 (github.com/hugohertault/dark-clock-closure; pip install -e .; python data/fetch_data.py).
 Neutrinos: three degenerate species, Fermi-Dirac; effective mass extended to negative values as in Elbers et al. (2024):
 rho_nu(m_eff<0) = 2 rho_nu(0) - rho_nu(|m_eff|). The CMB shift parameter R is evaluated with omega_cb (+ the 0.06 eV offset
@@ -88,6 +89,6 @@ cost=lambda d: d['chi2min_phys']-d['chi2min']
 if all(k in r for k in ('lcdm','clock')):
     print('constant masses, LCDM: tension %.1f sigma, cost of 0.059 eV %.2f'%(ten(F),cost(F)))
     for k in r: print('m_nu ~ I, %-5s: tension %.1f sigma, cost of 0.059 eV %.2f'%(k,ten(r[k]),cost(r[k])))
-    ok(cost(r['lcdm'])<0.5*cost(F),'LCDM with saturation-following masses: the cost of the oscillation minimum falls from %.1f to %.1f'%(cost(F),cost(r['lcdm'])))
-    ok(cost(r['clock'])<1.0 and ten(r['clock'])<1.0,'dark clock with saturation-following masses: below 1 sigma (%.1f)'%ten(r['clock']))
+    ok(cost(r['lcdm'])<0.5*cost(F),'LCDM with trace-ratio-following masses: the cost of the oscillation minimum falls from %.1f to %.1f'%(cost(F),cost(r['lcdm'])))
+    ok(cost(r['clock'])<1.0 and ten(r['clock'])<1.0,'dark clock with trace-ratio-following masses: below 1 sigma (%.1f)'%ten(r['clock']))
     ok(0.3<I[3]/I[0]<0.6,'cosmology at z = 1-2 sees between one third and one half of today\'s mass')

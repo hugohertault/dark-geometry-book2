@@ -1,4 +1,5 @@
-# Book 2, ch.14: the clock potential. Benchmark cosine (dark clock paper), second law, hidden theta-term mechanism
+# (c) Hugo Hertault 2026, MIT License
+# Book 2, ch.14: the clock potential. Benchmark cosine (dark clock paper), monotonicity, hidden theta-term mechanism
 import numpy as np, math
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
@@ -24,8 +25,8 @@ def law_ok(t):
     return dV(t) >= -H*(w*eps+4*(1+w)*V(t)), 1/a-1
 t1=np.linspace(0.5,1.95,3000); bad=[t for t in t1 if not law_ok(t)[0]]
 zfirst=1/s.sol(min(bad))[0]-1; a_end=s.sol(max(bad))[0]
-print('   restricted second law first violated at z = %.3f; first window closes at a = %.2f (minimum of V, t = %.2f/H0)'%(zfirst,a_end,max(bad)))
-ok(0<zfirst<0.1,'the best-fit cosine violates the restricted second law from z ~ 0.03 onward (the decline of V)')
+print('   restricted monotonicity first violated at z = %.3f; first window closes at a = %.2f (minimum of V, t = %.2f/H0)'%(zfirst,a_end,max(bad)))
+ok(0<zfirst<0.1,'the best-fit cosine violates the restricted monotonicity from z ~ 0.03 onward (the decline of V)')
 # asymptotic de Sitter: bound -> Vdot >= -3 H eps (eps -> 0): any decline of V is limited by the remaining dust
 eps_s,Vs=1e-3,0.7; rho=eps_s+Vs; w=-Vs/rho
 rhs=-(w*eps_s+4*(1+w)*Vs); ok(abs(rhs-(-3*eps_s))/(3*eps_s)<0.01,'late de Sitter: the bound becomes Vdot >= -3 H eps -> V cannot fall by more than the dust left')

@@ -1,7 +1,8 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
 % Chapter 15: Comparison with Other Approaches
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% (c) Hugo Hertault 2026, MIT License
 % =============================================================================
 
 \chapter{Comparison with Other Approaches}\label{ch:comparison}
@@ -15,14 +16,15 @@ and to vary with the cosmos. This book asks it only for its trace.''
 
 \noindent
 Several programmes connect matter to the geometry of spacetime in ways that this book has met: gravity
-induced by quantum fields, the equilibrium of entanglement, scale invariance and the dilaton, coupled
+induced by quantum fields, entanglement equilibrium, scale invariance and the dilaton, coupled
 dark energy and varying constants, noncommutative geometry, axion quintessence with its swampland
 constraints, and quantum cosmology with a dust clock. This chapter says for each what the book takes from it, where it parts from it, and what the
 comparison teaches. It begins with the reference point, the Standard Model with $\Lambda$CDM.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-A synthesis. The only new statements are the comparisons themselves; every result about the dark clock is
+A synthesis. The only statements proper to this chapter are the comparisons themselves, and the remarks on
+quantum cosmology marked $^\dag$; every result about the dark clock is
 taken from a chapter of this book, of \emph{Book Zero} or of \emph{Book One}, where its status is given.
 \end{tcolorbox}
 
@@ -37,12 +39,12 @@ taken from a chapter of this book, of \emph{Book Zero} or of \emph{Book One}, wh
  & \textbf{Standard Model + $\Lambda$CDM} & \textbf{This book} \\
 \midrule
 Matter Lagrangian & the Standard Model & unchanged; the clock adds no field \\
-Coupling of matter to the dark sector & none & through the trace only, in the law of equilibrium;
+Coupling of matter to the dark sector & none & through the trace only, in the trace identity;
   gradient couplings to conserved currents are unobservable (Ch.~\ref{ch:anomalies}) \\
-Origin of visible mass & Higgs and QCD anomaly & the same; the law does not see which
+Origin of visible mass & Higgs and QCD anomaly & the same; the identity does not see which
   (Ch.~\ref{ch:smtrace}) \\
-Thermal history & standard & standard; $I\le0.031$ at every threshold (Ch.~\ref{ch:history}) \\
-Electron mass & constant & may follow the horizon until $z\simeq12$, if the companion article is right
+Thermal history & standard & standard; $\mathcal I\le0.031$ at every threshold (Ch.~\ref{ch:history}) \\
+Electron mass & constant & may be tied to the total pressure until $z\simeq12$, as a phenomenological ansatz
   (Ch.~\ref{ch:melectron}) \\
 Neutrino mass & from oscillations and cosmology & inferred sum biased low in the clock; tension with oscillations $1.1\sigma$ instead of $1.9\sigma$ (Ch.~\ref{ch:neutrinos}) \\
 Strong CP, gauge group, generations & open & open (Ch.~\ref{ch:gauge}, \ref{ch:potential}) \\
@@ -52,9 +54,9 @@ Value of $\Lambda$ & fitted & fitted \\
 
 \noindent
 The book does not modify the Standard Model. It asks what the Standard Model puts in the one channel
-through which the conformal mode can see it, and finds that this channel is narrow: at most a few per cent of
-saturation in the early universe, a cutoff at $I = 1/10$ for the electron coupling, and no equilibrium
-diamond inside any star. If the dark clock is wrong, nothing in the particle physics of this book changes.
+through which the conformal mode can see it, and finds that this channel is narrow: a trace ratio of a few
+per cent at most in the early universe, a cutoff at $\mathcal I = 1/10$ for the electron coupling, and no
+stationary diamond around any star. If the dark clock is wrong, nothing in the particle physics of this book changes.
 
 % -----------------------------------------------------------------------------
 \section{Induced gravity}\label{sec:cmp-sakharov}
@@ -62,11 +64,12 @@ diamond inside any star. If the dark clock is wrong, nothing in the particle phy
 Sakharov~\cite{Sakharov1967} proposed that the Einstein action is the one-loop effective action of the matter
 fields, with $1/G$ set by the cutoff and the number of species; Visser reviewed the modern form of the
 idea~\cite{Visser2002}. Chapter~\ref{ch:anomaly} uses it in one precise way: if all of $1/G$ is induced by
-the fields that carry the entanglement, with a common regulator, the ultraviolet saturation is
+the fields that carry the entanglement, with a common regulator, the entanglement coefficient is
 $I_{\rm UV} = 1$, independent of the state, and the spectral action realises this case
 (Chapter~\ref{ch:gauge}). The book does not need gravity to be induced; it needs to know how much of it is,
-because that fraction is the ultraviolet value of the saturation. Induced gravity is thus not an alternative
-but a hypothesis that fixes one number of the framework, reading~B of Chapter~\ref{ch:anomaly}.
+because that fraction is the ultraviolet value of the coefficient that the stationarity principle compares
+with the trace ratio. Induced gravity is thus not an alternative but a hypothesis that fixes one number of
+the framework, reading~B of Chapter~\ref{ch:anomaly}.
 
 % -----------------------------------------------------------------------------
 \section{Entanglement equilibrium}\label{sec:cmp-jacobson}
@@ -75,12 +78,14 @@ Jacobson derived the Einstein equation from the thermodynamics of horizons~\cite
 the stationarity of entanglement in small diamonds~\cite{Jacobson2016}; the first law of entanglement and its
 holographic counterpart~\cite{Faulkner2014,LashkariVanRaamsdonk2016} make the step precise for conformal
 matter. Two parts of this book extend that line. Chapter~\ref{ch:massive} computes the modular energy of
-massive fields and finds a weight $5/4$ carried by the trace, where Jacobson's argument assumed conformal
+massive fields in large diamonds: a proved bound, a tangent-wedge weight confirmed on the lattice, and, under
+one hypothesis, a weight $5/4$ carried by the trace, where Jacobson's argument assumed conformal
 matter or a correction of undetermined size~\cite{Jacobson2016}. Chapter~\ref{ch:confmetric} shows that
 conformal matter carries no Fisher information along the conformal direction, so that the information
 geometry of the conformal mode is built only from masses and anomalies. The difference of purpose remains:
-Jacobson's equilibrium yields the Einstein equation in small diamonds; the trace law applies it to the Hubble
-diamond to fix the potential of the clock. The sign obstruction of Chapter~\ref{ch:anomaly} marks the point
+Jacobson's equilibrium yields the Einstein equation in small diamonds; the stationarity principle of
+\emph{Book One} asks the same of the Hubble diamond, where the trace identity gives the ratio of the two
+variations exactly. The sign obstruction of Chapter~\ref{ch:anomaly} marks the point
 where the extension stops being automatic.
 
 % -----------------------------------------------------------------------------
@@ -93,8 +98,8 @@ Higgs--dilaton model, in which a single scale-invariant action gives inflation a
 dark clock shares the starting point: the conformal mode, the trace as the only coupling, the anomaly as the
 only source in the ultraviolet. It parts from it in three ways. The clock is a constrained mode of the metric,
 not a dynamical scalar with its own kinetic term, so it carries no fifth force: Chapter~\ref{ch:anomalies}
-shows that its gradient couplings to conserved currents are pure gauge. Its potential is fixed by an
-equilibrium law, not by the breaking pattern of a symmetry. And scale invariance is not assumed: the trace of
+shows that its gradient couplings to conserved currents are pure gauge. Its potential is constrained by the
+closure of the trace identity, not by the breaking pattern of a symmetry. And scale invariance is not assumed: the trace of
 the Standard Model is what it is, and Chapter~\ref{ch:confmetric} shows that the conformal Fisher metric
 loses its rule above the electroweak transition, where the Higgs--dilaton models put their physics.
 
@@ -103,30 +108,35 @@ loses its rule above the electroweak transition, where the Higgs--dilaton models
 
 Wetterich~\cite{Wetterich1995} and Amendola~\cite{Amendola2000} coupled dark energy to dark matter through an
 exchange term; the dark clock has such an exchange, $\dot\varepsilon + 3H\varepsilon = -\dot V$, with the difference
-that it is not a coupling but the conservation law of a single field, and that its sign is restricted by the
-second law. Bekenstein~\cite{Bekenstein1982} and later Sandvik, Barrow and Magueijo~\cite{SandvikBarrowMagueijo2002}
+that it is not a coupling but the conservation law of a single field, and that its rate is bounded by the
+monotonicity conjecture. Bekenstein~\cite{Bekenstein1982} and later Sandvik, Barrow and Magueijo~\cite{SandvikBarrowMagueijo2002}
 made the fine-structure constant a field; Uzan reviewed the constraints~\cite{Uzan2011}. A varying electron mass
 at recombination is one of the best-studied responses to the Hubble
 tension~\cite{HartChluba2018,HartChluba2020,SchonebergVacher2024}, and its combination with dynamical dark
 energy has been fitted to DESI~DR2~\cite{Smith2025}. Chapter~\ref{ch:melectron} is a member of this family
-with two specific features: the variation is tied to the saturation, $X = \max(0,1-10I)$, so that it stops by
-itself when $I$ reaches $1/10$ at $z\simeq12$; and the same variable that drives the electron mass also drives
-the dark energy. The phenomenological closest relative of the whole book is therefore the combination of
+with two specific features: the variation is tied to the total pressure, $X = \max(0,1-10\mathcal I)$, so that it stops by
+itself when $\mathcal I$ reaches $1/10$ at $z\simeq12$; and the same variable that drives the electron mass also
+enters the closure of the dark energy. The phenomenological closest relative of the whole book is therefore the combination of
 dynamical dark energy and varying electron mass of Ref.~\cite{Smith2025}, with the difference that in the clock
-the two are one function.
+the two are tied to one function.
 
 % -----------------------------------------------------------------------------
 \section{Noncommutative geometry}\label{sec:cmp-ncg}
 
 The spectral action of Chamseddine and Connes~\cite{ChamseddineConnes1996,ChamseddineConnesMarcolli2007} derives
 the bosonic action of the Standard Model coupled to gravity from the spectrum of a Dirac operator.
-Chapter~\ref{ch:gauge} found that it realises reading~B of the trace law, with $I_{\rm UV} = 1$ at common
+Chapter~\ref{ch:gauge} found that it realises reading~B of the stationarity principle, with $I_{\rm UV} = 1$ at common
 regulator. A second convergence is worth recording. In the quantisation of the volume proposed by Chamseddine,
 Connes and Mukhanov~\cite{ChamseddineConnesMukhanov2015}, the quantisation of three-volumes requires a scalar
 $X$ with $g^{\mu\nu}\partial_\mu X\partial_\nu X = 1$ in their signature $(+,-,-,-)$, which is the mimetic constraint, and the authors identify the
 resulting matter with mimetic dark matter. The
 conformal mode that this series treats as a clock thus appears, from a different direction, in the same
-geometric framework that produces the Standard Model. Whether the two appearances are one is an open question
+geometric framework that produces the Standard Model. Two statements about that framework are available. For a
+scalar of unit gradient, the volume of its level sets that crosses a cut of a null hypersurface per unit clock
+time equals the area of the cut; with a quantised volume unit this gives a counting model that reproduces the
+Bekenstein--Hawking law for one choice of the counting interval, without fixing Newton's
+constant~\cite{HertaultFlux}. And on a closed spin four-manifold every positive integer is a volume allowed by
+the two-sided quantisation condition, one quantum included~\cite{HertaultVolumes}. Whether the two appearances of the scalar are one is an open question
 that the present book cannot decide.
 
 % -----------------------------------------------------------------------------
@@ -135,10 +145,10 @@ that the present book cannot decide.
 Ultralight axions give dark energy a natural potential~\cite{Frieman1995}; the weak gravity
 conjecture~\cite{Arkani-Hamed2007} and the de Sitter conjecture~\cite{Obied2018,Agrawal2018} constrain them,
 favouring steep potentials and fields that roll. Chapter~\ref{ch:potential} reaches a constraint of the opposite
-kind: if the second law of saturation holds, a periodic potential is forbidden, because it would fall faster than
+kind: if the monotonicity conjecture holds, a periodic potential is forbidden, because it would fall faster than
 the remaining dust permits, and its rise would make the dust negative. The swampland conjectures push dark energy
-to evolve; the second law forbids it to oscillate back. The two are compatible only for a potential that rises,
-or falls monotonically and slowly, which is what the closure predicts for the future.
+to evolve; monotonicity forbids it to oscillate back. The two are compatible only for a potential that rises,
+or falls monotonically and slowly.
 
 % -----------------------------------------------------------------------------
 \section{Quantum cosmology and the problem of time}\label{sec:cmp-time}
@@ -166,10 +176,10 @@ Three statements follow, which we mark $^\dag$ as far as they concern the dark c
 \item \emph{A universe with a definite amount of dark matter is a stationary state} of~\eqref{eq:cmp-schr} when $V$ is constant, and
   the amount of dust and the age of the universe are conjugate, as $\Lambda$ and unimodular time are. The uncertainty relation is
   far from any observable consequence.
-\item \emph{The trace law is a law for expectation values.} The closure fixes $V(t)$ through $\langle\rho\rangle$ and
+\item \emph{The closure is a statement about expectation values.} It fixes $V(t)$ through $\langle\rho\rangle$ and
   $\langle\varepsilon\rangle$, which makes~\eqref{eq:cmp-schr} formally non-linear. The Cram\'er--Rao floor of
-  Chapter~\ref{ch:infogeo} bounds the size of the non-linearity by $\sqrt{I/S_{\rm BH}}\simeq4\times10^{-62}$ today: the law is
-  thermodynamic, as that chapter concluded, and it does not disturb quantum mechanics.
+  Chapter~\ref{ch:infogeo} bounds the size of the non-linearity by $\sqrt{\mathcal I/S_{\rm BH}}\simeq4\times10^{-62}$ today: the
+  closure is thermodynamic in character, as that chapter concluded, and it does not disturb quantum mechanics.
 \end{itemize}
 For atoms and particles nothing changes. The clock couples to matter only through the trace, whose effect on laboratory time scales is
 far below any bound, so the Schr\"odinger equation of the laboratory is untouched. The dark clock gives
@@ -181,14 +191,16 @@ quantum cosmology a time. It does not modify quantum mechanics.
 \begin{itemize}
 \item The trace as the only channel between matter and the clock, with a classification of what can enter it
   (Chapters~\ref{ch:smtrace} and~\ref{ch:anomalies}).
-\item The weight $5/4$ of massive matter and the conformal Fisher metric (Chapters~\ref{ch:massive}
-  and~\ref{ch:confmetric}).
-\item The saturation through cosmic history, and the restricted second law it forces (Chapter~\ref{ch:history}).
-\item Three exclusions: no equilibrium diamond in a star (Chapter~\ref{ch:dense}), no oscillating potential
-  (Chapter~\ref{ch:potential}), and no coupling to the QCD anomaly (Chapter~\ref{ch:anomalies}).
+\item The modular energy of massive matter in large diamonds, with its conditional weight $5/4$, and the
+  conformal Fisher metric (Chapters~\ref{ch:massive} and~\ref{ch:confmetric}).
+\item The trace ratio through cosmic history, and the restricted form of the monotonicity conjecture that it
+  forces (Chapter~\ref{ch:history}).
+\item Three exclusions: no stationary diamond around a star (Chapter~\ref{ch:dense}), no oscillating potential
+  under monotonicity (Chapter~\ref{ch:potential}), and no coupling to the QCD anomaly (Chapter~\ref{ch:anomalies}).
 \item A statistical treatment of numerical coincidences that separates the few that resist from the many that do
   not (Chapter~\ref{ch:coincidences}).
 \end{itemize}
 
 \noindent
-None of these depends on a new field or a new symmetry. They follow from one law and the Standard Model as it is.
+None of these depends on an additional field or symmetry. They follow from one identity, two conjectures stated
+as such, and the Standard Model as it is.

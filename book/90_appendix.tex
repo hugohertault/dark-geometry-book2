@@ -1,12 +1,13 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
 % Appendix: Checks and reproducibility
+% (c) Hugo Hertault 2026, MIT License
 % =============================================================================
 
 \chapter{Checks and Reproducibility}\label{app:checks}
 
 \noindent
-Every result of the book that is new, and several that are not, has been checked by computer algebra
+Every result proper to this book, and several that are not, has been checked by computer algebra
 (\textsc{SymPy}) or numerically (\textsc{NumPy}, \textsc{SciPy}). The scripts accompany the book. Each prints the
 quantities quoted in the corresponding chapter and marks each check \texttt{PASS} or \texttt{FAIL}; all pass.
 
@@ -17,30 +18,30 @@ quantities quoted in the corresponding chapter and marks each check \texttt{PASS
 \textbf{Chapter} & \textbf{Script} & \textbf{What it checks} \\
 \midrule
 \ref{ch:infogeo} & \texttt{b2\_ch1\_fisher.py} & Fisher--Rao metric, \v{C}encov invariance, quantum monotone metrics,
- Cram\'er--Rao floor on $I$ \\
+ Cram\'er--Rao floor on the entanglement coefficient \\
 \ref{ch:relent} & \texttt{b2\_ch2\_relent.py} & relative entropy and the modular free energy; decomposition of $\Phi$ \\
 \ref{ch:massive} & \texttt{b2\_ch3\_trace\_weight.py}\newline\texttt{b2\_ch3\_l0\_crossover.py}\newline\texttt{lattice\_runs/} & the excess of the modular
- energy carried by the trace, from lattice runs at $l = 4, 8, 10$; the $l = 0$ crossover from thirteen runs at $ma = 0.001$ to $1$ \\
+ energy over the conformal value, from lattice runs at $l = 4, 8, 10$; the $l = 0$ crossover from thirteen runs at $ma = 0.001$ to $1$ \\
 \ref{ch:confmetric} & \texttt{b2\_ch4\_conformal\_}\newline\texttt{fisher.py}\newline\texttt{b2\_ch4\_ball\_fisher.py} & Fisher information along the conformal direction for
  scalars and fermions; Cram\'er--Rao on the scale; the reduced state of a ball (volume and boundary terms) \\
 \ref{ch:anomaly} & \texttt{b2\_ch5\_anomaly.py} & heat-kernel coefficients, $a$ and $c$ of the Standard Model, induced
- gravity, the sign obstruction, the event horizon with the exact law \\
+ gravity, the sign obstruction, the event horizon with the exact identity \\
 \ref{ch:smtrace} & \texttt{b2\_ch6\_sm\_trace.py}\newline\texttt{b2\_ch6\_gross\_neveu.py}\newline\texttt{b2\_ch6\_gn\_lattice.py}\newline\texttt{b2\_ch6\_nsvz.py} & nucleon decomposition, vacuum energies, the cosmic trace budget,
  the coupling table; the Gross--Neveu baryon, analytic and on a lattice in multiprecision; the information metric, the low-energy theorem and the glueball \\
-\ref{ch:history} & \texttt{b2\_ch7\_history.py} & $I(T)$ from the lattice equation of state and the exact pair
- threshold; failure of the total second law \\
-\ref{ch:melectron} & \texttt{b2\_ch8\_electron.py} & the switch-off, the EDE bound under the restricted law,
+\ref{ch:history} & \texttt{b2\_ch7\_history.py} & $\mathcal I(T)$ from the lattice equation of state and the exact pair
+ threshold; failure of the total form of monotonicity \\
+\ref{ch:melectron} & \texttt{b2\_ch8\_electron.py} & the switch-off, the EDE bound under the restricted form,
  dependence on neutrino masses \\
-\ref{ch:dense} & \texttt{b2\_ch9\_dense.py} & TOV with SLy and stiff variants; $I_{\rm req}$ around stars; Buchdahl
+\ref{ch:dense} & \texttt{b2\_ch9\_dense.py} & TOV with SLy and stiff variants; $\mathcal I_\star$ around stars; Buchdahl
  bound \\
-\ref{ch:neutrinos} & \texttt{b2\_ch10\_neutrinos.py}\newline\texttt{b2\_ch10\_numass\_fit.py}\newline\texttt{b2\_ch10\_numass\_}\newline\texttt{class.py}\newline\texttt{b2\_ch10\_numass\_sat.py} & second law with massive neutrinos, matter deficit, zero-point
- estimates; the fit with a free neutrino mass, with distance priors and with CLASS, Planck \texttt{plik-lite}, PR4 lensing; masses following the saturation \\
+\ref{ch:neutrinos} & \texttt{b2\_ch10\_neutrinos.py}\newline\texttt{b2\_ch10\_numass\_fit.py}\newline\texttt{b2\_ch10\_numass\_}\newline\texttt{class.py}\newline\texttt{b2\_ch10\_numass\_sat.py} & monotonicity with massive neutrinos, matter deficit, zero-point
+ estimates; the fit with a free neutrino mass, with distance priors and with CLASS, Planck \texttt{plik-lite}, PR4 lensing; masses following the trace ratio \\
 \ref{ch:anomalies} & \texttt{b2\_ch11\_anomalies.py} & anomaly cancellation, couplings of the clock, bound on the QCD
  coupling, spontaneous baryogenesis \\
 \ref{ch:gauge} & \texttt{b2\_ch12\_gauge.py} & one-loop running, shares of $a_{\rm SM}$, $\sin^2\theta_W = 3/8$ \\
 \ref{ch:coincidences} & \texttt{b2\_ch13\_masses.py} & mass relations, Koide, description-length test \\
-\ref{ch:potential} & \texttt{b2\_ch14\_potential.py}\newline\texttt{b2\_ch14\_restricted\_}\newline\texttt{fit.py} & the cosine benchmark, the second law along it, the dust
- density, the hidden sector; the restricted law on the chain of the closure article \\
+\ref{ch:potential} & \texttt{b2\_ch14\_potential.py} & the cosine benchmark, monotonicity along it, the dust
+ density, the hidden sector \\
 \ref{ch:comparison} & \texttt{b2\_ch15\_quantum\_}\newline\texttt{clock.py} & the dust-clock Hamiltonian, the exchange law as the
  energy theorem of a wave packet, the size of the mean-field non-linearity \\
 \bottomrule
@@ -50,7 +51,9 @@ quantities quoted in the corresponding chapter and marks each check \texttt{PASS
 The script of Chapter~\ref{ch:massive} reads the lattice results of the modular Hamiltonian of a ball, stored in
 \texttt{lattice\_runs/}; the runs at $l = 0$ were produced with the lattice code of \emph{Book One}
 (\texttt{b1\_ch6\_modular\_ball.py}, $260$ digits, about two minutes each). The equation of state above $10$~MeV
-in Chapter~\ref{ch:history} is the tabulation of Saikawa and Shirai, sampled in the script. The script
-\texttt{b2\_ch14\_restricted\_fit.py} needs the companion code of the closure article to regenerate its chain; without it, it checks
-the stored summary; so do \texttt{b2\_ch10\_numass\_fit.py} and \texttt{b2\_ch10\_numass\_class.py}, which needs in addition the
-tensions repository, a CLASS build and the Planck \texttt{plik-lite} and PR4 lensing data (its \texttt{setup/setup.sh}).
+in Chapter~\ref{ch:history} is the tabulation of Saikawa and Shirai, sampled in the script. The scripts
+\texttt{b2\_ch10\_numass\_fit.py} and \texttt{b2\_ch10\_numass\_class.py} need the code of~\cite{HertaultClosure} to regenerate
+their chains; without it, they check the stored summaries. The second needs in addition the repository
+of~\cite{HertaultTensions}, a CLASS build and the Planck \texttt{plik-lite} and PR4 lensing data (its \texttt{setup/setup.sh}).
+The monotonicity tests on the spline chains quoted in Chapter~\ref{ch:potential} are those of \emph{Book One}
+(\texttt{b1\_ch7\_iclock.py}).

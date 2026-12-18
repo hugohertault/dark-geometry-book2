@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.1: information geometry checks (Fisher-Rao, Cencov, quantum metrics, modular family)
 import math, numpy as np, sympy as sp
 from scipy.linalg import expm, logm
@@ -62,7 +63,7 @@ hess=(Srel(rho_of(x0+eps),r0)+Srel(rho_of(x0-eps),r0))/eps**2
 print('   qubit metrics: SLD=%.6f  BKM=%.6f  RLD=%.6f ; Hessian of S_rel=%.6f'%(gS,gB,gR,hess))
 ok(gS<=gB<=gR,'SLD (minimal) <= BKM <= RLD (maximal)')
 ok(abs(hess-gB)/gB<1e-3,'BKM metric = Hessian of Umegaki relative entropy')
-# 6. Cramer-Rao on the saturation of the Hubble diamond (holographic capacity C = S_ent)
+# 6. Cramer-Rao on the entanglement coefficient of the Hubble diamond (holographic capacity C = S_ent)
 G=6.67430e-11; c=2.99792458e8; hbar=1.054571817e-34; Mpc=3.0856775814e22
 lP2=hbar*G/c**3; H0=67.4e3/Mpc; RH=c/H0
 S_BH=math.pi*RH**2/lP2

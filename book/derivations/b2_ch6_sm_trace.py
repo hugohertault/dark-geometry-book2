@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.6: the Standard Model in the trace (numbers used in the chapter)
 import math
 from fractions import Fraction as Fr
@@ -41,6 +42,6 @@ print('   rho_Lambda = %.2e GeV^4'%rhoL)
 for name,x in (('EW vacuum m_H^2 v^2/8',V_EW),('QCD vacuum (9/32)<a G^2/pi>',eps_QCD),('top zero point (12 dof)',zp(172.6,12)),('electron zero point (4 dof)',zp(me,4))):
     print('   %-30s %.2e GeV^4  = %.1e rho_Lambda'%(name,x,x/rhoL))
 ok(abs(V_EW-1.19e8)/1.19e8<0.01,'EW vacuum energy 1.19e8 GeV^4')
-# 4. a Higgs-portal shift of v by 0.8% (tensions article): change of the EW vacuum energy
+# 4. a Higgs-portal shift of v by 0.8% (Hertault, The dark clock and the cosmological tensions): change of the EW vacuum energy
 print('   dV_EW = 4 (dv/v) V_EW at fixed lambda: %.2e GeV^4 for dv/v = 0.8%%'%(4*0.008*V_EW))
-ok(abs(4*0.008*V_EW-3.7e6)/3.7e6<0.05,'agrees with the 3.7e6 GeV^4 of the tensions article (V = -lambda v^4/4)')
+ok(abs(4*0.008*V_EW-3.7e6)/3.7e6<0.05,'agrees with the 3.7e6 GeV^4 of the tensions paper (V = -lambda v^4/4)')

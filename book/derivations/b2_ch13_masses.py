@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.13: mass relations and coincidences, with a look-elsewhere / description-length test
 import math, itertools, numpy as np
 from fractions import Fraction as Fr

@@ -1,7 +1,8 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 4: The Information Metric of the Conformal Direction
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = k_B = 1; D = spacetime dimension, d = D - 1.
 % Checks: derivations/b2_ch4_conformal_fisher.py (all pass).
 % =============================================================================
@@ -34,8 +35,9 @@ and~\ref{ch:massive}) and in information (this chapter).
 
 The literature on fidelity susceptibility and on the holographic information metric is
 established and is reviewed first. Its application to the conformal direction, the
-results of Sections~\ref{sec:cm-scalar}--\ref{sec:cm-ball} and their reading, are new as far
-as we know. The chapter is marked $\dag$ as a whole.
+results of Sections~\ref{sec:cm-scalar}--\ref{sec:cm-ball} and their reading, are those of
+this book; we have not found them in the literature. The chapter is marked $\dag$ as a
+whole.
 
 % -----------------------------------------------------------------------------
 \section{Fidelity susceptibility and the information metric}\label{sec:cm-lit}
@@ -92,8 +94,8 @@ contribute in flat space.
 \end{proof}
 
 Radiation, gluons above the confinement scale, and every massless field carry no
-information about $\sigma$. This is the information-theoretic form of the decoupling of
-radiation from the trace law (Chapter~\ref{ch:relent}). It also gives a precise sense to
+information about $\sigma$. This is the information-theoretic form of the absence of
+radiation from the trace identity (Chapter~\ref{ch:relent}). It also gives a precise sense to
 an idea of Penrose: a universe that contains only massless fields has no way to measure
 its own scale~\cite{Penrose2010}.
 
@@ -137,7 +139,7 @@ The density grows linearly with the cutoff, as the criterion of Section~\ref{sec
 requires for $\bar\psi\psi$, with $\Delta = 3 > 5/2$. The finite part has the opposite sign
 and is not universal. The fermionic Fisher information along $\sigma$ is therefore a
 statement about the short-distance completion, exactly like the area term of the
-entanglement entropy that enters the trace law through $I$.
+entanglement entropy, whose coefficient is $I$.
 
 % -----------------------------------------------------------------------------
 \section{The Standard Model along the conformal direction}\label{sec:cm-sm}
@@ -183,7 +185,7 @@ scales between them.
 
 The densities above belong to the global vacuum. A diamond sees only the state restricted to its ball, which is mixed.
 Its Fisher information along the family~\eqref{eq:cm-family} is at most the global one, by monotonicity, and clustering
-suggests that it is extensive for $mR\gg1$. We computed it for a free scalar on the radial lattice of \emph{Book One}:
+suggests that it is extensive for $mR\gg1$. We computed it for a free scalar on the radial lattice of Chapter~\ref{ch:massive}:
 the reduced state of a ball of $n$ sites is Gaussian, with covariance $\sigma = 2\,{\rm diag}(X,P)$, and its quantum Fisher
 information is $F = \tfrac12{\rm Tr}(\partial\sigma\,L)$, where $L$ solves $\partial\sigma = \sigma L\sigma + \Omega L\Omega$~\cite{Monras2013,Safranek2018}.
 The solver was checked against the closed single-mode formula~\cite{Pinel2013}, against a brute-force computation of the
@@ -225,7 +227,7 @@ The results above are for free fields in flat space. Two steps are not taken.
 \textbf{Established} & the quantum geometric tensor; fidelity susceptibility,
 its extensivity and the criterion $2\Delta < D + 1$ for a finite density; the holographic
 information metric for marginal deformations.\\
-\textbf{New$^\dag$} & the family~\eqref{eq:cm-family} along the conformal direction; $F = 0$
+\textbf{This book$^\dag$} & the family~\eqref{eq:cm-family} along the conformal direction; $F = 0$
 for conformal matter; $F/V = m^3/16\pi$ per real scalar, the sum of squared trace
 fractions; $F/V = m^2\Lambda/\pi^2 + \dots$ per Dirac fermion; the Standard Model values and
 the Cram\'er--Rao precision of the scale; the loss of the ruler above the electroweak

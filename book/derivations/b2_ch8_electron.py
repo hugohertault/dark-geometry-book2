@@ -1,4 +1,5 @@
-# Book 2, ch.8: the electron mass that follows the saturation (checks and new robustness tests)
+# (c) Hugo Hertault 2026, MIT License
+# Book 2, ch.8: an electron mass tied to the total pressure (checks and robustness tests)
 import math, numpy as np
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)
 h=0.674; Ogh2=2.47e-5; Onu1=Ogh2*7/8*(4/11)**(4/3)*3.044/3   # one massless neutrino species
@@ -7,7 +8,7 @@ Om=Omh2/h**2; Ob=Obh2/h**2; Oc=Om-Ob
 # 1. X = max(0, 3 w_tot) = max(0, 1 - 10 I): the coupling switches off when I reaches its matter-era value 1/10
 w=np.linspace(-1,1/3,7); ok(np.allclose(np.maximum(0,3*w),np.maximum(0,1-10*(1-3*w)/10)),'X = max(0, 1 - 10 I)')
 # 2. switch-off redshift: w_tot = 0 <=> p_gamma + p_nu = rho_Lambda (dust has no pressure). Fermi-Dirac neutrinos,
-#    parameters h = 0.68, Omega_Lambda = 0.69 as in the tensions article (z_off = 11.3 for massless neutrinos).
+#    parameters h = 0.68, Omega_Lambda = 0.69 as in the tensions paper (z_off = 11.3 for massless neutrinos).
 from scipy.optimize import brentq
 hT,OLT=0.68,0.69; T0=2.7255*8.617333e-5; Tnu0=T0*(4/11)**(1/3)*(3.044/3)**0.25; rhoL=OLT*8.0992e-11*hT**2
 xq=np.linspace(1e-6,40,40001); dxq=xq[1]-xq[0]; occ=1/(np.exp(xq)+1)
@@ -28,7 +29,7 @@ for z in (11.3,12,15,20,30,50,100,300,1090,1e4,1e6):
     print('   z = %8.1f  delta/delta* = %.3f'%(z,(X(z)/Xs)**0.5))
 d15=(X(15)/Xs)**0.5; d20=(X(20)/Xs)**0.5
 print('   21-cm hyperfine frequency ~ m_e^2: shift 2 delta = %.2f delta* at z=15, %.2f delta* at z=20'%(2*d15,2*d20))
-# 4. second law and early dark energy: total law vs law for the dark sector only (EDE counted in the dark sector)
+# 4. monotonicity and early dark energy: total form vs form for the dark sector only (EDE counted in the dark sector)
 def hist(f,zc,wn):
     a=np.logspace(-6,0,20001); ac=1/(1+zc); x=(a/ac)**(3*(1+wn))
     base=lambda a: Or/a**4+Om/a**3+OL

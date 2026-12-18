@@ -1,5 +1,6 @@
+# (c) Hugo Hertault 2026, MIT License
 """Book 2, ch.10: the dark clock fitted with a free neutrino mass (background level).
-Likelihood: DESI DR2 BAO + Pantheon+ + Planck 2018 distance priors, from the companion code of 'Closing the dark clock'
+Likelihood: DESI DR2 BAO + Pantheon+ + Planck 2018 distance priors, from the code of 'Closing the dark clock'
 (github.com/hugohertault/dark-clock-closure; pip install -e .; python data/fetch_data.py).
 Neutrinos: three degenerate species, Fermi-Dirac; effective mass extended to negative values as in Elbers et al. (2024):
 rho_nu(m_eff<0) = 2 rho_nu(0) - rho_nu(|m_eff|). The CMB shift parameter R is evaluated with omega_cb (+ the 0.06 eV offset

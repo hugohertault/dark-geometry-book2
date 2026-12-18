@@ -1,7 +1,8 @@
 % =============================================================================
 % Dark Geometry — Book II — Informational Geometry
+% (c) Hugo Hertault 2026, MIT License
 % Chapter 6: The Standard Model in the Trace
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
 % Conventions: c = \hbar = 1; \Theta \equiv -T^\mu{}_\mu, positive for dust (\Theta = \rho - 3p).
 % Checks: derivations/b2_ch6_sm_trace.py, b2_ch6_gross_neveu.py, b2_ch6_gn_lattice.py, b2_ch6_nsvz.py (all pass).
 % =============================================================================
@@ -25,14 +26,14 @@ correction: it is about $90\%$ of the mass of the nucleon, hence of the visible 
 And the vacuum of each sector has its own trace, many orders of magnitude larger than the
 dark energy.
 
-Sections~\ref{sec:sm-operator}--\ref{sec:sm-vacuum} review established material. The new
-content is the reading of these facts for the clock:
+Sections~\ref{sec:sm-operator}--\ref{sec:sm-vacuum} review established material. What the
+chapter adds is the reading of these facts for the clock:
 \begin{enumerate}
 \item the trace budget of the universe today, by physical origin (Section~\ref{sec:sm-budget});
 \item the response of the nucleon, the electron and the cosmic trace to each way in which the
   clock could couple to the Standard Model (Section~\ref{sec:sm-couplings});
-\item the observation that the trace law cannot tell a Higgs mass from a gluonic one, and what
-  this implies for the cold-matter weight of Chapter~\ref{ch:massive}
+\item the observation that the trace identity cannot tell a Higgs mass from a gluonic one, and
+  what this implies for the cold-matter weight of Chapter~\ref{ch:massive}
   (Section~\ref{sec:sm-blind});
 \item a baryon whose whole mass is dynamical, in the Gross--Neveu model at large $N$, and what it says about
   that weight (Section~\ref{sec:sm-gn});
@@ -135,16 +136,18 @@ Electron zero point (4 states) & $4\times10^{-16}$ & $2\times10^{31}$ \\
 
 \noindent
 This is the cosmological constant problem~\cite{Weinberg1989,Martin2012}, written in the
-trace. The trace law balances the total trace of a diamond against its entanglement; it
-does not say how the pieces in the table cancel to one part in $10^{55}$, and this book
-does not claim to. What the dark clock adds is a sharper form of the problem for any
-\emph{time-dependent} piece. Since $\varphi = t$, a homogeneous density that changes with
-time is indistinguishable from the clock potential $V(\varphi)$, and the mimetic constraint
-converts its change into dust~\cite{HertaultTensions}. A Higgs-portal coupling that shifts
-$v$ by $0.8\%$ changes the electroweak vacuum energy by $4\,\delta v/v\times
+trace. The trace identity involves the total trace of a diamond; it does not say how the
+pieces in the table cancel to one part in $10^{55}$, and this book does not claim to. What
+the dark clock adds is a sharper form of the problem for any \emph{time-dependent} piece.
+Since $\varphi = t$, a homogeneous density that changes with time is indistinguishable
+from the clock potential $V(\varphi)$, and the exchange law trades its change against
+mimetic dust~\cite{HertaultTensions}. A Higgs-portal coupling that shifts $v$ by $0.8\%$
+changes the electroweak vacuum energy by $4\,\delta v/v\times
 1.2\times10^{8}\approx 3.8\times10^{6}$~GeV$^4$; an electron mass that changes by $1\%$
-changes its zero-point energy by $\sim10^{19}$~eV$^4$. Both are excluded unless the variation
-of the vacuum energy is decoupled from gravity. Chapter~\ref{ch:melectron} returns to this.
+changes its zero-point energy by a term of order $10^{19}$~eV$^4$. These are scales of
+sensitivity, not net values, which would need a renormalised potential. They say that the
+framework offers no place where such a term could be hidden, unless the variation of the
+vacuum energy is decoupled from gravity. Chapter~\ref{ch:melectron} returns to this.
 
 % -----------------------------------------------------------------------------
 \section{The trace budget of the universe$^\dag$}\label{sec:sm-budget}
@@ -173,7 +176,8 @@ Photons and other radiation & $0$ \\
 \end{center}
 
 \noindent
-Three readings follow. The clock reads mostly the vacuum, then dark matter. Of the visible
+This is the numerator of the trace ratio $\mathcal{I}$, split by origin. Three readings
+follow. The clock reads mostly the vacuum, then dark matter. Of the visible
 sector it reads mostly the QCD anomaly: the share that comes from the Higgs mechanism is
 $0.15\%$ of the total, ten times less than the gluonic share. And the hierarchy reverses
 with redshift: the vacuum share falls as $a^3$ relative to matter, while the visible trace
@@ -188,8 +192,8 @@ mass, including $\Lambda_{\rm QCD}$, and leaves every dimensionless ratio unchan
 Chapter~\ref{ch:confmetric} showed that this direction is invisible to conformal matter
 and visible to massive matter in proportion to its trace. A universal rescaling is not
 observable locally; it is a change of units. Any effect of the clock on particle physics
-therefore requires a \emph{non-universal} coupling, and the tensions
-article~\cite{HertaultTensions} uses one, an electron mass that follows the saturation. The
+therefore requires a \emph{non-universal} coupling, and the paper on the cosmological
+tensions~\cite{HertaultTensions} tests one, an electron mass tied to the total pressure. The
 possible couplings and their effect on the trace of ordinary matter are as follows. The
 response of the gluonic part to a change of the heavy-quark masses follows from one-loop
 matching at the thresholds,
@@ -216,37 +220,38 @@ Electromagnetic ($\partial\ln\alpha$) & $0$ & $\sim10^{-3}$ & electromagnetic ze
 \end{center}
 
 \noindent
-The table makes the choice of the tensions article look forced rather than arbitrary. A
+The table makes the choice of~\cite{HertaultTensions} look forced rather than arbitrary. A
 Higgs portal moves the nucleon by a third of the electron and touches the largest vacuum
 energy of the Standard Model; a QCD coupling moves the nucleons and not the electron, and
 the cosmic trace by the baryon share; only the electron Yukawa coupling changes the electron
 mass alone, with the smallest vacuum energy of the list. It is still $10^{31}$ times too
-large. Because the coupling goes through $\varphi = t$, none of these generates a fifth
-force or a violation of the equivalence principle in the solar system: the clock has no
-gradient there~\cite{HertaultTensions}. This is the main difference with the dilaton
+large. Because the coupling goes through $\varphi = t$, each of these is a function of
+cosmic time: none generates a fifth force or a violation of the equivalence principle in
+the solar system, where the clock has no spatial gradient~\cite{HertaultTensions}. This is the main difference with the dilaton
 couplings studied by Damour and Donoghue~\cite{DamourDonoghue2010}, whose coefficients the
 table borrows.
 
 % -----------------------------------------------------------------------------
-\section{The trace law cannot tell where a mass comes from$^\dag$}\label{sec:sm-blind}
+\section{The trace identity cannot tell where a mass comes from$^\dag$}\label{sec:sm-blind}
 
-The trace law of \emph{Book One} and its massive form in Chapter~\ref{ch:massive} involve
+The trace identity of \emph{Book One} and the trace rule of Chapter~\ref{ch:massive} involve
 matter only through the one-point functions $\langle T_{00}\rangle$ and $\langle\Theta\rangle$
 in the diamond. A nucleon and an elementary particle of the same mass, at rest at distances
-large compared with their size, have the same one-point functions there. The law is therefore
-blind to the origin of a mass: a gluonic trace and a Higgs trace count the same. This is
-an equivalence principle for the trace, and it is the reason why the budget of
+large compared with their size, have the same one-point functions there. The identity is
+therefore blind to the origin of a mass: a gluonic trace and a Higgs trace count the same.
+This is an equivalence principle for the trace, and it is the reason why the budget of
 Section~\ref{sec:sm-budget} can be summed at all.
 
-There is one place where the origin could matter: the cold-matter weight $f = 5/4$ of
-Chapter~\ref{ch:massive}. It was derived and tested on a lattice for free massive fields,
-where the trace is a mass term. For a nucleon the trace is an interacting, anomalous
-operator. If the trace rule of Chapter~\ref{ch:massive} holds for one-point functions in any
-quantum field theory, as its form suggests, baryons have $f = 5/4$ exactly as free particles
-do. If it holds only for free fields, the weight of baryons could differ from that of
-electrons and of dark matter. We regard the first option as the more likely, since the rule
-uses only the one-point functions on scales much larger than a femtometre, where the
-nucleon is a point; but it is not proven. Section~\ref{sec:sm-gn} tests it as far as it can be tested today, in a model
+There is one place where the origin could matter: the conditional weight $f = 5/4$ of cold
+matter (Chapter~\ref{ch:massive}). The tangent-wedge weight on which it rests is computed
+on a lattice for a free massive scalar, where the trace is a mass term. For a nucleon the
+trace is an interacting, anomalous operator. If the trace rule of
+Chapter~\ref{ch:massive} holds for one-point functions in any quantum field theory, as its
+form suggests, baryons have the same weight as free particles. If it holds only for free
+fields, the weight of baryons could differ from that of electrons and of dark matter. We
+regard the first option as the more likely, since the rule uses only the one-point
+functions on scales much larger than a femtometre, where the nucleon is a point; but it is
+not proven. Section~\ref{sec:sm-gn} tests it as far as it can be tested today, in a model
 where the whole mass of a baryon is dynamical.
 
 % -----------------------------------------------------------------------------
@@ -295,15 +300,18 @@ question even at $N = \infty$.
 staggered lattice, take an interval of $2R$ sites in the vacuum of mass $m$, and compute its entanglement Hamiltonian
 $h = \ln[(1-C_A)/C_A]$ from the correlation matrix, in multiprecision arithmetic: at $mR = 6$ the reduced state has eigenvalues
 down to $10^{-98}$, and $200$ digits are needed. The modular energy of any Gaussian state is then ${\rm Tr}(h\,\Delta C_A)$. We
-compare it with the cold weight applied to the local energy density of the frozen vacuum Hamiltonian, $2\pi\sum(R-r)e_n$. The
+compare it with the tangent-wedge weight of Chapter~\ref{ch:massive} applied to the local energy density of the frozen
+vacuum Hamiltonian, $2\pi\sum(R-r)e_n$. The
 lattice reproduces the large-$N$ solution: the bound state sits at $m\cos(\pi\nu/2)$, and the
 identity~\eqref{eq:sm-frozen} holds to $0.3\%$ with the lattice cutoff ($\Lambda/m\simeq40$). The results, at $mR = 6$, are these.
 \begin{itemize}
-\item A free fermion at rest saturates the bound in $1+1$ dimensions as the scalar does in $3+1$: the ratio is $0.99$--$1.00$.
-\item The valence fermions of the baryon saturate it too, with $1.005$--$1.03$ for every filling $\nu$ and position.
+\item A free fermion at rest follows the tangent-wedge weight in $1+1$ dimensions as the scalar does in $3+1$: the ratio
+  is $0.99$--$1.00$.
+\item The valence fermions of the baryon follow it too, with $1.005$--$1.03$ for every filling $\nu$ and position.
 \item The distortion of the Dirac sea, which carries the logarithm of~\eqref{eq:sm-frozen}, has a weight of its own:
-  $0.75$ of the cold weight at the centre of the interval and $0.83$ at $r = 0.3R$, the same for $\nu = 1/4$, $1/2$ and $3/4$. It
-  lies between the conformal and the cold weights, as an excitation made of short wavelengths should.
+  $0.75$ of the tangent-wedge weight at the centre of the interval and $0.83$ at $r = 0.3R$, the same for $\nu = 1/4$, $1/2$
+  and $3/4$. It lies between the conformal and the tangent-wedge weights, as an excitation made of short wavelengths
+  should.
 \end{itemize}
 
 \paragraph{What this settles$^\dag$.} The modular energy of a state of finite energy is finite: it is bounded above by the
@@ -314,9 +322,10 @@ the same weight. If the finite parts do too, the baryon weighs
   \frac{\Delta K}{2\pi(R-r)M_B} = 1.04,\ 1.07,\ 1.09\qquad(\nu = \tfrac14,\ \tfrac12,\ \tfrac34;\ mR = 6) ,
   \label{eq:sm-gnweight}
 \end{equation}
-that is, its cold weight is that of a free particle to within $4$ to $9\%$. The remainder is the finite part of the sea, weighted
-less than the valence. The conjecture $f = 5/4$ for baryons therefore holds at large $N$ to better than $10\%$, given one
-assumption: that the finite part of the collective modular Hamiltonian is weighted like the sea it compensates. The divergent part
+that is, its weight is that of a free particle to within $4$ to $9\%$. The remainder is the finite part of the sea, weighted
+less than the valence. At large $N$ a baryon whose mass is dynamical therefore has the weight of a free particle to better than
+$10\%$, given one assumption: that the finite part of the collective modular Hamiltonian is weighted like the sea it
+compensates. The divergent part
 needs no assumption, and the residual assumption can move the result by at most the size of the finite sea energy, $|M_B - E_{\rm val}|
 \le 0.22\,M_B$, times the spread of weights, below one half. Script \texttt{b2\_ch6\_gn\_lattice.py}.
 
@@ -392,10 +401,10 @@ $\mu = 0$, the quadratic sensitivity is an artefact and only the logarithmic run
 physical. Induced gravity cuts the other way. If $1/G$ comes from the same fields with a
 common regulator (reading B of Chapter~\ref{ch:anomaly}), the cutoff is physical and
 $\epsilon^{-2}\sim M_{\rm Pl}^2/N$, with $N$ the number of species, so that the quadratic
-sensitivity of $\mu^2$ is real. The two readings of the saturation in
+sensitivity of $\mu^2$ is real. The two readings of the entanglement coefficient in
 Chapter~\ref{ch:anomaly} are thus also two attitudes towards the hierarchy problem: a
-saturation fixed by the ultraviolet makes the hierarchy problem physical, while a saturation
-set by the state leaves room for Bardeen's view. We record the link and do not claim
+coefficient fixed by the ultraviolet makes the hierarchy problem physical, while a
+coefficient that follows the expansion leaves room for Bardeen's view. We record the link and do not claim
 to resolve either.
 
 % -----------------------------------------------------------------------------
@@ -410,7 +419,7 @@ to resolve either.
 \item The vacuum energies are order-of-magnitude values; the zero-point energies depend on
   the renormalisation scale through a logarithm.
 \item The trace equivalence principle of Section~\ref{sec:sm-blind} holds for one-point
-  functions at large distances. Whether the cold-matter weight of baryons equals that of free
+  functions at large distances. That the modular weight of baryons equals that of free
   particles is shown at large $N$ to within $10\%$, with the collective part of the modular Hamiltonian weighted like the sea
   it compensates (Section~\ref{sec:sm-gn}); this part is not computed directly, and $1/N$ corrections are not included.
 \item The upper edge of~\eqref{eq:sm-Fbound} assumes a positive spectral weight for the non-perturbative part and inherits
@@ -427,11 +436,11 @@ Result & Status \\
 Trace operator of the Standard Model; $\mu^2$ the only classical scale & established \\
 Nucleon: $89$--$91\%$ of $m_N$ from the QCD anomaly & established (FLAG 2024, SVZ) \\
 Vacuum energies $10^{31}$--$10^{55}\,\rho_\Lambda$ & established (the cosmological constant problem) \\
-Cosmic trace today: $90\%$ vacuum, $9\%$ dark matter, $1.5\%$ gluonic, $0.15\%$ Higgs & $\dag$ (new budget) \\
+Cosmic trace today: $90\%$ vacuum, $9\%$ dark matter, $1.5\%$ gluonic, $0.15\%$ Higgs & $\dag$ (budget of this chapter) \\
 Coupling table; electron Yukawa as the least costly non-universal coupling & $\dag$ \\
-Trace law blind to the origin of a mass & $\dag$ \\
-$f = 5/4$ for baryons; Gross--Neveu: within $4$--$9\%$ & $\dag$ (lattice; one assumption) \\
+Trace identity blind to the origin of a mass & $\dag$ \\
+Baryons weigh as free particles; Gross--Neveu: within $4$--$9\%$ & $\dag$ (lattice; one assumption) \\
 NSVZ fixes $\chi$, not $F$; Yang--Mills: $0.27\le F_{\rm IR}/V\le0.54$~GeV$^3$ & $\dag$ (lattice input) \\
-Saturation readings $\leftrightarrow$ attitudes to the hierarchy problem & $\dag$ (link noted) \\
+Readings of the entanglement coefficient $\leftrightarrow$ attitudes to the hierarchy problem & $\dag$ (link noted) \\
 \bottomrule
 \end{longtable}}}
