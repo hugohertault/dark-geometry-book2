@@ -52,7 +52,7 @@ The monotonicity tests on posterior chains quoted in Chapter 14 are those of *Bo
 ## Links
 
 * Author: [github.com/hugohertault](https://github.com/hugohertault)
-* The Dark Geometry series on Zenodo: [zenodo.org/communities/dark-geometry](https://zenodo.org/communities/dark-geometry)
+* The Dark Geometry series on Zenodo: [zenodo.org/communities/dark_geometry](https://zenodo.org/communities/dark_geometry)
 
 ## Licence
 
