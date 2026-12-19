@@ -30,7 +30,7 @@ taken from a chapter of this book, of \emph{Book Zero} or of \emph{Book One}, wh
 
 % -----------------------------------------------------------------------------
 \needspace{8\baselineskip}
-\section{Against the Standard Model and $\Lambda$CDM}\label{sec:cmp-sm}
+\section{Against the Standard Model and \texorpdfstring{$\Lambda$}{Λ}CDM}\label{sec:cmp-sm}
 
 {\renewcommand{\arraystretch}{1.3}
 \setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
@@ -38,55 +38,47 @@ taken from a chapter of this book, of \emph{Book Zero} or of \emph{Book One}, wh
 \toprule
  & \textbf{Standard Model + $\Lambda$CDM} & \textbf{This book} \\
 \midrule
-Matter Lagrangian & the Standard Model & unchanged; the clock adds no field \\
-Coupling of matter to the dark sector & none & through the trace only, in the trace identity;
-  gradient couplings to conserved currents are unobservable (Ch.~\ref{ch:anomalies}) \\
-Origin of visible mass & Higgs and QCD anomaly & the same; the identity does not see which
-  (Ch.~\ref{ch:smtrace}) \\
-Thermal history & standard & standard; $\mathcal I\le0.031$ at every threshold (Ch.~\ref{ch:history}) \\
-Electron mass & constant & may be tied to the total pressure until $z\simeq12$, as a phenomenological ansatz
-  (Ch.~\ref{ch:melectron}) \\
-Neutrino mass & from oscillations and cosmology & inferred sum biased low in the clock; tension with oscillations $1.1\sigma$ instead of $1.9\sigma$ (Ch.~\ref{ch:neutrinos}) \\
-Strong CP, gauge group, generations & open & open (Ch.~\ref{ch:gauge}, \ref{ch:potential}) \\
+Matter Lagrangian & Standard Model & same baseline, optional new matter couplings \\
+Dark sector & gravity, cold matter and vacuum & constrained clock field in the model, trace as a diagnostic \\
+Visible mass & Higgs and QCD & same integrated rest mass input (Ch.~\ref{ch:smtrace}) \\
+Thermal history & evolving plasma & sampled QCD peak $\mathcal I\simeq0.0313$ (Ch.~\ref{ch:history}) \\
+Electron mass & constant & pressure profile proposed as an ansatz, amplitude fitted (Ch.~\ref{ch:melectron}) \\
+Neutrino mass & data and model dependent & CPL background with and without a clock cut (Ch.~\ref{ch:neutrinos}) \\
+Strong CP, choice of group, generations & open & open (Chs.~\ref{ch:anomalies}--\ref{ch:coincidences}) \\
 Value of $\Lambda$ & fitted & fitted \\
 \bottomrule
 \end{longtable}}
 
 \noindent
-The book does not modify the Standard Model. It asks what the Standard Model puts in the one channel
-through which the conformal mode can see it, and finds that this channel is narrow: a trace ratio of a few
-per cent at most in the early universe, a cutoff at $\mathcal I = 1/10$ for the electron coupling, and no
-stationary diamond around any star. If the dark clock is wrong, nothing in the particle physics of this book changes.
+The trace projection and the thermal tables can be studied without
+assuming the dark clock. A varying electron or neutrino mass adds
+a separate hypothesis. The stellar calculation tests a proposed
+local extension of a cosmological ratio.
 
 % -----------------------------------------------------------------------------
 \section{Induced gravity}\label{sec:cmp-sakharov}
 
 Sakharov~\cite{Sakharov1967} proposed that the Einstein action is the one-loop effective action of the matter
 fields, with $1/G$ set by the cutoff and the number of species; Visser reviewed the modern form of the
-idea~\cite{Visser2002}. Chapter~\ref{ch:anomaly} uses it in one precise way: if all of $1/G$ is induced by
-the fields that carry the entanglement, with a common regulator, the entanglement coefficient is
-$I_{\rm UV} = 1$, independent of the state, and the spectral action realises this case
-(Chapter~\ref{ch:gauge}). The book does not need gravity to be induced; it needs to know how much of it is,
-because that fraction is the ultraviolet value of the coefficient that the stationarity principle compares
-with the trace ratio. Induced gravity is thus not an alternative but a hypothesis that fixes one number of
-the framework, reading~B of Chapter~\ref{ch:anomaly}.
+idea~\cite{Visser2002}. Leading conical area terms can match
+the induced Einstein term with consistent contact terms and
+regularisation. Chapter~\ref{ch:anomaly} asks what this would imply
+for a fixed ultraviolet coefficient. The entropy of an evolving state
+contains more information than that coefficient.
 
 % -----------------------------------------------------------------------------
 \section{Entanglement equilibrium}\label{sec:cmp-jacobson}
 
-Jacobson derived the Einstein equation from the thermodynamics of horizons~\cite{Jacobson1994} and later from
-the stationarity of entanglement in small diamonds~\cite{Jacobson2016}; the first law of entanglement and its
-holographic counterpart~\cite{Faulkner2014,LashkariVanRaamsdonk2016} make the step precise for conformal
-matter. Two parts of this book extend that line. Chapter~\ref{ch:massive} computes the modular energy of
-massive fields in large diamonds: a proved bound, a tangent-wedge weight confirmed on the lattice, and, under
-one hypothesis, a weight $5/4$ carried by the trace, where Jacobson's argument assumed conformal
-matter or a correction of undetermined size~\cite{Jacobson2016}. Chapter~\ref{ch:confmetric} shows that
-conformal matter carries no Fisher information along the conformal direction, so that the information
-geometry of the conformal mode is built only from masses and anomalies. The difference of purpose remains:
-Jacobson's equilibrium yields the Einstein equation in small diamonds; the stationarity principle of
-\emph{Book One} asks the same of the Hubble diamond, where the trace identity gives the ratio of the two
-variations exactly. The sign obstruction of Chapter~\ref{ch:anomaly} marks the point
-where the extension stops being automatic.
+Jacobson related local horizon thermodynamics to the Einstein
+equation~\cite{Jacobson1995} and proposed entanglement equilibrium
+for small diamonds~\cite{Jacobson2016}. There are separate holographic
+results for the first and second variations of ball entropy~\cite{Faulkner2014,LashkariVanRaamsdonk2016}.
+Chapter~\ref{ch:massive} uses a wedge bound for local unitaries and
+a lattice test. A $5/4$ weighting for cold homogeneous matter
+requires additive saturation. Chapter~\ref{ch:confmetric} concerns
+a specific vacuum family. Neither argument identifies the FLRW
+weighted energy with a general massive modular Hamiltonian or
+proves stationarity on the Hubble scale.
 
 % -----------------------------------------------------------------------------
 \section{Scale invariance and the dilaton}\label{sec:cmp-dilaton}
@@ -95,13 +87,12 @@ Since Wetterich's cosmon~\cite{Wetterich1988}, a recurring idea is that dark ene
 dilatation symmetry broken by the trace anomaly. Bardeen~\cite{Bardeen1995} argued that classical scale
 invariance protects the Higgs mass; Shaposhnikov and Zenh\"ausern~\cite{ShaposhnikovZenhausern2009} built the
 Higgs--dilaton model, in which a single scale-invariant action gives inflation and a late dark energy. The
-dark clock shares the starting point: the conformal mode, the trace as the only coupling, the anomaly as the
-only source in the ultraviolet. It parts from it in three ways. The clock is a constrained mode of the metric,
-not a dynamical scalar with its own kinetic term, so it carries no fifth force: Chapter~\ref{ch:anomalies}
-shows that its gradient couplings to conserved currents are pure gauge. Its potential is constrained by the
-closure of the trace identity, not by the breaking pattern of a symmetry. And scale invariance is not assumed: the trace of
-the Standard Model is what it is, and Chapter~\ref{ch:confmetric} shows that the conformal Fisher metric
-loses its rule above the electroweak transition, where the Higgs--dilaton models put their physics.
+clock model imposes a unit timelike gradient and posits a potential.
+The trace identity supplies no local particle coupling. A derivative
+coupling to an exactly conserved current reduces to a boundary term
+under the assumptions of Chapter~\ref{ch:anomalies}. This does not
+exclude forces from other interactions. The plasma above the
+electroweak scale need not be conformal.
 
 % -----------------------------------------------------------------------------
 \section{Coupled dark energy and varying constants}\label{sec:cmp-varying}
@@ -114,19 +105,19 @@ made the fine-structure constant a field; Uzan reviewed the constraints~\cite{Uz
 at recombination is one of the best-studied responses to the Hubble
 tension~\cite{HartChluba2018,HartChluba2020,SchonebergVacher2024}, and its combination with dynamical dark
 energy has been fitted to DESI~DR2~\cite{Smith2025}. Chapter~\ref{ch:melectron} is a member of this family
-with two specific features: the variation is tied to the total pressure, $X = \max(0,1-10\mathcal I)$, so that it stops by
-itself when $\mathcal I$ reaches $1/10$ at $z\simeq12$; and the same variable that drives the electron mass also
-enters the closure of the dark energy. The phenomenological closest relative of the whole book is therefore the combination of
-dynamical dark energy and varying electron mass of Ref.~\cite{Smith2025}, with the difference that in the clock
-the two are tied to one function.
+with a proposed dependence on $X=\max(0,1-10\mathcal I)$.
+The shift switches off when the total pressure becomes nonpositive.
+The background determines $X$, but the shift amplitude is an
+independent input.
 
 % -----------------------------------------------------------------------------
 \section{Noncommutative geometry}\label{sec:cmp-ncg}
 
 The spectral action of Chamseddine and Connes~\cite{ChamseddineConnes1996,ChamseddineConnesMarcolli2007} derives
 the bosonic action of the Standard Model coupled to gravity from the spectrum of a Dirac operator.
-Chapter~\ref{ch:gauge} found that it realises reading~B of the stationarity principle, with $I_{\rm UV} = 1$ at common
-regulator. A second convergence is worth recording. In the quantisation of the volume proposed by Chamseddine,
+The induced-gravity analogy in Chapter~\ref{ch:gauge} leaves
+entropy matching open. A second connection concerns the
+quantisation of volume proposed by Chamseddine,
 Connes and Mukhanov~\cite{ChamseddineConnesMukhanov2015}, the quantisation of three-volumes requires a scalar
 $X$ with $g^{\mu\nu}\partial_\mu X\partial_\nu X = 1$ in their signature $(+,-,-,-)$, which is the mimetic constraint, and the authors identify the
 resulting matter with mimetic dark matter. The
@@ -142,13 +133,12 @@ that the present book cannot decide.
 % -----------------------------------------------------------------------------
 \section{Axion quintessence and the swampland}\label{sec:cmp-swamp}
 
-Ultralight axions give dark energy a natural potential~\cite{Frieman1995}; the weak gravity
-conjecture~\cite{Arkani-Hamed2007} and the de Sitter conjecture~\cite{Obied2018,Agrawal2018} constrain them,
-favouring steep potentials and fields that roll. Chapter~\ref{ch:potential} reaches a constraint of the opposite
-kind: if the monotonicity conjecture holds, a periodic potential is forbidden, because it would fall faster than
-the remaining dust permits, and its rise would make the dust negative. The swampland conjectures push dark energy
-to evolve; monotonicity forbids it to oscillate back. The two are compatible only for a potential that rises,
-or falls monotonically and slowly.
+Axion potentials have been explored for dark energy~\cite{Frieman1995}.
+Weak gravity and de Sitter conjectures~\cite{Arkani-Hamed2007,Obied2018,Agrawal2018}
+involve hypotheses about ultraviolet completion. Chapter~\ref{ch:potential}
+asks a different question. A periodic potential sampled at unit
+clock speed faces a dust-positivity problem under sustained expansion.
+This is distinct from an axion relaxing towards its minimum.
 
 % -----------------------------------------------------------------------------
 \section{Quantum cosmology and the problem of time}\label{sec:cmp-time}
@@ -159,48 +149,55 @@ showed that the dust momentum enters the constraint linearly, so that the Wheele
 equation in dust time, and Husain and Paw{\l}owski~\cite{HusainPawlowski2012} built on it a physical Hamiltonian for quantum gravity.
 The unimodular theory does the same with $\Lambda$ as the conjugate of a cosmic time~\cite{Unruh1989,HenneauxTeitelboim1989}.
 
-The dark clock is such a dust, with one addition: a potential. In a flat universe the constraint reads
-$-\tfrac{2\pi G}{3}p_a^2/a + p_\varphi + a^3V(\varphi) = 0$. Hamilton's equations give $\dot\varphi = 1$, the Friedmann equation with
-$\varepsilon = p_\varphi/a^3$, and $\dot p_\varphi = -a^3V'$, which is the exchange law $\dot\varepsilon + 3H\varepsilon = -\dot V$. After
-quantisation,
+Take a flat homogeneous model, a unit comoving cell, lapse one
+and the branch $\varphi=t$. The constraint is
+$C=-\tfrac{2\pi G}{3}p_a^2/a+p_\varphi+a^3V(\varphi)=0$.
+It gives $\dot\varphi=1$, $\varepsilon=p_\varphi/a^3$ and
+$\dot p_\varphi=-a^3V'$. Writing $C=p_\varphi-h$ makes the sign
+of evolution important. With $\hat p_\varphi=-i\partial_\varphi$
+and a symmetric ordering,
 \begin{equation}
-  i\,\frac{\partial\Psi}{\partial t} = \hat h(t)\,\Psi,\qquad \hat h(t) = \frac{2\pi G}{3}\,\hat p_a\frac{1}{a}\hat p_a - a^3V(t) ,
+  i\partial_t\Psi=-\hat h(t)\Psi,\qquad
+  \hat h(t)=\frac{2\pi G}{3}\,\hat p_a\,a^{-1}\hat p_a-a^3V(t).
   \label{eq:cmp-schr}
 \end{equation}
-a Schr\"odinger equation for the universe in which the clock is the time and the amount of dust, $\varepsilon a^3$, is the energy.
-Three statements follow, which we mark $^\dag$ as far as they concern the dark clock.
+The dust observable is $\hat h$, while the generator in increasing
+clock time is $-\hat h$. Reversing the orientation changes the time
+convention. Three qualifications matter.
 \begin{itemize}
-\item \emph{The exchange law is exact in the quantum theory.} For any state, $d\langle\hat h\rangle/dt = \langle\partial_t\hat h\rangle =
-  -\langle a^3\rangle\,\dot V$: the energy of a time-dependent Hamiltonian changes by the expectation of its time derivative, and
-  this is the exchange of dust and potential. The script checks it on a wave packet to $10^{-4}$.
-\item \emph{A universe with a definite amount of dark matter is a stationary state} of~\eqref{eq:cmp-schr} when $V$ is constant, and
-  the amount of dust and the age of the universe are conjugate, as $\Lambda$ and unimodular time are. The uncertainty relation is
-  far from any observable consequence.
-\item \emph{The closure is a statement about expectation values.} It fixes $V(t)$ through $\langle\rho\rangle$ and
-  $\langle\varepsilon\rangle$, which makes~\eqref{eq:cmp-schr} formally non-linear. The Cram\'er--Rao floor of
-  Chapter~\ref{ch:infogeo} bounds the size of the non-linearity by $\sqrt{\mathcal I/S_{\rm BH}}\simeq4\times10^{-62}$ today: the
-  closure is thermodynamic in character, as that chapter concluded, and it does not disturb quantum mechanics.
+\item For prescribed $V$, a self-adjoint realisation and states in
+  an appropriate common domain,
+  $d\langle\hat h\rangle/dt=\langle\partial_t\hat h\rangle
+  =-\langle a^3\rangle\dot V$, since $[-\hat h,\hat h]=0$.
+  The energy identity alone cannot detect a reversed generator.
+  The script also checks that a packet with positive $p_a$ has
+  negative initial velocity in $a$. The finite-grid exchange
+  residual normalised to the largest derivative is about
+  $4.8\times10^{-5}$.
+\item At constant $V$, an eigenstate of $\hat h$, if it exists in the
+  chosen domain, evolves by a phase. The half-line $a>0$ requires
+  boundary conditions. The finite grid does not settle the continuum
+  domain or the physical dust sector.
+\item If one makes $V$ depend on expectation values, the equation
+  can become nonlinear. Chapter~\ref{ch:infogeo} supplies no upper
+  bound on such a correction. The minisuperspace example does not
+  determine laboratory quantum dynamics.
 \end{itemize}
-For atoms and particles nothing changes. The clock couples to matter only through the trace, whose effect on laboratory time scales is
-far below any bound, so the Schr\"odinger equation of the laboratory is untouched. The dark clock gives
-quantum cosmology a time. It does not modify quantum mechanics.
 
 % -----------------------------------------------------------------------------
 \section{What is specific to this book}\label{sec:cmp-specific}
 
 \begin{itemize}
-\item The trace as the only channel between matter and the clock, with a classification of what can enter it
-  (Chapters~\ref{ch:smtrace} and~\ref{ch:anomalies}).
-\item The modular energy of massive matter in large diamonds, with its conditional weight $5/4$, and the
-  conformal Fisher metric (Chapters~\ref{ch:massive} and~\ref{ch:confmetric}).
-\item The trace ratio through cosmic history, and the restricted form of the monotonicity conjecture that it
-  forces (Chapter~\ref{ch:history}).
-\item Three exclusions: no stationary diamond around a star (Chapter~\ref{ch:dense}), no oscillating potential
-  under monotonicity (Chapter~\ref{ch:potential}), and no coupling to the QCD anomaly (Chapter~\ref{ch:anomalies}).
-\item A statistical treatment of numerical coincidences that separates the few that resist from the many that do
-  not (Chapter~\ref{ch:coincidences}).
+\item The use of a common trace diagnostic for the Standard Model
+  budget and possible clock couplings.
+\item Angular lattice comparisons, a conditional $5/4$ factor
+  and an estimate of the area term in the ball information metric.
+\item The thermal failures of total monotonicity and a separate
+  test of the dark-sector conjecture.
+\item Conditional checks involving stellar compactness, a physical
+  QCD angle and the future of a cosine potential.
+\item A comparison of the coding choices behind mass coincidences.
 \end{itemize}
 
-\noindent
-None of these depends on an additional field or symmetry. They follow from one identity, two conjectures stated
-as such, and the Standard Model as it is.
+These calculations have different assumptions. The trace identity
+alone fixes none of the additional couplings.

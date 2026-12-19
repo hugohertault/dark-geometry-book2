@@ -21,7 +21,7 @@ ok(abs((np.trace(rho@K2).real-S(rho))-(Phi+c))<1e-9,'... but shifts Phi by c: va
 X=rng.normal(size=(n,n)); X=(X+X.T)/2; U=expm(1j*0.4*X)
 rhoU=U@sig@U.conj().T
 dK=np.trace(rhoU@K).real-np.trace(sig@K).real
-ok(abs(S(rhoU)-S(sig))<1e-9 and abs(Srel(rhoU,sig)-dK)<1e-9,'unitary excitation: Delta S = 0 and S_rel = Delta<K> (classical matter)')
+ok(abs(S(rhoU)-S(sig))<1e-9 and abs(Srel(rhoU,sig)-dK)<1e-9,'unitary excitation: Delta S = 0 and S_rel = Delta<K> (local unitary example)')
 # first law and Fisher: S_rel(sigma+eps d||sigma) = eps^2/2 * BKM ; Delta S - Delta K = -S_rel = O(eps^2)
 d=rand_rho(n)-sig
 for eps in (1e-2,5e-3):
@@ -34,7 +34,7 @@ def Srel2d(x,c=1.0):
     dS=(c/3)*math.log(math.sinh(math.pi*x)/(math.pi*x))
     return dK-dS
 xs=np.linspace(0.01,5,400); vals=[Srel2d(x) for x in xs]
-ok(min(vals)>=-1e-15,'2D CFT thermal state: S_rel(x) >= 0 for all x = L/beta')
+ok(min(vals)>=-1e-15,'2D CFT thermal state: S_rel(x) >= 0 on sampled x = L/beta')
 ok(abs(Srel2d(0.01)/0.01**4 - Srel2d(0.005)/0.005**4)/ (Srel2d(0.005)/0.005**4) < 1e-3,'... and S_rel = O(x^4): first law cancels the O(x^2) term')
 print('   S_rel(x) depends on L/beta only: under a Weyl rescaling L->e^s L, beta->e^s beta it is invariant (radiation drops out to all orders)')
 # Phi at the conformal equilibrium of the trace article is negative: not a relative entropy
@@ -59,4 +59,4 @@ G=6.67430e-11; c0=2.99792458e8; hbar=1.054571817e-34; Mpc=3.0856775814e22; eV=1.
 lP2=hbar*G/c0**3; RH=c0/(67.4e3/Mpc); S_BH=math.pi*RH**2/lP2; I=0.31
 print('   a(SM) = %.3f ; anomaly term / area term in dS/dsigma = 4a/(2 I S_BH) = %.1e'%(a_SM,4*a_SM/(2*I*S_BH)))
 mnu=0.05*eV/c0**2; lam=hbar/(mnu*c0)
-print('   lightest massive field m=0.05 eV: m l_H = %.1e ; (m l)^-2 = %.1e'%(RH/lam,(lam/RH)**2))
+print('   example massive neutrino m=0.05 eV: m l_H = %.1e ; (m l)^-2 = %.1e'%(RH/lam,(lam/RH)**2))

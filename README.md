@@ -2,24 +2,26 @@
 
 This repository holds the third volume of the **Dark Geometry** series by Hugo Hertault: *Informational Geometry. Matter in the Trace*.
 
-The conformal mode of the metric, which the series treats as a dark clock, sees ordinary matter through a single channel: the trace of its stress-energy, $\Theta=\varepsilon-3p$. Radiation has none. In the Standard Model the trace has two sources only, the masses and the trace anomaly that makes nine tenths of the visible mass. The book asks what matter puts in that channel. It applies the information geometry of Fisher, Čencov and Petz to the conformal direction, computes the modular energy of massive fields in large diamonds, and follows the trace ratio of the Hubble diamond, $\mathcal{I}=(1-3w_{\rm tot})/10$, through the thermal history of the universe, an electron mass tied to the total pressure, neutron stars, neutrinos, anomalies and gauge groups. Most of its results are limits and exclusions.
+What does a change of scale reveal about matter? The conformal variation of the metric probes the trace of the stress-energy, $\Theta=\rho-3p$, which vanishes for ideal radiation and is set by masses and by the trace anomaly otherwise. This volume relates the geometry of quantum states to that trace. It follows massive fields inside a ball, the hot plasma of the early universe, dense stars and the dark clock of the series, through the trace ratio of the Hubble diamond, $\mathcal{I}=(1-3w_{\rm tot})/10$.
 
-The book rests on one theorem of *Book One*, the trace identity, and on two conjectures that it does not derive: the stationarity principle, which would read the trace ratio as a fraction of entanglement entropy, and the monotonic growth of the trace ratio. It separates what is computed from what is guessed:
+The trace identity of *Book One*, the proposed entropy interpretation (the stationarity principle) and the monotonicity conjecture have different logical status, and the book keeps them apart:
 
-* `*` marks a numerical coincidence, kept because it is suggestive, not because it is derived;
-* `†` marks a result of this book that was not found in the literature, or a conjecture; the text says which.
+* `*` marks a numerical coincidence, which carries no evidential weight;
+* `†` marks a calculation, proposal or conjecture discussed in this book; the text gives its status.
 
-The book does not derive the gauge group, the number of generations or the fermion masses, does not solve the strong CP problem, does not determine the cosmological constant, and does not solve the zero-point energy problem of a varying mass. The weight 5/4 of cold matter holds under a hypothesis that is not proved. It says so.
+## Reading the results
+
+The angular comparison of Chapter 3 uses matched probes, and its agreement is numerical. The weight 5/4 of cold matter is conditional on additivity and saturation. The area term of the Fisher information in a ball is a finite-lattice estimate. The thermal history contains decreases in the total trace ratio. The stellar bound requires stated symmetry, pressure and density assumptions. The electron mass of Chapter 8 is a phenomenological ansatz whose fit reduces the Hubble tension without removing it. Chapter 10 compares CPL with and without the clock restriction, which reach the same minimum. The book does not derive the gauge group, the generations or the fermion masses, and does not determine the cosmological constant.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `Dark_Geometry_Book2.pdf` | The compiled book (6 × 9 in, colour, 178 pages) |
+| `Dark_Geometry_Book2.pdf` | The compiled book (6 × 9 in, colour, 158 pages) |
 | `book/main.tex` | LaTeX master file |
 | `book/*.tex` | Front matter, sixteen chapters in four parts, the epilogue, the appendix and the bibliography |
 | `book/derivations/` | Python scripts that check the algebra (SymPy) and redo the numbers quoted in the text; the appendix of the book lists them chapter by chapter |
-| `book/derivations/lattice_runs/`, `book/derivations/results/` | Stored lattice results and fit summaries read by the scripts |
+| `book/derivations/lattice_runs/`, `book/derivations/results/` | Stored lattice results, radial profiles and fit summaries read by the scripts |
 | `cover/` | KDP paperback full cover (LaTeX and PDF), Kindle front cover (JPEG), back-cover text and Zenodo description |
 
 ## Building the book
@@ -41,9 +43,9 @@ python3 b2_ch1_fisher.py      # and the other b2_*.py scripts
 
 Each script prints the quantities quoted in its chapter and marks each check `PASS` or `FAIL`. Without arguments, every script runs on the stored results and passes.
 
-Three scripts can regenerate their inputs from the code of the papers of the series; the usage is at the head of each file:
+Some scripts can regenerate their inputs, alone or with the code of the papers of the series; the usage is at the head of each file:
 
-* `b2_ch3_trace_weight.py` reads the lattice results of the paper *Modular energy of massive scalar fields in large Minkowski and de Sitter diamonds* ([doi:10.5281/zenodo.25008808](https://doi.org/10.5281/zenodo.25008808)), whose code is at [github.com/hugohertault/massive-modular-energy](https://github.com/hugohertault/massive-modular-energy).
+* `b2_ch3_trace_weight.py` reads the radial profiles in `lattice_runs/radial/`, which `b2_ch3_radial.py` regenerates at 270 digits (several minutes each). The lattice is that of the paper *Modular energy of massive scalar fields in large Minkowski and de Sitter diamonds* ([doi:10.5281/zenodo.25008808](https://doi.org/10.5281/zenodo.25008808)), whose code is at [github.com/hugohertault/massive-modular-energy](https://github.com/hugohertault/massive-modular-energy).
 * `b2_ch10_numass_fit.py` and `b2_ch10_numass_sat.py` use the likelihood of the paper *Closing the dark clock* ([doi:10.5281/zenodo.24894299](https://doi.org/10.5281/zenodo.24894299)), at [github.com/hugohertault/dark-clock-closure](https://github.com/hugohertault/dark-clock-closure).
 * `b2_ch10_numass_class.py` uses the CLASS likelihood of the paper *The dark clock and the cosmological tensions* ([doi:10.5281/zenodo.24956075](https://doi.org/10.5281/zenodo.24956075)), with the Planck `plik-lite` and PR4 lensing data.
 

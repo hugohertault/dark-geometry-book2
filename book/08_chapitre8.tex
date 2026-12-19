@@ -29,12 +29,11 @@ which the dark clock, or a coupling of the clock to the Standard Model, might ea
 tension. One phenomenological coupling remains open: an electron mass tied to the total
 pressure of the universe, that is to the departure of the trace ratio of the Hubble diamond
 from its matter value. This chapter presents that result in the language of the book,
-explains why the electron is the least costly choice (Chapter~\ref{ch:smtrace}), and
-collects three checks of robustness:
+explains why a selective electron variation is worth examining and
+states what the quoted fits do and do not establish. Three checks follow.
 \begin{enumerate}
-\item the limit on early dark energy that the monotonicity conjecture implies holds, and
-  is slightly stronger, in the form restricted to the dark sector that
-  Chapter~\ref{ch:history} requires;
+\item For the chosen early dark energy fluid, the dark-sector
+  monotonicity cut is more restrictive on the sampled backgrounds.
 \item the switch-off redshift depends on the neutrino mass spectrum, between $z = 11.3$ and
   $12.8$ on a $\Lambda$CDM background, and on the dark energy;
 \item the ratio between the shifts at nucleosynthesis and at recombination is stable
@@ -54,10 +53,9 @@ $m_e$ at recombination, together with a non-zero spatial curvature, can raise $H
 value; in the comparison of Schöneberg et al.~\cite{Schoneberg2022} a varying electron mass was
 one of the two most successful extensions. After the DESI baryon acoustic oscillation data the
 picture has narrowed: the variation of $m_e$ is degenerate with $\Omega_{\rm m}$, which DESI
-constrains, and this limits the gain in $H_0$~\cite{SchonebergVacher2024}. The current
-status of the Hubble tension itself is reviewed in~\cite{HertaultTensions}: local
-distance-ladder measurements give values near $73$, the microwave background in
-$\Lambda$CDM values between $67$ and $68$.
+constrains, limiting the gain in $H_0$~\cite{SchonebergVacher2024}.
+The comparison here uses the local calibration and microwave
+background likelihoods specified in~\cite{HertaultTensions}.
 
 Late-time variations of $m_e/m_p$ are excluded far below the percent level. Molecular hydrogen in
 quasar absorbers gives $|\Delta\mu/\mu|\lesssim10^{-5}$ at $z = 2$--$4$~\cite{Ubachs2016}, methanol
@@ -74,82 +72,88 @@ function of $w_{\rm tot}$, hence of redshift. As a phenomenological hypothesis,
 \cite{HertaultTensions} lets the electron Yukawa coupling depend on the departure of
 $\mathcal{I}$ from its matter value $1/10$, on the radiation side only:
 \begin{equation}
-  m_e = m_{e0}\Big[1 + \delta_*\Big(\frac{X}{X_*}\Big)^{1/2}\Big],\quad
+  m_e = m_{e0}\Big[1 + \delta_*\Big(\frac{X}{X_*}\Big)^{1/2}\Big],\,
   X = \max(0, 3w_{\rm tot}) = \max(0, 1 - 10\,\mathcal{I}),
   \label{eq:me-ansatz}
 \end{equation}
-with $X_* = 0.243$ the value of $X$ at $z = 1090$ and $\delta_*$ the shift there, the only
-free parameter. The total pressure and density are those of the background on which the
-spectra are computed, massive neutrinos and dark energy included. The second form, which
-follows from~\eqref{eq:hi-I}, says what the coupling is: the electron mass is shifted in
-proportion to how far the Hubble diamond is from the trace ratio of the matter era, and the
-shift is zero whenever $\mathcal{I}\ge1/10$. The coupling is a Yukawa coupling
-$g(\varphi)\bar\psi_e\psi_e$ of the clock; because $\varphi = t$ it is a function of cosmic
-time, uniform on each slice of the clock, and it generates no fifth force
-(Section~\ref{sec:sm-couplings}). Nothing in the dark clock or in the trace identity
-implies~\eqref{eq:me-ansatz}. It is an ansatz, and the trace ratio enters it as a
-convenient global variable.
+where $X_*=X(1090)$ is about $0.24$ on the fitted backgrounds.
+Here $\delta_*$ is the fractional shift at that redshift, the sole
+additional amplitude. All species contribute their own pressure
+and density. The shift scales as the \emph{square root} of the
+positive departure $1-10\mathcal I$ and vanishes for $\mathcal I\ge1/10$.
+
+Along a given background this profile can be tabulated in clock time.
+A local electroweak implementation might involve
+$y_e(\varphi)\bar L H e_R+\mathrm{h.c.}$ It still needs a prescription
+for perturbations, exchange of energy and local tests. A homogeneous
+profile neither gives that theory nor guarantees absence of a fifth force.
+The choice~\eqref{eq:me-ansatz} is phenomenological.
 
 Three properties follow from the form, not from a fit.
 \begin{itemize}
-\item \textbf{A switch-off.} $X$ vanishes when the total pressure vanishes, that is when the
-  pressure of radiation, $\rho_r/3$, equals in size that of the vacuum energy,
-  $-\rho_\Lambda$. After that $w_{\rm tot}<0$ and $m_e = m_{e0}$ exactly, so that the quasar
-  and clock bounds are satisfied identically, as long as the total pressure stays negative.
-\item \textbf{A ratio at nucleosynthesis.} In the radiation era $X = 1$, so the shift at
-  nucleosynthesis is $X_*^{-1/2} = 2.03$ times that at recombination. The ratio depends on
-  the exponent and, through $X_*$, on the background.
+\item \textbf{A switch-off.} The background shift vanishes whenever
+  $p_{\rm tot}\le0$. Late-time homogeneous drift then vanishes for
+  as long as this condition holds, assuming other constants are fixed.
+\item \textbf{A high-temperature ratio.} In the ideal radiation limit
+  $X=1$, and $X_*^{-1/2}=2.03$ for $X_*=0.243$. Thermal corrections
+  are considered in Chapter~\ref{ch:history}.
 \item \textbf{The exponent.} A mean-field reading, in which $\mathcal{I}/\mathcal{I}_{\rm m}$
   plays the role of a reduced temperature in a Landau free energy, motivates two exponents:
   $1/2$ for a coupling linear in the order parameter, $1$ for a coupling even in it. With
-  exponent $1$ the ratio at nucleosynthesis is $4.1$, the helium abundance limits
-  $\delta_*$ to $0.22\%$, and the shift of $H_0$ is smaller. The exponent $1/2$ is the one
-  retained~\cite{HertaultTensions}.
+  exponent $1$ the ideal high-temperature ratio would be $4.1$
+  for this normalisation, increasing sensitivity to nucleosynthesis.
+  The exponent $1/2$ is the benchmark~\cite{HertaultTensions}.
 \end{itemize}
 
-\section{Why the electron$^\dag$}\label{sec:me-why}
+\section{Why the electron\texorpdfstring{$^\dag$}{†}}\label{sec:me-why}
 
 Chapter~\ref{ch:smtrace} compared the ways in which the clock could couple to the Standard Model.
-A Higgs portal moves all masses, the nucleon by $0.3$ of the electron, and changes the
-electroweak vacuum energy, $10^{55}\rho_\Lambda$; a coupling to the QCD sector moves the nucleons
-and not the electron; a variation of $\alpha$ changes the electromagnetic zero point and is less
-efficient for the Hubble constant. The electron Yukawa coupling is the only one that changes
-the mass that recombination measures and nothing else, and it carries the smallest vacuum
-energy of the list. The choice of~\cite{HertaultTensions} is therefore the least costly one
-in the Standard Model, not an arbitrary one. It is still too costly, by a factor $10^{21}$
-(Section~\ref{sec:me-zp}).
+Varying the Higgs expectation value at fixed high-energy couplings
+moves the nucleon mass by about $0.3$ times the fractional shift
+of the electron mass and affects the electroweak vacuum scale.
+Varying the electron Yukawa alone is more selective at tree level.
+It still raises a severe radiative problem (Section~\ref{sec:me-zp}).
 
 % -----------------------------------------------------------------------------
-\section{The result}\label{sec:me-result}
+\section{The fit}\label{sec:me-result}
 
-The model is fitted in~\cite{HertaultTensions} to the Planck PR4 CamSpec likelihood, Planck
-PR4 lensing, DESI DR2 and Pantheon+, with an approximate nucleosynthesis constraint on
-$m_e$, using full Boltzmann computations and an emulated, importance-validated Monte Carlo
-analysis. It gives
+The analysis in~\cite{HertaultTensions} combines Planck PR4 CamSpec,
+lensing, DESI DR2 and Pantheon+ with an approximate nucleosynthesis
+penalty. The profile~\eqref{eq:me-ansatz} is evaluated on the
+background of the Boltzmann code, summing the pressures and
+densities of all species, massive neutrinos included. At the best
+fit $X_*=0.243$ and the switch-off is at $z=11.8$. The analysis
+reports, in km\,s$^{-1}$\,Mpc$^{-1}$ for $H_0$,
 \begin{equation}
   H_0 = 69.05\pm0.56,\qquad \delta_* = (0.73\pm0.36)\%,
 \end{equation}
-and the difference of maximum a posteriori with the SH0ES measurement of 2022 goes from
-$4.6\sigma$ in $\Lambda$CDM to $3.4\sigma$: the tension is reduced, not removed. With the
-SH0ES measurement added to the data, $H_0 = 69.97\pm0.51$, and $47\%$ of the samples lie
-above $70$. With a CPL dark energy the two extensions compete for the same data: the shift
-becomes $\delta_* = (0.41\pm0.44)\%$ and $H_0 = 67.87\pm0.72$. We do not redo these fits;
-the code and chains are public~\cite{HertaultTensions}.
+and $H_0=69.97\pm0.51$ with the SH0ES term, with $47\%$ of those
+samples above $70$. The difference of maximum a posteriori with the
+SH0ES measurement of 2022 goes from $4.6\sigma$ in $\Lambda$CDM to
+$3.4\sigma$. The tension is reduced and remains. In the CPL
+extension without the local prior, $\delta_*=(0.41\pm0.44)\%$
+and $H_0=67.87\pm0.72$: the two extensions compete for the same
+data, and the shift is then compatible with zero. With exponent $1$
+in place of $1/2$ the best fit has $\delta_*=0.22\%$ and $H_0=68.61$.
 
-\section{Robustness$^\dag$}\label{sec:me-robust}
+These numbers rest on one microwave-background likelihood, an
+emulated posterior validated by importance sampling, and a
+nucleosynthesis term that constrains the mass shift at weak
+freeze-out without computing abundances. We do not redo the fits.
+The profile tests below use the same formula.
 
-\paragraph{Monotonicity restricted to the dark sector.} An early dark energy adds energy
-before recombination that then dilutes faster than radiation. While it dilutes, the total
-equation of state rises and the trace ratio falls. The monotonicity conjecture, applied
-after every threshold of the Standard Model ($z<10^5$), therefore limits its amount.
-Chapter~\ref{ch:history} showed that the total form, $d\mathcal{I}/dt\ge0$, fails at the
-thresholds, and that the consistent form concerns the share of the dark sector,
-$\mathcal{I}_{\rm clock} = \Theta_{\rm dark}/(10\rho_{\rm tot})$. In the dark clock an
-early dark energy belongs to the dark sector, and its trace
-$(1-3w_{\rm EDE})\rho_{\rm EDE}$ is \emph{negative} while it decays with $w>1/3$. For a
-fluid that is constant before a transition at $z_c$ and dilutes afterwards with the
-equation of state $w_f$, the largest fraction of the total density at $z_c$ for which the
-ratio never decreases is~\cite{HertaultTensions}:
+\section{Robustness\texorpdfstring{$^\dag$}{†}}\label{sec:me-robust}
+
+\paragraph{Monotonicity restricted to the dark sector.}
+For a specified early dark energy (EDE) fluid let $a_c=1/(1+z_c)$,
+$x=(a/a_c)^{3(1+w_f)}$ and
+$\rho_{\rm EDE}=2\rho_{\rm EDE}(a_c)/(1+x)$.
+Conservation gives $w_{\rm EDE}=-1+(1+w_f)x/(1+x)$.
+Its trace turns negative when $w_{\rm EDE}>1/3$. Count EDE in the
+dark sector, take baryons to be dust and neutrinos to be radiation.
+The table gives the largest sampled transition fraction
+$\rho_{\rm EDE}(a_c)/\rho_{\rm tot}(a_c)$ consistent with
+nondecrease of each ratio for $10^{-5}<a\le1$.
 
 \begin{center}
 {\renewcommand{\arraystretch}{1.2}
@@ -166,42 +170,40 @@ $w_f = 1$, restricted form & $0.019$ & $0.023$ & $0.020$ \\
 \end{center}
 
 \noindent
-The script of this chapter reproduces these values to $0.002$. The restricted form is
-stricter in every case, by about $15\%$: the decaying early dark energy lowers the dark
-trace directly, in addition to its effect on $w_{\rm tot}$. Two qualifications matter. The
-limit depends on the width of the transition: for $w_f = 1/2$ at $z_c = 3500$ the restricted
-form allows $0.022$ for the sharpest profile tested and $0.075$ for the widest. And it
-depends on the epoch at which the fraction is defined: the maximum of the fraction over the
-history is larger than its value at $z_c$, by up to a quarter. The limit is therefore
-conditional twice, on the conjecture and on the profile. Within the usual fluid model, a
-maximum fraction above about $0.06$ would contradict both forms of the conjecture.
+The script uses bisection and a grid of 20,001 scale factors before
+the cut. The restricted limit is tighter by roughly $15\%$.
+These are conditional consistency tests of two conjectures.
+They depend on the width and shape of the transition and differ
+from the \emph{peak} abundance. For example, at $z_c=3500$ and
+$w_f=1/2$ the total-law threshold $0.0484$ corresponds to a peak
+near $0.0561$. There is no model-independent upper limit here.
 
-\paragraph{The switch-off redshift and the neutrinos.} The condition $w_{\rm tot} = 0$ reads
-$\rho_r = 3\rho_\Lambda$, so $1+z_{\rm off} = (3\Omega_\Lambda/\Omega_r)^{1/4}$, where $\Omega_r$
-counts only the species still relativistic at $z\sim12$. Non-relativistic neutrinos add to the
-energy density and not to the pressure. With Fermi--Dirac distributions on a $\Lambda$CDM
-background, the condition is $p_\gamma + p_\nu = \rho_\Lambda$, and the switch-off is at
+\paragraph{The switch-off redshift and the neutrinos.} With pure
+radiation, dust and vacuum,
+$1+z_{\rm off}=(3\Omega_\Lambda/\Omega_r)^{1/4}$. Massive neutrinos
+retain some pressure. Using Fermi--Dirac distributions at
+$h=0.68$ and $\Omega_\Lambda=0.69$, the equation is
+$p_\gamma+p_\nu=\rho_\Lambda$. The switch-off occurs at
 $z = 11.3$ if all three neutrinos are massless, $11.7$ with the single massive neutrino of
 $0.06$~eV of the standard Boltzmann setup, $11.8$ for normal ordering with a massless lightest
 state (the $8.6$~meV state is still semi-relativistic at $z\simeq12$), $12.1$ for inverted
-ordering, $12.4$ for $\sum m_\nu = 0.1$~eV, $12.8$ for $\sum m_\nu = 0.3$~eV, and $13.0$ in the
-limit where all three are non-relativistic. The switch-off depends on the dark energy too:
-in the chains with a CPL equation of state, where the condition is that the total pressure
-vanishes with the pressure of the dark energy included, it is at $z_{\rm off} = 9.3\pm1.1$
-\cite{HertaultTensions}. The fits are insensitive to the profile at $z<20$, where the shift
-is below $0.15\,\delta_*$.
+ordering, $12.8$ for three masses of $0.1$~eV each and $13.0$ when
+neutrino pressure is neglected. These are illustrative spectra.
+With CPL one must also include the evolving dark pressure. In
+the CPL chains of~\cite{HertaultTensions} the switch-off is at
+$z_{\rm off}=9.3\pm1.1$.
 
-\paragraph{The nucleosynthesis ratio.} Chapter~\ref{ch:history} computed $X$ through the
-electron--positron threshold: the ratio is $2.02$ at neutron freeze-out, against $2.03$ for
-pure radiation, a change of less than $0.05\%$ in $m_e$ at nucleosynthesis, against a
-constraint of $\pm1.4\%$.
+\paragraph{The nucleosynthesis ratio.} The plasma calculation in
+Chapter~\ref{ch:history} gives a reduction of about $0.8\%$ in the
+ideal shift ratio at $0.8$~MeV for either quoted normalisation.
 
-\paragraph{A profile for cosmic dawn.} Between recombination and the switch-off the shift
-decreases as $(X/X_*)^{1/2}$: $0.34\,\delta_*$ at $z = 100$, $0.14\,\delta_*$ at $z = 20$,
-$0.10\,\delta_*$ at $z = 15$. The hyperfine frequency of hydrogen scales as $m_e^2/m_p$, so
-the 21-cm line during cosmic dawn is shifted by $2\delta$, of order $0.1\%$ for the central
-$\delta_*$. This is far below the reach of current 21-cm experiments, which do not yet
-measure the line to that precision, but it is a definite profile.
+\paragraph{A profile for cosmic dawn.} In the script's separate
+massless-neutrino example with $h=0.674$, the ratios to $\delta_*$
+are $0.344$, $0.149$ and $0.113$ at $z=100,20,15$.
+At fixed proton mass, magnetic factors and fine-structure constant,
+the leading hyperfine frequency scales as $m_e^2/m_p$. A fractional
+mass shift $\delta$ gives a rest-frequency shift of about $2\delta$.
+Observational inference also requires a redshift and gas model.
 
 \section{The zero-point energy}\label{sec:me-zp}
 
@@ -211,51 +213,42 @@ the switch-off changes this term by about $m_e^4\delta/4\pi^2$, up to a logarith
 $1.2\times10^{19}$~eV$^4$ for $\delta = 0.7\%$ and $1.7\times10^{19}$~eV$^4$ for $\delta = 1\%$, between
 $10^{20}$ and $10^{21}$ times the total density at recombination. This is a scale of sensitivity. Its
 physical sign and its net contribution require a renormalised potential and matching conditions,
-which are not available. In general relativity a time-dependent vacuum energy violates the Bianchi
-identity and signals that something is missing. In the dark clock it does not: since $\varphi = t$,
-any homogeneous time-dependent density is indistinguishable from a piece of $V(\varphi)$, and the
-exchange law trades its change against mimetic dust. If the loop term were identified with $V$ at
-this scale, the exchange would exceed the dust density by many orders of magnitude. The estimate
-does not predict a final amount of dust or a collapse. It states that the framework offers no place
-where such a term could be hidden: a derivation of $\delta_*$ requires that the time variation of
-the electron's zero-point energy be decoupled from gravity to about one part in $10^{21}$.
+which are not available. The Bianchi identity requires total
+stress-energy conservation in either description. A varying vacuum
+term needs compensating exchange. If it depends on the clock alone,
+including it in $V$ changes the dust exchange. A coupling to matter
+also changes the matter continuity equation. Equating the full loop
+estimate to a gravitating potential without compensation would
+overwhelm the reference density.
 
-What the earlier chapters add is a classification, not a solution.
+The ratio near $10^{21}$ measures sensitivity relative to a chosen
+density scale. It neither predicts a net vacuum energy nor selects a
+unique cancellation mechanism.
 \begin{itemize}
-\item In trace language (Chapter~\ref{ch:smtrace}), the zero-point energy is a vacuum trace
-  $4\rho_{\rm vac}$, of the same kind as the electroweak and QCD vacuum energies. The obstruction
-  is the cosmological constant problem applied to a difference between two epochs. Every model
-  of a varying electron mass shares it, and almost all ignore it.
-\item Among the couplings of the clock to the Standard Model, the electron Yukawa coupling carries
-  the smallest vacuum energy. No other choice inside the Standard Model does better.
+\item A varying threshold makes the usual vacuum-energy problem
+  sensitive to differences between epochs.
 \item The trace identity itself does not help. It relates the total trace of the Hubble diamond to
   the trace ratio; it does not say how that total is shared between the bare potential of the
   clock and the zero-point energies of matter. Sequestering, which cancels vacuum energies
-  through global constraints~\cite{KaloperPadilla2014}, has the right global character, but it
-  cancels a space-time average, which is dominated by late times where the shift vanishes; a
-  transient variation leaves a residual.
+  through global constraints~\cite{KaloperPadilla2014}, would require
+  a separate analysis of a transient term.
 \end{itemize}
-The amplitude $\delta_*$ is therefore a single phenomenological parameter, given with its
-posterior.
 
 % -----------------------------------------------------------------------------
 \section{Testable consequences}\label{sec:me-pred}
 
 \begin{enumerate}
-\item \emph{A residual tension.} With the coupling, $H_0 = 69.05\pm0.56$ without the local
-  measurement, and $69.97\pm0.51$ with it. If the local distance ladder converges on $73$,
-  the coupling does not remove the tension; if it converges near $70$, as some TRGB and JAGB
-  calibrations suggest, the model is compatible.
-\item \emph{Early dark energy.} Within the usual fluid model, a maximum fraction above about
-  $0.06$ would contradict the monotonicity conjecture in either form; the limit is weaker
-  for wider transitions.
-\item \emph{Helium.} A primordial helium abundance slightly above the standard value, from
-  $\delta_{\rm BBN}\simeq2\,\delta_*$.
+\item \emph{Expansion.} With the coupling, $H_0=69.05\pm0.56$ without
+  the local measurement. A distance ladder converging on $73$ would
+  leave a tension. One converging near $70$ would be compatible.
+\item \emph{Early dark energy.} Compare like definitions of the
+  fraction and the transition profile under each conjecture.
+\item \emph{Helium.} A shift near twice $\delta_*$ at weak freeze-out
+  motivates a network calculation before assigning a helium yield.
 \item \emph{No variation of $m_e$ after the switch-off}, which lies between about $z = 7$ and
   $13$ depending on the dark energy and on the neutrino masses.
-\item \emph{Evolving dark energy.} A varying electron mass and an evolving dark energy
-  compete for the same data: with a free CPL equation of state the preferred shift is
-  compatible with zero.
+\item \emph{Evolving dark energy.} The CPL fit allows a zero shift.
+  Better data on the late expansion would decide between the two extensions.
 \end{enumerate}
 
 \section{Limits}\label{sec:me-limits}
@@ -263,10 +256,9 @@ posterior.
 \begin{itemize}
 \item The form~\eqref{eq:me-ansatz} is an ansatz, its amplitude $\delta_*$ is not derived,
   and the zero-point energy problem is open.
-\item The fits are those of~\cite{HertaultTensions}, with one microwave-background
-  likelihood and an approximate nucleosynthesis constraint; the checks of
-  Section~\ref{sec:me-robust} use the fluid model of early dark energy and a $\Lambda$CDM
-  background.
+\item The fits are those of~\cite{HertaultTensions}, with one
+  microwave-background likelihood and an approximate nucleosynthesis
+  term. The early dark energy test uses the specified fluid background.
 \item The cosmic-dawn profile assumes that the coupling~\eqref{eq:me-ansatz} holds down to the
   switch-off, where the derivative of $X^{1/2}$ diverges; a smoothed profile was not tested.
 \end{itemize}
@@ -278,11 +270,11 @@ posterior.
 Result & Status \\
 \midrule
 Varying $m_e$ and the Hubble tension; late-time bounds & established \\
-$m_e$ following $X = \max(0,1-10\,\mathcal{I})$; $H_0 = 69.05\pm0.56$, $\delta_* = (0.73\pm0.36)\%$ & ansatz and fit of~\cite{HertaultTensions} \\
-The electron Yukawa as the least costly coupling & $\dag$ (Chapter~\ref{ch:smtrace}) \\
-Early dark energy under the restricted monotonicity: at most $0.033$--$0.041$ at $z_c$ for the usual fluid profile & conditional; stricter than the total form \\
-Switch-off at $z = 11.3$--$12.8$ depending on neutrino masses; $9.3\pm1.1$ with CPL & $\dag$ \\
-Nucleosynthesis ratio $2.02$ at freeze-out & $\dag$ robustness \\
+$X=\max(0,1-10\mathcal I)$; $H_0=69.05\pm0.56$, $\delta_*=(0.73\pm0.36)\%$ & ansatz and fit of~\cite{HertaultTensions} \\
+Electron Yukawa & selective tree-level example \\
+Restricted EDE threshold $0.033$--$0.041$ & conditional, $w_f=1/2$ \\
+Switch-off $z=11.3$--$12.8$; $9.3\pm1.1$ with CPL & specified spectra and vacuum background; chains of~\cite{HertaultTensions} \\
+Shift ratio at weak freeze-out & profile test only \\
 Cosmic-dawn profile, 21-cm shift $2\delta$ & $\dag$ consequence of the ansatz \\
 Zero-point energy of the electron & open \\
 \bottomrule

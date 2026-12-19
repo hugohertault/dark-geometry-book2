@@ -1,11 +1,11 @@
 DARK GEOMETRY: INFORMATIONAL GEOMETRY
 Book Two · Matter in the Trace
 
-Light leaves no mark on the volume of spacetime. A field without a scale does not notice when every length is rescaled, and its stress tensor has zero trace. What notices is what breaks scale invariance: the masses, set by one parameter of the Higgs, and the trace anomaly of QCD, which makes nine tenths of the mass of the proton. The conformal mode of the metric, made into the dark clock of this series, sees ordinary matter only through this trace. This book asks what matter puts there.
+What can we learn about matter by changing the scale of a region of space? For an ideal gas of photons the energy density is three times the pressure. For cold matter the pressure is small. Between these limits, particle masses and quantum effects leave a record in the trace of the stress tensor.
 
-It starts with the geometry of information in the sense of Fisher, Čencov and Petz. It shows that conformal matter carries no information along the conformal direction, and that the modular energy of massive matter is bounded by a weight that the lattice confirms. It then follows the trace through the Standard Model, the thermal history of the universe, an electron mass tied to the total pressure, neutron stars, neutrinos, anomalies and gauge groups.
+In Dark Geometry a field that measures time is proposed as a common description of dark matter and dark energy. This volume asks how that clock could respond to ordinary matter. It follows the trace from the vacuum of a free field to the hot plasma of the early universe and the centre of a neutron star.
 
-The results are mostly limits. The trace ratio of the horizon never exceeds three per cent in the early universe. Its monotonic growth, a conjecture†, fails there in its total form, and only the form restricted to the dark sector survives. No stationary diamond surrounds a star. The clock cannot couple to the QCD anomaly. If the conjecture holds, its potential cannot oscillate, and the acceleration of the expansion cannot turn back†. Against the data of DESI the conjecture costs almost nothing, and a neutrino mass that follows the trace ratio makes cosmology see about half the laboratory value†. Most coincidences between particle masses turn out to be what chance gives. Every result derived here is checked by open code.
+The calculations put limits on the proposal. A radial lattice lets us test how a massive field responds to probes with angular momentum. The thermal history shows where the total trace ratio falls, in conflict with a conjecture that it always grows. And in the neutrino fits, a model with a freely varying equation of state reaches the same minimum as the model subject to the clock condition. What evidence would single out the clock? Every calculation is checked by open code.
 
 "Light leaves no trace. Mass does."
 

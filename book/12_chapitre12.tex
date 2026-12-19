@@ -17,51 +17,58 @@ that no consistency argument has yet produced.''
 \bigskip
 
 \noindent
-The Standard Model is built on the group $SU(3)\times SU(2)\times U(1)$, acting on three copies of
-a fifteen-dimensional representation. Chapter~\ref{ch:anomalies} showed that, given the group and the
-non-abelian representations, consistency fixes the hypercharges. It does not fix the group. Since
+The minimal fermions carry three copies of a fifteen-component
+representation of the Standard Model gauge algebra. For the
+nondegenerate charge branch of Chapter~\ref{ch:anomalies}, anomalies
+constrain hypercharges up to normalisation and relabelling.
+The gauge algebra itself is an input. Since
 Kaluza and Klein, the hope has been that geometry would. This chapter reviews, without advocacy,
 what the main geometric programmes have achieved and where they stop: higher-dimensional isometries,
 grand unification, the global form of the group, and the spectral action of noncommutative geometry.
 
-The conformal mode and the clock do not determine the gauge group, and this chapter does not claim
-otherwise. What the series adds is narrower and is marked: the conformal mode sees the gauge sector
-only through its beta functions; and the spectral action, which computes the bosonic action of the
-Standard Model from a heat kernel, is a concrete realisation of the induced-gravity reading of the
-entanglement coefficient in Chapter~\ref{ch:anomaly}.
+A trace measurement probes mass terms, running and anomaly coefficients
+without uniquely identifying the gauge group. The heat-kernel terms
+of the spectral action suggest a comparison with induced gravity.
 
 % -----------------------------------------------------------------------------
 \section{Isometries of extra dimensions}\label{sec:ga-kk}
 
 Kaluza~\cite{Kaluza1921} and Klein~\cite{Klein1926} obtained electromagnetism from a fifth dimension
-compactified on a circle: the $U(1)$ is the isometry group of $S^1$, the photon the off-diagonal part of
-the metric, and the charge the momentum around the circle. Non-abelian groups arise in the same way from
-internal spaces with non-abelian isometries. Witten~\cite{Witten1981} determined the minimal case: the
-smallest manifold with isometry group containing $SU(3)\times SU(2)\times U(1)$ has dimension seven, for
-instance $\mathbb{CP}^2\times S^2\times S^1$ or a coset of the same dimension, so that the total
-dimension is eleven, the dimension of maximal supergravity. In the same paper he showed why this cannot
-be the whole story: a smooth compactification of pure gravity cannot produce chiral fermions in four
-dimensions. Chirality requires gauge fields already present in higher dimensions, or singular spaces,
-as in string and M-theory compactifications. Geometry can give a group; it does not give the chiral
-spectrum of the Standard Model by itself.
+compactified on a circle. The connected isometry group is $U(1)$,
+the photon comes from off-diagonal metric components and charge
+corresponds to momentum along the circle. In the classical
+isometry construction discussed by Witten~\cite{Witten1981}, seven
+internal dimensions suffice and are minimal for the Standard Model
+\emph{Lie algebra}. For instance, $\mathbb{CP}^2\times S^2\times S^1$
+gives the local algebra, with central quotients in the global group.
+Smooth compactification of the purely geometric type faces a
+chirality obstruction. Background gauge fields, singularities or
+different matter content can change the hypotheses. Geometry
+alone in this construction does not supply the chiral spectrum.
 
 % -----------------------------------------------------------------------------
 \section{Grand unification}\label{sec:ga-gut}
 
 Georgi and Glashow~\cite{GeorgiGlashow1974} embedded the Standard Model in $SU(5)$, where a generation is
 $\bar5\oplus10$; Georgi~\cite{Georgi1975} and Fritzsch and Minkowski~\cite{FritzschMinkowski1975}
-embedded it in $SO(10)$, where a generation, with a right-handed neutrino, is the single spinor $16$.
-This is the sixteen of the global-anomaly argument of Chapter~\ref{ch:anomalies}. Baez and
+embedded the algebra in $\mathfrak{so}(10)$. The chiral spinor
+$16$ is a representation of $\mathrm{Spin}(10)$, the double cover
+of $SO(10)$. It accommodates one generation including a singlet
+neutrino. The matching count in Chapter~\ref{ch:anomalies} does
+not establish this embedding. Baez and
 Huerta~\cite{BaezHuerta2010} describe the structure as an exterior algebra: the $32$ states of
 $\Lambda\mathbb C^5$ contain one generation and its conjugate.
 
-Grand unification predicts $\sin^2\theta_W = 3/8$ at the unification scale and relations among the
-couplings. In the Standard Model they do not meet: running at one loop from $M_Z$, $\alpha_1$ and
-$\alpha_2$ cross at $10^{13}$~GeV, where $1/\alpha_3$ is $13\%$ off. In the minimal supersymmetric
-extension they meet within $0.4\%$ at $2\times10^{16}$~GeV~\cite{AmaldiDeBoerFurstenau1991}, but no
-superpartner has been found at the LHC. Proton decay, the other generic prediction, is bounded by
-Super-Kamiokande: $\tau(p\to e^+\pi^0)>2.4\times10^{34}$~years~\cite{SuperK2020}, which excludes minimal
-$SU(5)$.
+Canonical $SU(5)$ normalisation gives $\sin^2\theta_W=3/8$ at
+unification. At one loop in the Standard Model, $\alpha_1$ and
+$\alpha_2$ cross near $10^{13}$~GeV, with $1/\alpha_3$ about
+$13\%$ off. Using supersymmetric slopes all the way from $M_Z$
+gives agreement within $0.4\%$ near $2\times10^{16}$~GeV
+for these inputs~\cite{AmaldiDeBoerFurstenau1991}. Thresholds
+matter. Super-Kamiokande reports the partial lifetime limit
+$\tau/B(p\to e^+\pi^0)>2.4\times10^{34}$~years at $90\%$
+confidence~\cite{SuperK2020}. The conversion to a unification
+scale depends on the model.
 
 % -----------------------------------------------------------------------------
 \section{The global form of the group}\label{sec:ga-global}
@@ -79,59 +86,65 @@ is realised is not known: even the global structure of the group is an open ques
 
 Connes' noncommutative geometry describes space-time as a product $M\times F$ of a four-dimensional
 manifold and a finite ``internal'' space, specified by an algebra, a Hilbert space and a Dirac operator.
-With the algebra $\mathbb C\oplus\mathbb H\oplus M_3(\mathbb C)$, the inner automorphisms give
-$U(1)\times SU(2)\times SU(3)$, the Hilbert space the fermions of a generation, and the fluctuations of the
-Dirac operator the gauge fields and the Higgs doublet. Chamseddine and Connes~\cite{ChamseddineConnes1996}
+With the algebra $\mathbb C\oplus\mathbb H\oplus M_3(\mathbb C)$,
+a fermion representation, a real structure and unimodularity, the
+lifted unitaries yield the Standard Model gauge algebra. Inner
+automorphisms alone would discard central phases needed for
+hypercharge. Inner fluctuations of the Dirac operator give the
+gauge fields and Higgs doublet. Chamseddine and Connes~\cite{ChamseddineConnes1996}
 proposed that the bosonic action is the \emph{spectral action}
 \begin{equation}
-  S = \mathrm{Tr}\,f(D/\Lambda) = \sum_{k\ge0} f_{4-k}\,\Lambda^{4-k}\,a_k(D^2) + O(\Lambda^{-1}),
+  \mathrm{Tr}\,f(D/\Lambda)\sim c_4\Lambda^4 A_0+
+  c_2\Lambda^2 A_1+c_0 A_2+\cdots ,
   \label{eq:ga-spectral}
 \end{equation}
-with $f$ a cutoff function, $f_n$ its moments and $a_k$ the heat-kernel coefficients of
-Chapter~\ref{ch:anomaly}. The leading terms give a cosmological constant, the Einstein--Hilbert action, the
+for a suitable even cutoff function on a closed four-manifold.
+Here $A_j$ are the integrated coefficients of $D^2$ indexed as
+in Chapter~\ref{ch:anomaly}, and $c_i$ absorb cutoff moments
+and normalisations. The leading terms give a cosmological constant,
+the Einstein--Hilbert action, the
 Yang--Mills and Higgs actions, and the conformal-gravity terms $W^2$ and $E_4$. Chamseddine, Connes and
 Marcolli~\cite{ChamseddineConnesMarcolli2007} derived from it the full Standard Model with neutrino mixing,
-with $g_3 = g_2 = \sqrt{5/3}\,g_1$ at the cutoff scale and a Higgs mass near $170$~GeV. The latter failed;
-it was restored by a further scalar field, which the framework also allows and which stabilises the Higgs
-potential~\cite{ChamseddineConnes2012}. The classification of finite geometries limits the possible algebras,
-and in that sense the spectral action comes closer than any other programme to selecting the Standard Model.
-It still assumes the algebra and does not derive three generations.
+with $g_3=g_2=\sqrt{5/3}\,g_Y$ at the cutoff scale for the ordinary
+hypercharge coupling $g_Y$. The early Higgs mass estimate near
+$170$~GeV failed. An extension with a scalar singlet can change
+the running and accommodate a lighter Higgs~\cite{ChamseddineConnes2012}.
+The algebra and generation data remain inputs to this example.
 
 Two features connect it to this book.
 
 \paragraph{The conformal mode in the spectral action.} Chamseddine and Connes~\cite{ChamseddineConnes2006}
-introduced a dilaton by letting the cutoff $\Lambda$ be a field. The action is then scale-invariant except
-for the kinetic term of the dilaton, and the dilaton rescales every mass of the model together, including the
-gravitational ones. This is the universal family of Chapter~\ref{ch:confmetric}, which a local observer cannot
-see.
+introduced a dilaton by promoting the cutoff scale. Common mass
+rescalings leave mass ratios unchanged. A dynamical dilaton still
+has its own action and can affect gravity.
 
-\paragraph{The spectral action realises the induced-gravity reading$^\dag$.} In~\eqref{eq:ga-spectral} the Newton
-constant is $f_2\Lambda^2$ times the trace of the identity on the fermionic Hilbert space: gravity is induced by
-the fermions, as in Sakharov's proposal. Chapter~\ref{ch:anomaly} showed that, when gravity is induced by free
-fermions and the entanglement is regulated in the same way, the area coefficient of the entanglement equals
-$1/4G$ species by species, $I_{\rm UV} = 1$. The spectral action is therefore a concrete model of reading B of
-that chapter, in which the entanglement coefficient is fixed by the ultraviolet and the stationarity principle,
-if it holds, selects the size of the diamond. The equality is exact only if the entanglement entropy is computed with the cutoff function
-$f$ of the spectral action; with another regulator the ratio is a number of order one fixed by the moments of
-$f$. We note the connection and do not develop it.
+\paragraph{An analogy with induced gravity\texorpdfstring{$^\dag$}{†}.} In~\eqref{eq:ga-spectral}
+the coefficient of the Einstein term includes a contribution
+proportional to a cutoff moment times $\Lambda^2$ and a multiplicity.
+It is the \emph{inverse} Newton constant that has mass dimension two.
+A classical bosonic spectral action and a one-loop fermion determinant
+are different functionals. A common heat-kernel coefficient alone
+does not equate their normalisations or define a reduced state.
+Obtaining $I_{\rm UV}=1$ requires an independent matching calculation
+with a specified entropy, regulator and gravitational action.
 
 % -----------------------------------------------------------------------------
-\section{What the conformal mode sees of the gauge group$^\dag$}\label{sec:ga-blind}
+\section{What the conformal mode sees of the gauge group\texorpdfstring{$^\dag$}{†}}\label{sec:ga-blind}
 
-Gauge fields are classically conformal in four dimensions. They enter the trace only through the running of
-their couplings, the terms $(\beta_i/2g_i)F^2$ of Chapter~\ref{ch:smtrace}, and the trace anomaly through the
-numbers $a$ and $c$. Two consequences.
+The four-dimensional Yang--Mills kinetic term is classically conformal.
+Gauge running, curvature anomalies and symmetry breaking can all
+contribute to the trace. Two examples follow.
 \begin{itemize}
 \item The coefficient $a$ of the Standard Model, which governs the logarithm in the entanglement entropy and the
   curvature anomaly, is dominated by the gauge vectors: $75\%$ of $a_{\rm SM} = 2.77$ comes from the twelve
-  vectors, $25\%$ from the fermions and $0.4\%$ from the Higgs. A grand-unified phase has a larger $a$ (for minimal
-  $SU(5)$, $4.92$), as the $a$-theorem requires.
-\item In the radiation era the trace ratio of the Hubble diamond between thresholds is set by the beta functions
-  (Chapter~\ref{ch:history}). A unified phase above $10^{16}$~GeV would carry a trace ratio proportional to its own
-  beta function. This is a statement in principle; nothing in cosmology can read it.
+  vectors, about $25\%$ from fermions and $0.4\%$ from the Higgs.
+  The minimal $SU(5)$ free count with 34 real scalar components gives
+  $4.92$. Comparing these counts alone is no test of an interacting
+  flow between conformal fixed points.
+\item The thermal interaction measure depends on beta functions
+  and on the pressure as a function of the couplings. Different
+  microscopic models can share trace data.
 \end{itemize}
-The conformal mode is thus a probe of the gauge sector's running, not of its group. This is the information-theoretic
-version of the classical statement that Yang--Mills theory in four dimensions has no scale.
 
 % -----------------------------------------------------------------------------
 \section{Limits}\label{sec:ga-limits}
@@ -140,8 +153,8 @@ version of the classical statement that Yang--Mills theory in four dimensions ha
 \item The chapter is a review; its two marked statements are connections, not derivations.
 \item The running of the couplings is shown at one loop; two-loop running does not change the conclusion that the
   Standard Model couplings do not meet.
-\item The identity $I_{\rm UV} = 1$ in the spectral action holds for a common regulator and with the fermions of the
-  finite space only; the bosonic fluctuations do not induce $1/G$ in the classical spectral action.
+\item No area-entropy matching has been established for the spectral
+  action in this chapter.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -151,11 +164,11 @@ version of the classical statement that Yang--Mills theory in four dimensions ha
 \toprule
 Result & Status \\
 \midrule
-Kaluza--Klein: minimal dimension eleven; no chirality from smooth compactification & established (Witten 1981) \\
-GUT: $16$ of $SO(10)$; no unification in the SM; proton decay bounds & established \\
+Seven internal dimensions and chirality obstruction & classical isometry setting \\
+$16$ of $\mathrm{Spin}(10)$ and coupling evolution & representation and one-loop example \\
 Global form of the group: four options, undecided & established \\
-Spectral action: SM bosonic action from a heat kernel; Higgs mass needs an extra scalar & established \\
-Spectral action as a realisation of $I_{\rm UV} = 1$ & $\dag$ connection \\
-Conformal mode sees the running, not the group; $a_{\rm SM}$ $75\%$ from vectors & $\dag$ \\
+Spectral action & bosonic terms for specified spectral data \\
+Comparison with induced gravity & $\dag$ analogy, no entropy equality \\
+Vector share of $a_{\rm SM}$ near $75\%$ & free-field count \\
 \bottomrule
 \end{longtable}}}

@@ -3,10 +3,9 @@
 free massive scalar in 3+1 dimensions on the radial lattice of Book One (b1_ch6_modular_ball.py), lattice spacing 1.
 Reduced Gaussian state of the ball, sigma = 2 cov = diag(2X, 2P). The quantum Fisher information solves the Lyapunov
 form d sigma = sigma L sigma + Omega L Omega (Monras 2013; Safranek 2018), F = Tr(d sigma L)/2, in the Williamson basis.
-Checks: the single-mode formula of Pinel et al. (2013); a brute-force density-matrix computation (both in the
-docstring tests below); the pure limit n = NT, where F equals (1/2) sum_k (d ln omega_k/d sigma)^2 exactly; and
-independence of the precision (mpmath at 16, 25, 40, 60, 120 digits gives the same F to 10 digits; numpy is used here).
-Usage: python3 b2_ch4_ball_fisher.py  -> runs the table of the chapter and writes lattice_runs/fisher_ball.json"""
+Default: check a one-mode thermal example, the pure limit, one reference
+value and one stored radius, then fit the stored table. --run replaces the table.
+"""
 import numpy as np, json, os, math
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)
 def radialK(NT,m,l):
@@ -39,8 +38,14 @@ def fit(rows):
     A=np.vstack([R**3,R**2,R,np.ones_like(R)]).T; return np.linalg.lstsq(A,F,rcond=None)[0]
 if __name__=='__main__':
     import sys
+    # sigma=nu I, nu=2 mean occupation + 1. Its geometric Fock
+    # distribution gives Fisher information 1/(nu**2-1) for nu.
+    v=1.7; U=np.ones((1,1)); Q=qfi_gauss(v*U,v*U,U,U)
+    z=(v-1)/(v+1); j=np.arange(200); p=(1-z)*z**j
+    fock=np.sum(p*(2/(v+1)**2*(j/z-1/(1-z)))**2)
+    ok(abs(Q-1/(v*v-1))<1e-12 and abs(Q-fock)<1e-12,'one-mode thermal QFI vs geometric Fock probabilities')
     F,Fg=ball_F(30,30,0.5,0); ok(abs(F-Fg)<1e-9*Fg,'pure limit n = NT: F = (1/2) sum (d ln omega/d sigma)^2')
-    F,_=ball_F(20,30,0.5,5); ok(abs(F-0.4360649376)<1e-8,'agrees with the mpmath computation at 16-120 digits (l = 5)')
+    F,_=ball_F(20,30,0.5,5); ok(abs(F-0.4360649376)<1e-8,'agrees with one stored reference (l = 5)')
     path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lattice_runs','fisher_ball.json')
     if len(sys.argv)>1 and sys.argv[1]=='--run':      # recompute everything (about 30 min on 4 cores)
         rows=[]
@@ -60,6 +65,6 @@ if __name__=='__main__':
     res=np.array(res); s=res[:,0]<=0.3
     pv=np.polyfit(res[s,0]**2,res[s,1],1); pb=np.polyfit(res[s,0]**2,res[s,2],1)
     print('   continuum (m a -> 0): volume coeff = %.4f x m^3/12 ; b/m^2 = %.4f ; beta = b/(4 pi m^2) = %.5f'%(pv[1],pb[1],pb[1]/(4*math.pi)))
-    ok(abs(pv[1]-1)<2e-3,'volume term = m^3 V/(16 pi) in the continuum limit')
-    ok(0.026<pb[1]<0.030 and np.all(res[:,2]>0),'boundary term positive and UV-finite: F_ball = m^3 V/(16 pi) + 0.028 (m R)^2')
+    ok(abs(pv[1]-1)<2e-3,'extrapolated volume term within tolerance of m^3 V/(16 pi)')
+    ok(0.026<pb[1]<0.030 and np.all(res[:,2]>0),'positive extrapolated boundary coefficient in this sample: F_ball = m^3 V/(16 pi) + 0.028 (m R)^2')
     print('   relative size of the boundary term: 12 x %.4f/(mR) = %.3f/(mR)'%(pb[1],12*pb[1]))

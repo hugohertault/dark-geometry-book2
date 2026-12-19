@@ -22,10 +22,10 @@ On the Hubble diamond the trace identity of \emph{Book One} reads
   \mathcal{I} = \frac{1-3w_{\rm tot}}{10} = \frac{\Theta_{\rm tot}}{10\,\rho_{\rm tot}} ,
   \label{eq:hi-I}
 \end{equation}
-the ratio of the cosmic trace to the cosmic energy density. In the radiation era the
-textbook value is $\mathcal{I} = 0$. It is never exactly zero. Each time the temperature crosses a
-mass threshold of the Standard Model, a species becomes semi-relativistic, contributes a
-trace, and then annihilates. The QCD transition adds the trace anomaly of
+one tenth of the ratio of the cosmic trace to the cosmic energy density.
+Ideal radiation gives $\mathcal I=0$. In a realistic plasma,
+mass thresholds and annihilations give nonzero contributions.
+The QCD crossover includes the trace anomaly of
 Chapter~\ref{ch:smtrace}, and between thresholds the running of the couplings in the
 plasma keeps a small trace alive. The trace ratio of the Hubble diamond is thus a
 thermometer of the Standard Model: it measures, epoch by epoch, how far the plasma is from
@@ -34,9 +34,8 @@ conformal.
 This chapter computes that history from the equation of state of the Standard Model,
 obtained from lattice QCD and perturbation theory, and draws three conclusions:
 \begin{enumerate}
-\item the monotonicity conjecture $d\mathcal{I}/dt\ge0$ fails for the total ratio at every
-  threshold, most strongly at the QCD transition, with a total decrease of $0.045$ in the
-  radiation era;
+\item the total monotonicity conjecture fails across the main
+  thresholds. The downward steps in the sample sum to about $0.045$,
 \item the radiation era carries a trace from the running of the couplings, of relative size
   $10^{-3}$, unlike the curvature anomaly of Chapter~\ref{ch:anomaly};
 \item the electron-mass coupling tested in~\cite{HertaultTensions} keeps its
@@ -61,7 +60,7 @@ the electrons, which we compute with exact Fermi--Dirac statistics, entropy cons
 of the photon--pair plasma, and neutrinos decoupled at $T\simeq1.5$~MeV~\cite{Mangano2005}.
 
 % -----------------------------------------------------------------------------
-\section{The trace ratio of the Hubble diamond, epoch by epoch$^\dag$}\label{sec:hi-table}
+\section{The trace ratio of the Hubble diamond, epoch by epoch\texorpdfstring{$^\dag$}{†}}\label{sec:hi-table}
 
 \begin{center}
 {\renewcommand{\arraystretch}{1.2}
@@ -69,7 +68,7 @@ of the photon--pair plasma, and neutrinos decoupled at $T\simeq1.5$~MeV~\cite{Ma
 \toprule
 Epoch & $T$ & $w_{\rm tot}$ & $\mathcal{I}$ \\
 \midrule
-Above the electroweak scale & $\gtrsim 300$~GeV & $0.3325$ & $0.0002$ \\
+Above the electroweak crossover & $300$~GeV & $0.3325$ & $0.0002$ \\
 Top, Higgs, $W$, $Z$ threshold & $60$~GeV & $0.3204$ & $0.0039$ \\
 Between thresholds & $10$~GeV & $0.3314$ & $0.0006$ \\
 Charm, $\tau$, bottom & $1$~GeV & $0.3139$ & $0.0058$ \\
@@ -87,7 +86,7 @@ de Sitter future & & $-1$ & $2/5$ \\
 
 \noindent
 Three features stand out. The QCD crossover is the largest event of the radiation era: for
-a few e-folds the plasma is almost a third of the way from radiation to dust ($w = 0.229$), and the
+at its sampled peak the plasma is nearly a third of the way from radiation to dust ($w=0.229$), and the
 trace ratio reaches $0.031$, three times the electron--positron peak and eight times the
 electroweak one. The electroweak transition, which is a crossover in the Standard Model, is
 a modest event in the trace, because the massive bosons and the top quark are a small part of
@@ -96,42 +95,38 @@ $10$~GeV it is $6\times10^{-4}$, which is the subject of Section~\ref{sec:hi-run
 
 The values above are those of the identity, which uses the conformal weight, $f = 1$, for
 every species. With the conditional weight $f(w) = 1 + (1-3w)/4$ of
-Chapter~\ref{ch:massive}, the variant $\mathcal{I}_f$ at the electron--positron peak, where
-the pairs have $w = 0.194$, would be $0.0111$; for the quark--gluon plasma the weight is
-not defined, since its trace is not that of free particles (Chapter~\ref{ch:smtrace},
-Section~\ref{sec:sm-blind}).
+Chapter~\ref{ch:massive} the instantaneous multiplier for the pairs
+is $1.104$ at the peak ($w_e=0.194$). Multiplying $0.0100$ by it
+gives $0.0111$. This is an illustrative reweighting only. Differentiating
+the modified energy would require the change of $f$ and energy
+transfer between pairs and photons.
 
 % -----------------------------------------------------------------------------
-\section{Monotonicity across the thresholds$^\dag$}\label{sec:hi-second}
+\section{Monotonicity across the thresholds\texorpdfstring{$^\dag$}{†}}\label{sec:hi-second}
 
 The monotonicity conjecture of \emph{Book One} (Chapter~7), $d\mathcal{I}/dt\ge0$, is
 equivalent to a total equation of state that never increases. The table shows how it fails
-for the total ratio. Each threshold makes $w_{\rm tot}$ dip and return; on the way back the
-trace ratio falls. Summed over the radiation era, the falls add up to
-$\Delta\mathcal{I} = -0.045$, of which $-0.031$ at the QCD transition alone. \emph{Book One}
-draws the consequence: the conjecture for the total ratio is not a law of all epochs, and
-two weaker forms remain, a late-time regularity, and a form restricted to the share of the
+for the total ratio. As the equation of state recovers, the ratio falls.
+The sum of negative increments on the sampled cooling trajectory is
+$-0.0453$. This is a cumulative decrease, not an endpoint change. Two
+weaker conjectures concern late times only or the share of the
 clock,
 \begin{equation}
   \mathcal{I}_{\rm clock} = \frac{\varepsilon + 4V}{10\,\rho_{\rm tot}}
-  = \mathcal{I} - \frac{\Omega_b}{10} ,
+  =\mathcal I-\frac{\Theta_{\rm nonclock}}{10\rho_{\rm tot}},
 \end{equation}
-the second expression holding once the baryons are non-relativistic. This share grows
-through every threshold, because while the potential is negligible the mimetic dust
-$\varepsilon$ dilutes more slowly than radiation. The full Standard Model history sharpens
-the choice. The decreases of the total ratio at the QCD transition are of order one in
-relative terms and $0.03$ in absolute terms. At late times the data are compatible with
-monotonicity and do not test it at a significant level~\cite{HertaultClosure}: imposing it
-on a free reconstruction of the dark energy costs less than one unit of $\chi^2$, and the
-radial distances of DESI show no departure from it. A statement about the total ratio that
-is compatible with the data today and fails by order one at the QCD transition is not a
-law. The consistent forms are the restricted one, which concerns the dark sector only, or
-a statement about the total ratio that applies only once all thresholds are passed. We use
-the first in what follows, and say so each time. Chapter~\ref{ch:melectron} recalls what
-either form implies for an early dark energy.
+where the subtraction includes all other traces. It reduces to
+$\Omega_b/10$ only for pressureless baryons and otherwise traceless
+spectators. Massive neutrinos require their own term.
+For negligible $V$ and negligible exchange,
+$d\ln(\varepsilon/\rho_{\rm tot})/d\ln a=3w_{\rm tot}$,
+so the clock share grows through these positive-pressure thresholds.
+This argument does not settle late-time monotonicity. The
+reconstruction in~\cite{HertaultClosure} reports a small fit penalty
+for imposing it in the specified late-time model.
 
 % -----------------------------------------------------------------------------
-\section{The trace of the running couplings$^\dag$}\label{sec:hi-running}
+\section{The trace of the running couplings\texorpdfstring{$^\dag$}{†}}\label{sec:hi-running}
 
 Chapter~\ref{ch:anomaly} showed that the curvature anomaly corrects the trace ratio at
 relative order $(a/\pi)GH^2$, utterly negligible. The plasma has another anomaly: the running of the
@@ -142,7 +137,8 @@ $\alpha_s^2$,
 \end{equation}
 so that, between thresholds, $\mathcal{I}$ is of order $10^{-4}$--$10^{-3}$ and decreases only
 logarithmically with temperature~\cite{LaineSchroder2006}. The table gives $6\times10^{-4}$ at
-$10$~GeV and $2\times10^{-4}$ above the electroweak scale. The difference between the two
+$10$~GeV and $2\times10^{-4}$ near $300$~GeV, falling to roughly
+$3\times10^{-5}$ near $10$~TeV. The difference between the two
 anomalies is instructive. The curvature anomaly scales with $H^4$ and is suppressed by
 $(H/M_{\rm Pl})^2$ relative to the vacuum energy it competes with; the thermal anomaly scales
 with $T^4$, like the energy density itself, and is suppressed only by the coupling. The
@@ -151,17 +147,19 @@ the Standard Model. A universe of exactly conformal matter would have $\mathcal{
 throughout; ours does not.
 
 % -----------------------------------------------------------------------------
-\section{The electron mass across nucleosynthesis$^\dag$}\label{sec:hi-bbn}
+\section{The electron mass across nucleosynthesis\texorpdfstring{$^\dag$}{†}}\label{sec:hi-bbn}
 
 The paper on the cosmological tensions~\cite{HertaultTensions} tests, as a phenomenological
 ansatz, an electron mass tied to the total pressure,
 \begin{equation}
   m_e = m_{e0}\Big[1 + \delta_*\Big(\frac{X}{X_*}\Big)^{1/2}\Big],\qquad X = \max(0,3w_{\rm tot}),
 \end{equation}
-with $X_* = 0.243$ its value at $z = 1090$ on the fitted background. At nucleosynthesis the
-Boltzmann code has $X\simeq1$, hence a shift $2.03$ times larger there than at
-recombination. The code does not follow the electron--positron plasma, and nucleosynthesis
-happens during that threshold, where $X<1$. With the $w_{\rm tot}$ computed above:
+with $X_*=0.243$ on the quoted fit, giving $1/\sqrt{X_*}=2.029$
+for a pure radiation epoch. For a separate matter--radiation estimate
+the script uses $\omega_r=4.15\times10^{-5}$, $\omega_m=0.143$
+and $z_*=1090$, giving $X_*=0.2405$. This latter normalisation
+is used throughout the table. The plasma calculation keeps $m_e$
+at its reference value when computing $X$.
 
 \begin{center}
 {\renewcommand{\arraystretch}{1.2}
@@ -176,36 +174,31 @@ $\delta/\delta_*$ & $2.03$ & $2.02$ & $2.00$ & $1.94$ & $2.02$ & $2.04$ \\
 \end{center}
 
 \noindent
-At neutron freeze-out ($T\simeq0.8$~MeV), which fixes the helium abundance and dominates the
-nucleosynthesis bound on $m_e$, the ratio is $2.02$, within $1\%$ of the value used. Its
-minimum, $1.94$ at $0.2$~MeV, is reached during neutron decay and before deuterium forms. The
-change in the shift at nucleosynthesis is below $0.05\%$ of $m_e$, against an
-observational uncertainty of $1.4\%$. The ratio used in the fits is robust to the
-threshold. There is also a feedback: $X$ depends on $m_e$ through the annihilation, and $m_e$
-on $X$; for $\delta_*$ between $0.5$ and $1\%$ it changes $X$ by about $10^{-3}$ and can be
-neglected. This checks the function at the epoch of nucleosynthesis. It does not follow
-the nuclear reactions with a time-dependent mass.
+At $0.8$~MeV the ratio is $2.02$ in the table and $2.01$ on the
+fitted normalisation. In either case the fractional correction to the
+pure-radiation ratio is $\sqrt{0.9841}-1\simeq-0.80\%$. At $0.2$~MeV
+the correction reaches about $-4.8\%$ of the \emph{shift}. For a
+$1\%$ recombination shift this changes the mass by about $0.10\%$
+of $m_{e0}$. A time-dependent weak-rate and nuclear-network calculation
+is needed to propagate this to abundances.
 
 % -----------------------------------------------------------------------------
 \section{Inflation and reheating}\label{sec:hi-inflation}
 
 If the universe inflated, $w_{\rm tot}\simeq-1$ and $\mathcal{I}\simeq2/5$ during inflation,
-and the trace ratio dropped to the radiation value at reheating. This is the largest
-possible decrease of $\mathcal{I}$, and with the thresholds it is the reason why \emph{Book
-One} does not hold monotonicity of the total ratio as a universal statement. The
-radiation-era thresholds computed here are smaller, but they are certain and require no
-assumption about the early universe.
+and the ratio could have dropped towards the radiation value during
+reheating. The specific trajectory depends on reheating. The later
+plasma thresholds already suffice to test the universal version.
 
 % -----------------------------------------------------------------------------
 \section{Limits}\label{sec:hi-limits}
 
 \begin{itemize}
 \item The equation of state above $10$~MeV is taken from the tabulation of Saikawa and Shirai,
-  sampled at about forty temperatures; its uncertainties are below $1\%$ on $w$ except near the
-  QCD crossover, where they reach $2$--$4\%$ and move $\mathcal{I}$ by $\pm0.001$--$0.003$.
-\item The electron--positron computation uses instantaneous neutrino decoupling. Non-instantaneous
-  decoupling and finite-temperature QED corrections change $N_{\rm eff}$ by $0.04$ and the
-  peak of $\mathcal{I}$ by less than $1\%$.
+  sampled at forty temperatures. The extrema and sum of decreases
+  depend on sampling and equation-of-state uncertainties.
+\item Instantaneous neutrino decoupling omits finite-temperature QED
+  corrections and non-equilibrium transport.
 \item The conditional weight $f$ is quoted only where the species are free. For the
   quark--gluon plasma and the hadron gas only the trace ratio itself, $f = 1$, is given.
 \end{itemize}
@@ -220,8 +213,8 @@ Result & Status \\
 Equation of state of the Standard Model, lattice QCD & established \\
 $\mathcal{I}$ through the thresholds: EW $0.004$, QCD $0.031$, pairs $0.0100$ & $\dag$ (table of this chapter) \\
 Pairs: $0.0100$, with the neutrinos decoupled & $\dag$ \\
-Monotonicity of the total ratio fails by $\Delta\mathcal{I} = -0.045$ in the radiation era; restricted form kept & $\dag$ \\
-Radiation-era trace ratio $10^{-4}$--$10^{-3}$ from the running couplings & $\dag$ \\
-Electron-mass ratio at freeze-out $2.02$, against $2.03$ for pure radiation & $\dag$ robustness check \\
+Sum of negative steps $-0.0453$ & $\dag$ sampled thermal history, restricted result assumes negligible exchange \\
+Small plasma trace between thresholds & $\dag$ temperature dependent \\
+Ratio at $0.8$~MeV $2.02$ or $2.01$ & $\dag$ two normalisations, no abundance calculation \\
 \bottomrule
 \end{longtable}}}

@@ -18,7 +18,7 @@ ok(abs(q-2/3)<2*dq,'Koide holds for pole masses within 2 sigma')
 al=1/137.036; MZ=91187.6
 run=lambda m: m*(1-(al/math.pi)*(1+1.5*math.log(MZ/m)))
 qz=Q(run(me),run(mmu),run(mtau)); print('   Q at M_Z (MS-bar, one loop QED) = %.5f'%qz)
-ok(abs(qz-2/3)>20*dq,'Koide fails for running masses at M_Z by many sigma: it is a statement about pole masses')
+ok(abs(qz-2/3)>20*dq,'one-loop running example differs by more than the input pole uncertainty')
 # quarks (PDG: MS-bar at 2 GeV for u,d,s; m_c(m_c), m_b(m_b), m_t pole) -- indicative only
 mu_,md_,ms_=2.16,4.70,93.5; mc,mb,mt=1273.0,4183.0,172570.0
 print('   quarks: Q(u,c,t) = %.3f, Q(d,s,b) = %.3f (not 2/3)'%(Q(mu_,mc,mt),Q(md_,ms_,mb)))
@@ -36,26 +36,30 @@ print('   random log-uniform triples: P(|Q-2/3|<%.1e) = %.1e ; P(near any of %d 
 # --- m_p/m_e and formulas a/b * pi^p * e^r * 2^s * 3^t with small integers
 mpme=1836.15267343; rel=abs(6*math.pi**5/mpme-1)
 print('   6 pi^5 = %.4f vs m_p/m_e = %.5f: relative %.1e'%(6*math.pi**5,mpme,rel))
-cnt=0; tot=0
+# Standardise the rational coefficient first. Count multiplicities separately.
+coef={}
 for a in range(1,11):
-  for b in range(1,11):
-    if math.gcd(a,b)!=1: continue
-    for p in range(-6,7):
-      for r in range(-3,4):
+    for b in range(1,11):
+        if math.gcd(a,b)!=1: continue
         for s in range(-4,5):
-          for t in range(-3,4):
-            tot+=1
-            v=a/b*math.pi**p*math.e**r*2**s*3**t
-            if abs(v/mpme-1)<rel: cnt+=1
-print('   formulas a/b pi^p e^r 2^s 3^t (a,b<=10): %d tried, %d match m_p/m_e to %.1e'%(tot,cnt,rel))
-ok(cnt>=1,'6 pi^5 is one of several formulas of this complexity that match: no evidence')
-# description length: bits of precision vs bits to specify the formula in the family
-bits_prec=math.log2(1/rel); bits_formula=math.log2(tot)
-print('   m_p/m_e: precision %.1f bits, formula family %.1f bits -> net %.1f bits'%(bits_prec,bits_formula,bits_prec-bits_formula))
+            for t in range(-3,4):
+                q0=Fr(a,b)*Fr(2)**s*Fr(3)**t
+                coef[q0]=coef.get(q0,0)+1
+tot=sum(coef.values())*13*7; distinct=len(coef)*13*7
+hits=[]
+for q0,count in coef.items():
+    for p in range(-6,7):
+        for r in range(-3,4):
+            v=float(q0)*math.pi**p*math.e**r
+            if abs(v/mpme-1)<=rel: hits.append((q0,p,r,count))
+print('   %d strings, %d reduced triples. Hits at least as close as 6 pi^5:'%(tot,distinct),hits)
+ok(hits==[(Fr(6),5,0,25)] and distinct==65975 and tot==361179,'only 6 pi^5 after collecting rational factors, 25 spellings')
+for n in (tot,distinct):
+    print('   heuristic precision-minus-index score for %d: %.3f bits'%(n,math.log2(1/rel)-math.log2(n)))
 # Koide: precision on m_tau given m_e, m_mu
 bits_k=math.log2(mtau/abs(mt_pred-mtau)) if abs(mt_pred-mtau)>0 else 99
 bits_k=min(bits_k,math.log2(mtau/dtau))
-print('   Koide: predicts m_tau to %.1f bits (limited by measurement); family of simple fractions + forms ~ %.1f bits'%(bits_k,math.log2(len(nice)*20)))
+print('   Koide: %.1f bits in tau mass at the measurement scale. No trial factor inferred.'%bits_k)
 # relations with a reason: Gell-Mann-Okubo and Coleman-Glashow (PDG 2024, MeV)
 mN=(938.272+939.565)/2; mL=1115.683; mS=(1189.37+1192.642+1197.449)/3; mX=(1314.86+1321.71)/2
 lhs=(mN+mX)/2; rhs=(3*mL+mS)/4; print('   Gell-Mann-Okubo: %.1f vs %.1f MeV (%.2f%%)'%(lhs,rhs,100*abs(lhs-rhs)/rhs))

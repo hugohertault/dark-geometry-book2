@@ -17,9 +17,8 @@ Not every history is allowed.''
 \bigskip
 
 \noindent
-The dark clock has one free function, its potential $V(\varphi) = V(t)$. \emph{Book Zero} found that every
-potential that fits the data has an amplitude of order the critical density and a duration of order the age
-of the universe, and that among potentials chosen in advance the axion-like form
+The dark clock has a free potential $V(\varphi)=V(t)$ in cosmic
+time. Among the histories tested in \emph{Book Zero} was the form
 \begin{equation}
 \begin{aligned}
   V(\varphi) &= V_0\Big[1+\cos\Big(\frac{\varphi}{f}+\theta\Big)\Big],\\
@@ -27,61 +26,57 @@ of the universe, and that among potentials chosen in advance the axion-like form
 \end{aligned}
   \label{eq:po-cos}
 \end{equation}
-captures most of the preference of DESI for an evolving dark energy~\cite{HertaultClock}; it is the best of the
-forms tested, and the data do not prefer it to the CPL form. The closure of \emph{Book One} trades $V(t)$ for the
-trace ratio $\mathcal{I}(t)$ of the Hubble diamond, and moves the question to that function. The question of
-this chapter is the one left open since the beginning: what physics could give the clock its potential?
-
-The answer has two parts. A concrete mechanism exists: a hidden confining gauge sector whose
-$\theta$-angle is driven by the clock produces exactly the form~\eqref{eq:po-cos}, with a confinement scale of
-$2$~meV. But the monotonicity conjecture$^\dag$ of \emph{Book One}, in either form, forbids it: an oscillating
-potential must decline, and in a universe approaching de Sitter space the conjecture allows the potential to
-decline only as fast as the remaining dust. If the conjecture holds, the potential of the clock is not periodic.
-The data on the past do not object: imposed on free reconstructions of the dark energy, monotonicity costs less
-than one unit of $\chi^2$~\cite{HertaultClosure}.
+which we use here~\cite{HertaultClock} as a benchmark for the comparison with CPL. Its amplitude is of
+order the critical density, and the period is of cosmological
+size. We ask how such a function could arise and how long it can
+remain consistent with a positive clock density.
 
 % -----------------------------------------------------------------------------
 \section{Potentials for a dark energy}\label{sec:po-lit}
 
-A slowly evolving dark energy needs a scalar with a mass of order $H_0\sim10^{-33}$~eV, protected against
-quantum corrections. Pseudo-Nambu--Goldstone bosons provide the protection: their potential is generated
+Canonical slow-roll models often use a scalar with effective mass
+of order $H_0\sim10^{-33}$~eV or smaller. A pseudo-Nambu--Goldstone
+boson can protect a small mass. Its potential can arise
 non-perturbatively and has the form $\Lambda^4[1+\cos(\phi/f)]$, which led Frieman, Hill, Stebbins and
 Waga~\cite{Frieman1995} to propose an ultralight axion as quintessence. The weak gravity conjecture and the
 difficulty of super-Planckian decay constants constrain such models in string theory~\cite{Arkani-Hamed2007}.
 A different line uses topological terms to make the cosmological constant a constant of integration, as in
 unimodular gravity~\cite{HenneauxTeitelboim1989}; Hammer, Jirou\v{s}ek and Vikman~\cite{HammerJirousekVikman2020}
-built an ``axionic cosmological constant'' along these lines. The dark clock belongs to the second family: its
-potential is a function of time, not of a field that rolls.
+built an ``axionic cosmological constant'' along these lines.
+In the dark clock, the constraint fixes the time evolution of
+the field while $V$ remains an input.
 
 % -----------------------------------------------------------------------------
 \section{\texorpdfstring{A mechanism: a hidden $\theta$-angle driven by the clock$^\dag$}{A mechanism: a hidden theta-angle driven by the clock}}\label{sec:po-hidden}
 
-Chapter~\ref{ch:anomalies} showed that a derivative coupling of the clock to a current with a gauge anomaly is
-equivalent to a $\theta$-term that grows linearly in time. For QCD this is excluded. For a hidden confining
-gauge group $G_h$, with no Standard Model charges, it is not. The coupling
+Postulate a coupling to a hidden topological charge density $q_h$,
+normalised so its spacetime integral on a unit instanton is one.
+The physical angle must include any hidden mass phases
+(Chapter~\ref{ch:anomalies}). Assume these are constant and
+that no light field relaxes the angle. Then
 \begin{equation}
-  \mathcal L\supset \frac{\lambda\,\varphi}{32\pi^2}\,\mathrm{tr}\,G_h\tilde G_h
-  \quad\Longrightarrow\quad \theta_h(t) = \lambda t + \theta_0 ,
+ \mathcal L\supset(\theta_0+\lambda\varphi)q_h,\qquad
+ \bar\theta_h(t)=\lambda t+\theta_0 .
 \end{equation}
-together with the dilute-instanton form of the vacuum energy of $G_h$, $E(\theta_h) = \chi_h(1-\cos\theta_h)$, gives
+A dilute-instanton ansatz with constant susceptibility and the
+zero of energy chosen at the minimum gives
 \begin{equation}
   V(t) = \chi_h\big[1 - \cos(\lambda t + \theta_0)\big],
 \end{equation}
-which is~\eqref{eq:po-cos} with $V_0 = \chi_h$, $1/f = \lambda$ and $\theta = \theta_0+\pi$. The fit of \emph{Book Zero}
+which is~\eqref{eq:po-cos} with $V_0 = \chi_h$, $1/f = \lambda$ and $\theta = \theta_0+\pi$. The rounded benchmark from \emph{Book Zero}
 translates into
 \begin{equation}
   \chi_h^{1/4} = 1.9~{\rm meV},\qquad \lambda = 5.6\times10^{-18}~{\rm s^{-1}},\qquad 2\pi/\lambda = 36~{\rm Gyr}.
 \end{equation}
-The topological susceptibility of a confining group is of order the fourth power of its confinement scale, so
-$G_h$ confines at about a millielectronvolt. Its glueballs have masses of a few meV; the sector must have been
-colder than the photons, or never in equilibrium with them, to respect the bound on extra radiation. The coupling
-of the clock to $G_h$ exceeds the bound on its coupling to QCD (Chapter~\ref{ch:anomalies}) by more than
-$10^{21}$, which is acceptable if the clock couples to $G_h$ and not to $SU(3)$. As a mechanism this is
-economical: one gauge group, one coupling, no further field, and the form of the benchmark potential is
-reproduced, not assumed.
+A single hidden scale would then be of order meV. The relation
+between susceptibility and particle masses depends on the theory.
+Any relativistic population must obey bounds on extra radiation.
+The inferred drift exceeds the conditional estimate for a physical
+QCD angle by about $2\times10^{21}$. The sectors can have different
+couplings. Neither the single harmonic nor the vacuum offset
+follows from confinement alone.
 
-% -----------------------------------------------------------------------------
-\section{\texorpdfstring{Monotonicity forbids an oscillating potential$^\dag$}{Monotonicity forbids an oscillating potential}}\label{sec:po-second}
+\section{Monotonicity and recurring potentials}\label{sec:po-second}
 
 \emph{Book One} wrote the restricted form of the conjecture, $d\mathcal{I}_{\rm clock}/dt\ge0$, as a bound on
 how fast the potential may fall:
@@ -89,99 +84,107 @@ how fast the potential may fall:
   \dot V\;\ge\;-H\big[w_{\rm tot}\,\varepsilon + 4(1+w_{\rm tot})\,V\big].
   \label{eq:po-bound}
 \end{equation}
-We integrated the background of the dark clock with the benchmark~\eqref{eq:po-cos} (age $0.947\,H_0^{-1}$, dust
-fraction $0.38$ today, potential peaking at $z\simeq0.6$). The bound is violated from $z = 0.03$ onward, during the
-whole decline of the potential that follows, until $V$ reaches its minimum at $a = 1.9$, some twelve billion years
-from now. The total form, $dw_{\rm tot}/dt\le0$, is violated from $z = 0.04$. Every later period of the cosine opens a
-new window of violation (five up to $t = 12\,H_0^{-1}$).
+We evolved the rounded benchmark~\eqref{eq:po-cos} with baryons,
+radiation and the clock, setting $\Omega_b=0.0493$,
+$\Omega_r=9.1\times10^{-5}$ today and shooting for flatness.
+The present age is $0.947\,H_0^{-1}$, with
+$\Omega_\varepsilon\simeq0.381$. The maximum of $V$ near
+$z=0.62$ precedes both violations. The total ratio first
+decreases near $z=0.040$ in the interval examined. The clock
+share starts decreasing near $z=0.029$ and recovers close to
+the minimum of $V$ at $a\simeq1.86$. For
+$H_0=67.4~{\rm km\,s^{-1}\,Mpc^{-1}}$ the minimum is about
+twelve billion years ahead.
 
-The cosine also fails in a second, independent way. Once the potential rises again after its minimum, the exchange
-$\dot\varepsilon + 3H\varepsilon = -\dot V$ drains the dust, whose density crosses zero at $a = 2.3$, eighteen billion years
-from now. From then on the dark sector is phantom, $w_{\rm dark}<-1$, which the mimetic construction
-forbids as long as the dust density is positive. A periodic potential cannot keep rising without emptying the
-dust that pays for the rise.
+When the potential rises again, the exchange equation drains
+the dust. The computed $\varepsilon$ crosses zero at $a\simeq2.26$,
+about eighteen billion years ahead. The formal continuation
+beyond this point leaves the nonnegative dust branch.
+It cannot be used to predict a sequence of physical cycles.
 
-The violation is not specific to the parameters. As the universe approaches de Sitter space, $\varepsilon\to0$ and
-$1+w_{\rm tot}\simeq\varepsilon/\rho$, and~\eqref{eq:po-bound} becomes
+In a flat universe containing only the clock,
+$w_{\rm tot}=-V/(\varepsilon+V)$, so the restricted condition
+reduces exactly to
 \begin{equation}
-  \dot V\;\ge\;-3H\varepsilon .
-  \label{eq:po-dS}
+ \dot V\ge -3H\varepsilon\,\frac{V}{\varepsilon+V}.
+ \label{eq:po-dS}
 \end{equation}
-The potential can fall only as fast as the dilution of the dust that is left, which with the exchange
-equation $\dot\varepsilon + 3H\varepsilon = -\dot V$ means that the dust can at most stay constant. A potential that falls
-by more than the remaining dust density violates the conjecture.
+Near vacuum domination the last factor tends to unity.
+This bounds an instantaneous rate. A bound on the integrated
+fall needs the history of $H$ and $\varepsilon$. Residual baryons
+can matter even if their fraction of the total is small.
 
-\begin{proposition}[No oscillating potential$^\dag$]\label{prop:po-osc}
-If the monotonicity conjecture holds in its restricted form, the potential of the dark clock cannot oscillate
-with an amplitude larger than the dust density at late times. In particular the form~\eqref{eq:po-cos}, and any
-periodic potential reaching its minimum in a dark-energy-dominated era, is excluded, and its rise after the minimum
-makes the dust density negative; so is a hidden
-$\theta$-angle driven linearly by the clock, unless its susceptibility is far below the critical density.
+\begin{proposition}[Persistent periodicity on the positive branch]\label{prop:po-osc}
+Assume indefinite expansion with $H\ge H_*>0$ at late times,
+$\varepsilon\ge0$, and an isolated clock with
+$\dot\rho_{\rm clock}=-3H\varepsilon$,
+$\rho_{\rm clock}=\varepsilon+V$. A continuous nonconstant
+potential with a fixed period cannot persist indefinitely.
 \end{proposition}
+\begin{proof}
+The clock density is nonincreasing. At every late time it must
+be at least the next maximum $V_{\max}$, by positivity.
+During each period of length $P$ its loss is at least
+$3H_*\int_0^P(V_{\max}-V(t))\,dt>0$.
+Arbitrarily many such losses contradict the lower bound.
+\end{proof}
 
-\noindent
-The two results of this chapter are therefore in conflict, and the conflict is useful. Either the conjecture
-holds, and the potential of the clock falls at late times no faster than the bound~\eqref{eq:po-dS} allows; or the
-potential oscillates, as the benchmark and the hidden-sector mechanism suggest, and the conjecture is false.
-The conjecture does not ask dark energy to stop evolving: it bears on the total equation of state, and a slow,
-continued thawing is compatible with it (\emph{Book One}, Chapter~7). What it excludes is a total equation of
-state that turns back up, as it does along the cosine from $z = 0.04$ and along the future branch of the
-extrapolated CPL fit. The data decide through the expansion at low redshift, where the condition reads
-$j\ge q(1+2q)$ for the jerk and the deceleration parameter, and through the concavity of $\ln D_H$ in
-$\ln(1+z)$, which the radial distances of the next surveys will test. A question about the kinematics of the
-expansion thus becomes a statement about particle physics.
+This argument needs no monotonicity conjecture. It leaves room
+for transient or damped oscillations and does not specify the
+first failure time. By contrast, the total conjecture alone
+implies $j\ge q(1+2q)$ during expansion and concavity of
+$\ln D_H$ as a function of $\ln(1+z)$ in flat FLRW.
+The restricted conjecture tests the clock share separately.
 
 \paragraph{What the data say about the conjecture.} The past history can be tested now.
 In~\cite{HertaultClosure} the dark-energy density is a cubic spline through four free nodes, fitted to DESI~DR2,
 Pantheon+ and the Planck distance priors, in three spline families that differ by the position of the nodes and
 by the boundary condition today. After optimisation, imposing the monotonicity of the total ratio on $0\le z\le2$
-raises $\chi^2$ by $0.02$, $0.69$ and $0$ in the three families. A history with $\mathcal{I}\ge1/10$ that
-satisfies the total form satisfies the restricted one, which therefore costs no more. The fraction of the
-posterior for which $\mathcal{I}_{\rm clock}$ is monotonic is $0.41$, $0.20$ and $0.74$, against $0.38$, $0.18$
-and $0.70$ for the total ratio (\emph{Book One}, Chapter~7); these fractions vary by a factor of four with the
-interpolation and are not a measure of support. The monotonic histories keep the advantage of about $12$ in
-$\chi^2$ over $\Lambda$CDM, with four more parameters. A check on the radial distances of DESI alone, which
-needs no interpolation, finds no significant departure from concavity. The conjecture is compatible with the
-data and is not tested by them at a significant level. It does not remove the preference of DESI for an evolving
-dark energy; its content lies in the continuation, where the cosine and every periodic potential fail.
+raises the reported $\chi^2$ by $0.02$, $0.69$ and $0$ in the three
+families. For conserved baryons and traceless radiation,
+$\mathcal I_{\rm clock}=\mathcal I-\Omega_b/10$. If $\mathcal I\ge1/10$
+throughout the test, total monotonicity then implies restricted
+monotonicity. On the finite grid of \emph{Book One} the fractions
+passing the restricted filter are $0.41$, $0.20$ and $0.74$, against
+$0.38$, $0.18$ and $0.70$ for the total. Interpolation choices
+strongly affect them. They are conditional sample fractions.
+A separate test of six radial DESI distances gave a squared distance
+of $0.31$ to the nearest concave sequence in log space.
 
-The same test with the full microwave background (CLASS, Planck \texttt{plik-lite} and PR4 lensing, DESI~DR2,
-Pantheon+, free neutrino mass; Chapter~\ref{ch:neutrinos}) uses the narrower CPL family. There $71\%$ of the
-posterior obeys the restricted form on $0<z<2$ ($65\%$ the total form), the best fit obeys it, and its $\chi^2$
-is lower than that of $\Lambda$CDM by $7.2$. On the CPL chains of~\cite{HertaultTensions}, with the Planck PR4
-likelihood, about a quarter of the samples violate the restricted form, always at $z = 0$. The conclusion is the
-same: the past does not object to the conjecture, and a measurement of $w_0$ and $w_a$ that tightened around
-the present central values would decide.
+A different check uses the CPL samples of Chapter~\ref{ch:neutrinos}.
+It approximates neutrinos as matter in a late-time diagnostic,
+retains a fixed radiation term, and allows an increase of up to
+$10^{-4}$ per step in redshift ($201$ points, $0\le z\le2$).
+For $8\,000$ draws each, the restricted and total pass fractions
+are $70.9\%$ and $65.6\%$ in CPL, and $72.1\%$ and $66.4\%$
+with the clock cut. These are different filters from the spline
+derivative test. The lowest tabulated CPL profile value
+is lower than that of the constant-potential fit by about $7.2$
+in the reported search. The chains and the interpolation differ
+from the spline test. Neither test observes a future cycle.
 
 \section{The strong CP problem}\label{sec:po-cp}
 
-The QCD axion solves the strong CP problem because it is a dynamical field that relaxes $\theta_{\rm QCD}$ to zero.
-The clock cannot play this role: its value is the time, which does not relax, and a coupling to the QCD anomaly
-would make $\theta_{\rm QCD}$ grow linearly, which Chapter~\ref{ch:anomalies} excludes below
-$\lambda\sim10^{-39}$~s$^{-1}$. The strong CP problem is untouched by the framework. A QCD axion remains possible
-alongside the clock, as a component of the dark matter in addition to the mimetic dust.
+The usual QCD axion can relax the physical angle. A unit-gradient
+clock alone cannot settle at a minimum. The estimate in
+Chapter~\ref{ch:anomalies} concerns an independently postulated
+physical drift. An additional axion is compatible with the clock.
 
 % -----------------------------------------------------------------------------
 \section{Baryogenesis}\label{sec:po-baryo}
 
-Chapter~\ref{ch:anomalies} found that a derivative coupling of the clock to baryon number is unobservable today and
-biases sphalerons above the electroweak crossover, generating a baryon asymmetry $n_B/s\sim\mu/(g_*T_F)$ with
-$\mu\simeq10^{-6}$~GeV~\cite{Shen2018,CarrollShu2006}. The monotonicity conjecture plays no role there: the
-radiation era has $\mathcal{I}\simeq0$ and the coupling does not touch the potential. Nothing relates $\mu$ to the parameters of the potential;
-the two couplings would be independent inputs. We record the mechanism as available, with the caveats of
-Chapter~\ref{ch:anomalies}, and not as a prediction.
-
-% -----------------------------------------------------------------------------
+A bias of sphaleron transitions could affect the baryon asymmetry
+(Chapter~\ref{ch:anomalies}). Its strength would be a separate input.
+An almost traceless plasma alone does not guarantee monotonicity
+of the clock share.
 \section{Limits}\label{sec:po-limits}
 
 \begin{itemize}
-\item The hidden-sector mechanism uses the dilute-instanton form of $E(\theta)$; for large-$N$ gauge groups $E(\theta)$
-  is multi-branched and not periodic in the same way, which changes the shape but not the conclusion that the
-  potential falls periodically.
-\item The test of the benchmark uses its best-fit parameters and a background with no other component;
-  the asymptotic argument~\eqref{eq:po-dS} does not depend on them.
-\item The proposition assumes the restricted form of the monotonicity conjecture, which has no derivation
-  (\emph{Book One}, Chapter~7).
+\item A multibranch vacuum energy can give a different time profile.
+The hidden-sector example assumes adiabatic tracking and a single harmonic.
+\item The numerical example uses rounded parameters and one set
+of initial data. The proposition assumes a positive lower bound
+on the late expansion rate. The two tests have distinct premises.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -191,14 +194,14 @@ Chapter~\ref{ch:anomalies}, and not as a prediction.
 \toprule
 Result & Status \\
 \midrule
-Axion-like benchmark fits DESI ($\Delta\chi^2 = -6.7$) & \emph{Book Zero} \\
-Hidden $\theta$-angle driven by the clock gives the benchmark; $\chi_h^{1/4} = 1.9$~meV & $\dag$ mechanism \\
-Benchmark violates the restricted monotonicity from $z = 0.03$ to the minimum of $V$ ($a = 1.9$), and again each period & $\dag$ \\
-Benchmark drives the dust density negative at $a = 2.3$ (phantom) & $\dag$ \\
-Late de Sitter: $\dot V\ge-3H\varepsilon$; no oscillating potential & $\dag$ proposition \\
-Monotonicity excludes a total equation of state that turns back up; a slow thawing may continue & \emph{Book One}; testable through $j\ge q(1+2q)$ at low redshift \\
-Monotonicity on DESI + SN + CMB priors: costs $0$ to $0.7$ in $\chi^2$ depending on the spline; CPL with CMB spectra: best fit obeys it & \cite{HertaultClosure}; $\dag$ for the CPL chains \\
-Clock cannot solve strong CP & $\dag$ \\
+Cosine benchmark & adopted from \emph{Book Zero} \\
+Hidden physical angle & possible origin, conditional on the vacuum energy \\
+Restricted violation near $z=0.029$ & benchmark calculation \\
+Zero of the dust at $a\simeq2.26$ & limit of the positive branch \\
+Persistent periodicity & Proposition~\ref{prop:po-osc} \\
+Total monotonicity & testable through distances and jerk \\
+Past sample fractions & conditional on model and interpolation \\
+Strong CP & no relaxation by the clock alone \\
 Spontaneous baryogenesis available, independent of the potential & known mechanism \\
 \bottomrule
 \end{longtable}}}

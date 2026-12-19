@@ -56,3 +56,13 @@ rho_rec=rho_c*(Om*(1091)**3+Or*(1091)**4)
 for d in (0.005,0.01):
     print('   delta = %.3f: Delta rho_vac = %.1e eV^4 = %.0e rho(z=1090)'%(d,me**4*d/(4*math.pi**2),me**4*d/(4*math.pi**2)/rho_rec))
 ok(abs(me**4*0.01/(4*math.pi**2)-1.7e19)/1.7e19<0.05,'Delta rho_vac(1%) = 1.7e19 eV^4 (article, Table 11)')
+
+from scipy.optimize import minimize_scalar
+zc=3500; ac=1/(1+zc); ff=fmax(zc,0.5,0)
+base=lambda a: Or/a**4+Om/a**3+OL
+def frac(a):
+    e=2*ff/(1-ff)*base(ac)/(1+(a/ac)**4.5)
+    return e/(base(a)+e)
+pk=-minimize_scalar(lambda t:-frac(t*ac),bounds=(0.1,10),method='bounded').fun
+print('   total cut w_f=0.5 zc=3500: fraction at transition %.6f, peak %.6f'%(ff,pk))
+ok(abs(pk-0.0561)<0.0001,'peak fraction is distinct from the fraction at transition')

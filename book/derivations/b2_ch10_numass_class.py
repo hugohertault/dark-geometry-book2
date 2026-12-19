@@ -29,9 +29,10 @@ def clock_ok(q):
     h=q[-1]/100 if len(q)>9 else 0.68
     a=np.linspace(0.2,1,400); ode=h*h-oc-q[1]-q[6]/93.14-4.18e-5
     rde=ode*a**(-3*(1+w0+wa))*np.exp(-3*wa*(1-a)); w=w0+wa*(1-a)
-    eps=oc*a**-3-(1+w)*rde        # -(1/3) d rho/dln a = rho_c + (1+w) rho_DE ... minus: dust term positive, DE term -(1+w)rho_DE*(-1)
-    return bool(np.all(oc*a**-3+(1+w)*rde>=0))
+    eps=oc*a**-3+(1+w)*rde
+    return bool(np.all(eps>=0))
 if len(sys.argv)>2:
+    os.makedirs('/tmp/fit',exist_ok=True)
     repo=sys.argv[1]; model=sys.argv[2]
     P5=os.path.join(repo,'passes','05_mechanisms_mcmc'); sys.path.insert(0,P5)
     os.environ.setdefault('PR4_DIR','/tmp/pr4/planckpr4lensing/data_pr4'); os.environ['LENS']='1'
@@ -157,13 +158,17 @@ if len(sys.argv)>2:
 r=json.load(open(store))
 for k,v in r.items():
     pr={a:b-min(v['profile'].values()) for a,b in v['profile'].items()}
-    print('%-5s sum m_nu < %.3f eV (95%%, reweighted %.3f) | Delta chi2 at 0.059 eV = %.2f (%.1f sigma) | chi2_min %.2f | validation rms %.2f, ESS %.0f/%d | H0 %.2f +- %.2f'%(
+    print('%-5s sum m_nu < %.3f eV (95%%, reweighted %.3f) | Delta chi2 at 0.059 eV = %.2f (sqrt cost %.1f) | chi2_min %.2f | validation rms %.2f, ESS %.0f/%d | H0 %.2f +- %.2f'%(
         k,v['mnu_95'],v['mnu_95_reweighted'],pr['0.059'],np.sqrt(pr['0.059']),min(v['profile'].values()),v['val']['resid_rms'],v['val']['ess'],v['val']['n'],*v['H0']))
-    if v.get('second_law'): print('      monotonicity on 0<z<2: restricted %.0f%%, total %.0f%% of the posterior; best fit obeys: %s'%(100*v['second_law']['frac_restricted'],100*v['second_law']['frac_total'],abs(v['second_law']['chi2min_restricted']-v['second_law']['chi2min'])<0.05))
+    if v.get('second_law'): print('      monotonicity on 0<z<2: restricted %.0f%%, total %.0f%% of the posterior; stored minima differ by <0.05: %s'%(100*v['second_law']['frac_restricted'],100*v['second_law']['frac_total'],abs(v['second_law']['chi2min_restricted']-v['second_law']['chi2min'])<0.05))
 L,K=r['lcdm'],r['clock']; pL={a:b-min(L['profile'].values()) for a,b in L['profile'].items()}; pK={a:b-min(K['profile'].values()) for a,b in K['profile'].items()}
-ok(0.055<L['mnu_95']<0.08,'LCDM with CMB spectra and lensing: sum m_nu < %.3f eV, as DESI DR2 (0.064 eV)'%L['mnu_95'])
-ok(L['val']['resid_rms']<0.2 and K['val']['resid_rms']<1.0,'emulators validated on exact CLASS points')
-ok(pL['0.059']>3 and pK['0.059']<1.5,'the dark clock reduces the cost of the oscillation minimum from %.1f to %.1f'%(pL['0.059'],pK['0.059']))
-ok(min(K['profile'].values())-min(L['profile'].values())<-5,'the dark clock fits better than LCDM by %.1f'%(min(L['profile'].values())-min(K['profile'].values())))
+ok(0.055<L['mnu_95']<0.08,'LCDM with CMB spectra and lensing: sum m_nu < %.3f eV, stored emulator quantile'%L['mnu_95'])
+ok(L['val']['resid_rms']<0.2 and K['val']['resid_rms']<1.0,'stored rms residuals within thresholds on validation points')
+ok(pL['0.059']>3 and pK['0.059']<1.5,'stored profiles: LCDM to CPL with cut, cost at 0.059 eV from %.1f to %.1f'%(pL['0.059'],pK['0.059']))
+ok(min(K['profile'].values())-min(L['profile'].values())<-5,'sampled CPL with cut vs LCDM, minimum difference %.1f'%(min(L['profile'].values())-min(K['profile'].values())))
 w=r['w0wa'].get('second_law') or {}
-if w: ok(w['frac_restricted']>0.5 and abs(w['chi2min_restricted']-w['chi2min'])<0.5,'restricted monotonicity: obeyed by the best fit and most of the posterior')
+if w: ok(w['frac_restricted']>0.5 and abs(w['chi2min_restricted']-w['chi2min'])<0.5,'stored restricted fraction above half, minima differ by <0.5')
+
+free=next(v for key,v in r.items() if key not in ('lcdm','clock'))
+ok(abs(min(free['profile'].values())-min(K['profile'].values()))<0.01,
+   'the minimum for unrestricted CPL already gives the same profile gain')

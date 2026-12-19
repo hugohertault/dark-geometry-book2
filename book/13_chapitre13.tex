@@ -7,7 +7,7 @@
 % Checks: derivations/b2_ch13_masses.py (all pass).
 % =============================================================================
 
-\chapter{Mass Relations and Coincidences$^\ast$}\label{ch:coincidences}
+\chapter{Mass Relations and Coincidences\texorpdfstring{$^\ast$}{*}}\label{ch:coincidences}
 
 \begin{flushright}\itshape
 ``A coincidence is a number that has not yet paid for its own description.''
@@ -20,12 +20,10 @@ The masses of the Standard Model are free parameters, and their pattern has invi
 the first measurements. Some relations follow from a symmetry and are physics. Some are numerically
 striking and have no derivation. Most are artefacts of searching a large space of formulas. This
 book has met several numerical coincidences, each marked with an asterisk. This chapter collects
-them, adds the best-known relations of particle physics, and applies one test to all of them: does
-the agreement carry more information than it takes to write the formula down?
+them and asks how much the choice of formula can cost in two examples.
 
-The test is a form of the minimum description length principle of Rissanen~\cite{Rissanen1978}, and
-it fits a book on information geometry. Its application to the relations below, and its verdicts,
-are ours (\dag). The relations themselves are marked $\ast$ unless they follow from a symmetry.
+The comparison is inspired by minimum description length~\cite{Rissanen1978}.
+We use a heuristic score$^\dag$ without specifying a complete code.
 
 % -----------------------------------------------------------------------------
 \section{Relations that have a reason}\label{sec:co-reason}
@@ -51,20 +49,21 @@ Koide~\cite{Koide1982,Koide1983} noticed that the charged-lepton pole masses sat
   \label{eq:co-koide}
 \end{equation}
 With the 2024 values, $Q = 0.6666645\pm0.0000051$, $0.4\sigma$ from $2/3$; the relation predicts
-$m_\tau = 1776.97$~MeV against the measured $1776.93\pm0.09$. It is the most precise unexplained mass relation
-in particle physics. Three facts limit its significance.
+$m_\tau=1776.97$~MeV on the heavy branch against the input
+$1776.93\pm0.09$~MeV. This numerical accuracy calls for care.
 \begin{itemize}
-\item It holds for pole masses and not for running masses: at $M_Z$, with one-loop QED running, $Q = 0.6678$,
-  hundreds of standard deviations away. A relation between Lagrangian parameters at some scale would be expected
-  to hold for running masses.
-\item It fails for quarks: $Q(u,c,t)\simeq0.85$ and $Q(d,s,b)\simeq0.73$.
-\item It is one relation among three numbers, found by search.
+\item The pole-mass combination changes to $Q\simeq0.6678$
+  in the one-loop QED running example at $M_Z$. The experimental
+  pole-mass error is not an uncertainty estimate for that calculation.
+\item The illustrative quark inputs give $0.85$ and $0.73$. They
+  use different mass conventions and scales.
+\item The relation was identified by search. Proposed mechanisms
+  including radiative cancellations~\cite{Sumino2009} require
+  additional assumptions.
 \end{itemize}
-Many models produce~\eqref{eq:co-koide} from a flavour symmetry with a tuned potential~\cite{Sumino2009}; none
-explains why it holds for pole masses only.
 
 % -----------------------------------------------------------------------------
-\section{A description-length test$^\dag$}\label{sec:co-test}
+\section{A description-length test\texorpdfstring{$^\dag$}{†}}\label{sec:co-test}
 
 A formula that reproduces a measured number to relative precision $\epsilon$ supplies about $\log_2(1/\epsilon)$
 bits. To be specified, it must be chosen among the formulas of comparable simplicity that one would have tried,
@@ -73,20 +72,29 @@ which costs $\log_2 N$ bits if there are $N$ of them. The net information is
   b_{\rm net} = \log_2\frac1\epsilon - \log_2 N ,
   \label{eq:co-mdl}
 \end{equation}
-and a coincidence is evidence for a structure only when $b_{\rm net}$ is large and positive. Equivalently,
-$2^{-b_{\rm net}}$ is the expected number of chance matches. We apply it to two cases.
+for that encoding. $2^{-b_{\rm net}}=N\epsilon$ is an expected
+count only if each trial has match probability $\epsilon$. A relative
+tolerance does not by itself define that probability.
 
-\paragraph{The proton-to-electron mass ratio.} $6\pi^5 = 1836.118$ agrees with $m_p/m_e = 1836.153$ to
-$1.9\times10^{-5}$~\cite{Lenz1951}, that is $15.7$ bits. Among the $3.6\times10^5$ formulas
-$(a/b)\,\pi^p e^r 2^s 3^t$ with $a,b\le10$ and small exponents, four match to the same precision; specifying one
-costs $18.5$ bits. The net information is negative, $-2.8$ bits: the agreement is what chance predicts.
+\paragraph{The proton-to-electron mass ratio.} $6\pi^5$ matches
+$m_p/m_e$ to $1.9\times10^{-5}$~\cite{Lenz1951}. Enumerate
+$(a/b)\pi^p e^r 2^s3^t$ with coprime positive $a,b\le10$
+and $|p|,|r|,|s|,|t|$ bounded by $6,3,4,3$ respectively.
+The $361\,179$ strings reduce to $65\,975$ triples after collecting
+the rational factor exactly. The expression $6\pi^5$ has 25 spellings.
+It alone among the reduced triples matches at least as closely as
+itself. The score changes from $-2.8$ to $-0.3$ bits with the choice
+of enumeration. This is not a calibrated probability.
 
-\paragraph{Koide.} The relation fixes $m_\tau$ to the measurement precision, $14$ bits. For random lepton masses,
-drawn log-uniformly over five decades, $Q$ falls within the observed distance of one of the $31$ fractions
-between $1/3$ and $1$ with denominator at most $12$ with probability $4.6\times10^{-4}$. Allowing a few tens of
-alternative symmetric forms of comparable simplicity brings the chance probability to about $10^{-2}$, that is
-$b_{\rm net}\approx5$--$7$ bits. Koide is mildly surprising, at the level of two to three standard
-deviations after the search is accounted for, and not compelling.
+\paragraph{Koide.} Draw two million independent triples of masses,
+each log-uniform from $0.1$ to $10^4$~MeV. Use a tolerance in $Q$
+of $5.1\times10^{-6}$ (the propagated error before rounding),
+larger than the observed discrepancy. The simulated fractions are
+$8.0\times10^{-6}$ near $2/3$ and $4.6\times10^{-4}$ near any
+of 31 distinct fractions in $(1/3,1]$ with denominator at most 12.
+These frequencies apply to the specified search. The historical
+choice of functions and mass inputs has no known trial count.
+A significance in standard deviations cannot be assigned from it.
 
 % -----------------------------------------------------------------------------
 \section{The coincidences of this book}\label{sec:co-book}
@@ -103,33 +111,29 @@ The angle $\theta_H$ is the Bhattacharyya angle of $p = 2/3$ & Ch.~\ref{ch:infog
 The factor $(D+1)/D$ equals the small-ball formula at $\Delta = D$ & Ch.~\ref{ch:relent}, \ref{ch:massive} & $\ast$, a coincidence of moments \\
 $e^{(D-2)\sigma}$ equals $e^{2\sigma}$ & Ch.~\ref{ch:anomaly} & $\ast$, only for $D = 4$ \\
 $\rho_\Lambda^{1/4}$ close to the neutrino masses & Ch.~\ref{ch:neutrinos} & $\ast$, factor $4$ to $22$ \\
-Koide's $Q = 2/3$ & this chapter & $\ast$, $\sim5$--$7$ net bits \\
-$m_p/m_e\simeq6\pi^5$ & this chapter & $\ast$, negative net bits \\
+Koide's $Q=2/3$ & this chapter & $\ast$, chosen prior \\
+$m_p/m_e\simeq6\pi^5$ & this chapter & $\ast$, code dependent \\
 \bottomrule
 \end{tabular}}
 \end{center}
 
 \noindent
-None of them enters a derivation in this series, and none should. The rule this series follows is: a relation counts if it is derived, or if it survives a test of the
-kind~\eqref{eq:co-mdl} with a large margin. No relation in the table does.
+These numerical matches do not enter the derivations.
 
 % -----------------------------------------------------------------------------
 \section{What the framework says about masses}\label{sec:co-framework}
 
-The trace identity and the clock involve masses only through the trace. They are blind to the origin of a mass
-(Chapter~\ref{ch:smtrace}), they cannot see a universal rescaling (Chapter~\ref{ch:confmetric}), and the
-couplings of the clock that would make masses evolve are bounded by the zero-point energy
-(Chapters~\ref{ch:melectron} and~\ref{ch:neutrinos}). Nothing in them predicts a mass ratio. This is the
-honest answer to the question that formula-hunting tries to answer: the Standard Model masses are inputs, and
-this framework does not change that.
+The coarse-grained trace uses the total mass at rest.
+A common change of units preserves ratios. Varying couplings
+introduce radiative sensitivities that require a model for the
+renormalised potential. No mass ratio is fixed by the clock.
 
 % -----------------------------------------------------------------------------
 \section{Limits}\label{sec:co-limits}
 
 \begin{itemize}
-\item The number $N$ of formulas ``one would have tried'' is not well defined; the test gives orders of
-  magnitude, which is enough to separate $-3$ bits from $+20$.
-\item The random-mass prior for Koide (log-uniform over five decades) matters at the level of a factor of a few.
+\item The score depends on the chosen code, family and tolerance.
+\item The random-mass experiment has no unique physical prior.
 \item The Georgi--Jarlskog double ratio uses lattice light-quark masses at $2$~GeV and neglects the small scale
   dependence of the ratio.
 \end{itemize}
@@ -143,9 +147,9 @@ Result & Status \\
 \midrule
 Gell-Mann--Okubo, Coleman--Glashow & established (flavour symmetry) \\
 Georgi--Jarlskog: double ratio $10.4$ vs $9$ & approximate, with a mechanism \\
-Koide: $Q = 0.6666645(51)$; pole masses only; fails for quarks & $\ast$ \\
-Description-length test & $\dag$ (method applied here) \\
-$6\pi^5$: $-2.8$ net bits; Koide: $5$--$7$ net bits & $\dag$ verdicts \\
+Koide $Q=0.6666645(51)$ & $\ast$ pole-mass inputs \\
+Description-length comparison & $\dag$ heuristic \\
+$6\pi^5$, $25$ spellings & $\dag$ one reduced expression \\
 No mass ratio follows from the trace identity or the clock & statement of scope \\
 \bottomrule
 \end{longtable}}}

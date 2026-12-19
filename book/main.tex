@@ -18,6 +18,12 @@
 \tcbset{breakable,enhanced jigsaw}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xurl}
+\hypersetup{pdftitle={Dark Geometry, Book Two - Informational Geometry},pdfauthor={Hugo Hertault},pdfsubject={Matter in the Trace},pdfdisplaydoctitle=true}
+\setlength{\headheight}{14pt}
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+\hbox{}\thispagestyle{empty}\newpage\fi\fi}
+\makeatother
 \sloppy
 \usepackage{needspace}
 \usepackage{longtable}
@@ -61,7 +67,7 @@
 \vspace*{\fill}
 \noindent\small
 \textit{Dark Geometry, Book Two. Informational Geometry: Matter in the Trace} is the third volume of
-the Dark Geometry series, after \textit{Book Zero} and \textit{Book One}.\\[1em]
+the Dark Geometry series, following \textit{Book Zero} and \textit{Book One}.\\[1em]
 \noindent\copyright\ Hugo Hertault, 2026. Tahiti, French Polynesia.\\[1em]
 \noindent The text, sources and scripts of this book are released under the MIT
 License.\\[1em]
@@ -74,6 +80,7 @@ License.\\[1em]
 \input{00_frontmatter}
 \tableofcontents
 \mainmatter
+\cleardoublepage
 \part{The Geometry of Information}
 \partintro{The four chapters of this part build the tools. Chapter~\ref{ch:infogeo} sets out the
 geometry of statistical states and its one uniqueness theorem. The following chapters
@@ -82,9 +89,10 @@ bring it to quantum fields, to massive matter and to the conformal direction.}
 \input{02_chapitre2}
 \input{03_chapitre3}
 \input{04_chapitre4}
+\cleardoublepage
 \part{What Matter Puts in the Trace}
 \partintro{The conformal mode reads matter through its trace. This part asks what the trace
-contains: the anomaly that no quantum field escapes, the masses of the Standard Model, and the
+contains. It examines anomalies, the masses of the Standard Model and the
 way both evolve through cosmic history, in dense matter and in neutrinos.}
 \input{05_chapitre5}
 \input{06_chapitre6}
@@ -92,6 +100,7 @@ way both evolve through cosmic history, in dense matter and in neutrinos.}
 \input{08_chapitre8}
 \input{09_chapitre9}
 \input{10_chapitre10}
+\cleardoublepage
 \part{Structure}
 \partintro{This part turns from what matter puts in the trace to what fixes the matter itself:
 the anomalies that constrain its charges, what geometry can and cannot say about its gauge
@@ -101,6 +110,7 @@ potential.}
 \input{12_chapitre12}
 \input{13_chapitre13}
 \input{14_chapitre14}
+\cleardoublepage
 \part{Perspectives}
 \partintro{The last part steps back. Chapter~\ref{ch:comparison} places the book among the programmes that
 connect matter to the geometry of spacetime. Chapter~\ref{ch:open} lists what is not known, and how the book
@@ -112,4 +122,5 @@ could be wrong.}
 \input{90_appendix}
 \backmatter
 \input{99_bibliography}
+\cleardoublepage
 \end{document}

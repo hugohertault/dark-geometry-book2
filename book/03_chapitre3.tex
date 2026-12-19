@@ -18,8 +18,8 @@ It only knows how far the edge is.''
 \bigskip
 
 \noindent
-Most of the matter of the universe is nonrelativistic. Its Compton wavelength is shorter
-than any cosmological diamond by thirty orders of magnitude or more, and it moves slowly.
+Much of the matter density today is assigned to nonrelativistic species.
+For ordinary massive particles the Hubble radius greatly exceeds a Compton wavelength.
 The weight that the trace identity of \emph{Book One} uses for it, the conformal
 weight of~\eqref{eq:kball}, is the modular Hamiltonian of the opposite case, a conformal
 field. This chapter collects what is known about massive fields in large regions and
@@ -30,27 +30,25 @@ follows the weight $2\pi(R-r)$ of the half-space tangent to the ball) and what i
 conformal value). It then adds two findings of its own. The excess over the conformal
 value can be written as a term in the trace of the stress tensor, with a weight of its
 own, $(R-r)^2/2R$; this form is tested on the lattice data of the paper and on further
-runs. And at $l = 0$ the tangent-wedge weight is reached first at the edge of the ball,
-with a crossover that the lattice maps. Under the additivity hypothesis the first
-finding turns the factor $5/4$ into a rule for any equation of state, and tells when each
-species of the Standard Model counts as cold.
+runs. The radial momentum data at $l=0$ also map a crossover.
+We ask what the proposed interpolation would imply for a uniform gas.
 
 % -----------------------------------------------------------------------------
 \section{Two regimes}\label{sec:ms-regimes}
 
-A massive field in a ball of radius $R$ has one dimensionless parameter, $mR$. For
-$mR \ll 1$ the field is effectively conformal at the scale of the ball, and the corrections
-are those of Casini, Galante, Myers and Speranza (Chapter~\ref{ch:relent},
-Section~\ref{sec:re-gravity}): a term in the trace with coefficient $-1/(2\Delta-D)$. For
-$mR \gg 1$ the field is effectively heavy. This is the regime of cosmology: for the lightest
-massive neutrino and the Hubble diamond $mR \sim 10^{31}$; for a baryon $mR \sim 10^{42}$.
+For a free massive field in a continuum vacuum ball the intrinsic
+parameter is $mR$. Probes and regulators bring in additional scales.
+At $mR\ll1$ small-ball expansions can be used under the conditions of
+Chapter~\ref{ch:relent}, including the logarithmic exception at $\Delta=D/2$.
+Today $mR\sim10^{31}$ for a $0.05$~eV neutrino in a Hubble ball and
+$\sim10^{42}$ for a baryon.
 
 % -----------------------------------------------------------------------------
 \section{What is known}\label{sec:ms-known}
 
-The modular Hamiltonian of a massive field is local in one case only, the half-space,
-where it is $2\pi$ times the boost generator for any mass~\cite{BisognanoWichmann1975}.
-For a ball it depends on the mass and is not known in closed form.
+For the half-space the vacuum modular flow is a boost for any mass
+under the wedge theorem~\cite{BisognanoWichmann1975}. For a massive
+field in a ball we have no comparable general local expression.
 \begin{itemize}
   \item Longo and Morsella derived the massless modular Hamiltonian of the ball in terms of
   the time-zero fields~\cite{LongoMorsella2023}; the massive case does not follow
@@ -59,9 +57,10 @@ For a ball it depends on the mass and is not known in closed form.
   numerically in $1+1$ and $3+1$ dimensions, at moderate mass, and found a mass
   dependence with an operator still close to a multiplication
   operator~\cite{BCM2023}.
-  \item In $1+1$ dimensions, the entanglement Hamiltonian of an interval approaches at
-  large mass the triangular weight $2\pi\min(x, L-x)$, first on the lattice and then
-  analytically~\cite{MinzTonni2026,AriasFondevila2026,Baranov2024,He2026}.
+  \item In $1+1$ dimensions recent work examines the massive scalar
+  on intervals and the half-line~\cite{MinzTonni2026,AriasFondevila2026,Baranov2024}.
+  Large-mass triangular profiles in suitable probes do not imply
+  a local Hamiltonian for arbitrary states.
   \item Arias, Blanco, Casini and Huerta defined local temperatures by the response of the
   modular Hamiltonian to localised excitations, bounded them with the monotonicity of
   relative entropy, and gave evidence that for high-energy excitations they are universal,
@@ -82,9 +81,10 @@ The paper~\cite{HertaultMME} answers in three parts of different status. We summ
 the proofs, the numerics and the code are in the paper and its repository, and \emph{Book
 One} (Chapter~6) gives the tables.
 
-\paragraph{Proved: a bound.} A ball lies inside each of its tangent half-spaces, whose
-modular Hamiltonian is the boost generator for any quantum field theory, and relative
-entropy cannot increase when the region is reduced. For an excitation of the vacuum
+\paragraph{Proved under localisation assumptions.} A ball lies inside
+each tangent half-space. Use the Minkowski vacuum wedge theorem and
+finite relative entropies, which cannot increase on restriction.
+For an excitation
 created by a unitary operator of the algebra of the ball, with energy $E$ and first moment
 $\mathbf{M} = \int\mathbf{x}\,\Delta\langle T_{00}\rangle\,d^{D-1}x$, optimising over the
 tangent half-spaces gives
@@ -93,18 +93,21 @@ tangent half-spaces gives
   \label{eq:ms-bound}
 \end{equation}
 without assuming that the energy density is positive everywhere or that the excitation is
-at rest. For an excitation localised within a distance $\delta$ of a point at radius $r_0$
-this is $\Delta\langle K\rangle\le2\pi(R-r_0+\delta)\,E$. The weight $2\pi(R-r)$ is that of
-the half-space tangent to the ball at the nearest point of its edge; we call it the
+at rest. If the unitary is localised in a sub-ball of radius $\delta$
+centred at $\mathbf x_0$, the same wedge argument there gives
+$|\mathbf M-E\mathbf x_0|\le\delta E$. Hence
+$\Delta\langle K\rangle\le2\pi(R-r_0+\delta)E$.
+The weight $2\pi(R-r)$ is that of the half-space tangent to the ball
+at the nearest point of its edge. We call it the
 \emph{tangent-wedge weight}. It is larger than the conformal weight $2\pi(R^2-r^2)/2R$
 everywhere inside the ball, by the factor $2R/(R+r)$, equal to $2$ at the centre and to $1$
 at the edge.
 
 The bound compares the ball with a single half-space. For an extended coherent state it
 does not give the integral of the pointwise bounds: two packets at opposite points have
-$\mathbf{M} = 0$, and the bound is $2\pi RE$. The pointwise weight is implied only for a
-statistical mixture of localised excitations, for which $\Delta\langle K\rangle$ is
-linear.
+$\mathbf M=0$, leaving the upper bound $2\pi RE$. For an incoherent
+mixture one can average the separate bounds by linearity of the
+expectation. Equality requires a separate saturation argument.
 
 \paragraph{Computed: the response of a free scalar.} On a radial lattice in $3+1$
 dimensions, in multiprecision arithmetic, the modular Hamiltonian of a ball follows from
@@ -112,8 +115,8 @@ the two-point functions of the vacuum, and its expectation value in a coherent s
 the response $\Delta\langle K\rangle = \beta\,E$ of the ball to a probe, averaged over the
 phase of the oscillation of the probe.
 \begin{itemize}
-\item For spherical shells several Compton wavelengths wide, the ratio $\beta/2\pi(R-r)$ is
-  constant across the ball and equals, to $10^{-4}$, the coefficient of the massive
+\item For broad cold shells in the bulk, the measured ratio
+  $\beta/[2\pi(R-r)]$ approaches the coefficient of the massive
   harmonic half-chain, $c(ma) = (2/\pi)\,\mathrm{K}(-(ma)^2/4) = 1 - (ma)^2/16 + \dots$,
   with $a$ the lattice spacing and $\mathrm{K}$ the complete elliptic integral. The
   departure from one is a lattice effect, and the continuum limit of the coefficient is
@@ -129,17 +132,18 @@ phase of the oscillation of the probe.
   in the lattice spacing. The tangent-wedge weight added point by point gives $5/4$.
 \end{itemize}
 
-\paragraph{De Sitter space.} In de Sitter space of radius $L$, the Killing energy of a
-comoving point mass in any static patch is an affine function of its position on a slice
-of the flat slicing, and its minimum over the patches that contain a diamond of radius
-$R < L$ is exactly $m(R-r)$: the flat tangent-wedge weight, with no correction in $R/L$,
-up to the Hubble radius. This is proved. On the lattice, in the Bunch--Davies state, the
+\paragraph{De Sitter space.} In the geometry of \emph{Book One}
+with de Sitter radius $L$, the static-patch Killing energy $E_P$ of
+a comoving point mass is affine in its position on the chosen flat slice.
+The dimensionless minimum over patches containing the diamond is
+$\min_P L E_P=m(R-r)$ for $R<L$ and by a limit at $R=L$.
+This geometric result does not establish saturation by the ball.
+On the lattice, in the Bunch--Davies state, the
 phase-averaged response of a Hubble-sized ball lies between $0.980$ and $0.992$ times the
 tangent-wedge weight at the lattice spacings used, and the response of the whole ball to a
 uniform momentum is $1.248$ times the conformal value. One feature is specific to de Sitter
 space: at fixed phase the response oscillates around its average by up to $6$ per cent, an
-effect of relative order $1/mL$, which for any particle proposed as cold dark matter is
-below $10^{-10}$ today.
+effect estimated to be of relative order $1/(mL)$ in this regime.
 
 \paragraph{Assumed: additivity.} For a uniform density, $\int(R-r)$ exceeds
 $\int(R^2-r^2)/2R$ by the factor $(D+1)/D$.
@@ -150,20 +154,21 @@ $2\pi\int(R-r)\,T_{00}\,dV$. Under this hypothesis a uniform density of cold mat
 $f = (D+1)/D = 5/4$ times its conformal value, and radiation keeps the factor $1$.
 \end{keyresult}
 \noindent
-The hypothesis is supported by the computation for the whole ball and, for the radial
-mode, by an argument conditional on a result on the massive interval~\cite{He2026}. It
-holds in a first law defined on a statistical family of localised excitations; for a
-coherent displacement of the vacuum the entropy does not change and the first law reads
-$0 = 0$. It has not been derived for general states of cold matter, nor on a background
-that contains the matter and evolves. The trace identity of \emph{Book One} does not depend
-on it: the identity concerns the conformal Killing energy and is exact. What the
-hypothesis changes is the variant
-$\mathcal{I}_f = \mathcal{I} + (f-1)\,\Omega_{\rm m}/10$ that the ratio would become if the
-weighted energy were replaced by the modular energy, a shift of $\Omega_{\rm m}/40$ for
-$f = 5/4$ (\emph{Book One}, Chapters~6 and~7).
+The whole-ball calculation motivates this hypothesis. A radial argument
+also depends on a claimed interval result~\cite{He2026}, which we do
+not assume as a theorem. First variations in a mixture probe modular
+expectations. For a coherent unitary displacement the infinitesimal
+entropy change vanishes. Neither fact proves saturation for a fluid.
+The original trace identity keeps the conformal weight.
+For \emph{separately conserved dust} with constant $f$, replacing
+its weight in the derivative would give
+$\mathcal I_f=\mathcal I+(f-1)\Omega_{\rm m}/10$ in four dimensions.
+For a separately conserved species with $f(a)$ one must instead add
+$\Omega_i[(f-1)(1-3w_i)+df/d\ln a]/10$. Energy transfer gives a
+further term. The replacement is a different diagnostic.
 
 % -----------------------------------------------------------------------------
-\section{The excess is carried by the trace$^\dag$}\label{sec:ms-trace}
+\section{A trace ansatz for the excess\texorpdfstring{$^\dag$}{†}}\label{sec:ms-trace}
 
 An excitation with transverse momentum responds with less than the tangent-wedge weight;
 a natural reading is that a relativistic excitation explores the diamond as a conformal
@@ -189,21 +194,21 @@ for a massless excitation, to the conformal formula. The form is an ansatz that
 interpolates between these two limits. It is not derived, and like the hypothesis of
 Section~\ref{sec:ms-result} it is additive.
 
-\paragraph{Test on the lattice.} The rule predicts, without any free parameter, how the
-phase-averaged inverse temperature $\beta$ of a shell at angular momentum $l$ depends on
-$l$: with
+\paragraph{Test on the lattice.} Use a measured radial baseline and
+approximate the angular contribution by its value at the shell centre.
+The proposed angular interpolation for the phase average uses
 $E_l^2 = E_0^2 + l(l+1)/r^2$,
 \begin{equation}
   \beta_l(r) = \beta_{\rm conf}(r) + \frac{E_0^2}{E_l^2}\big[\beta_0(r) - \beta_{\rm conf}(r)\big],
   \label{eq:ms-l}
 \end{equation}
-where $\beta_0$ is the profile at $l = 0$ and $E_0^2 = m^2 + 1/2s^2$ includes the radial
-momentum of a probe of width $s$. Table~\ref{tab:ms-test} compares it with the lattice runs
-of~\cite{HertaultMME} and with three further runs. For $0.2 < r/R < 0.85$ the mean error is
-between $0.1$ and $1.4$ per cent for $l$ from $2$ to $10$, while ignoring $l$ errs by $1$ to
-$19$ per cent, and by more the larger $l$ is. The largest
-errors occur near the centre at large $l$, where $l(l+1)/r^2$ overestimates the transverse
-momentum of a shell that is not an eigenstate.
+where $\beta_0$ is the \emph{phase average} at $l=0$ and
+$E_0^2=m^2+1/(2s^2)$ includes a radial momentum estimate for
+a Gaussian of width $s$. This tests the angular dependence, not the
+absolute normalisation of~\eqref{eq:ms-rule}. Table~\ref{tab:ms-test}
+compares like phases at identical sites. The mean error improves in
+each run over using $\beta_0$ alone. The shell has a finite radial
+spread, important for $l(l+1)/r^2$ near the centre.
 
 \begin{table}[ht]
 \centering\small
@@ -212,54 +217,57 @@ momentum of a shell that is not an eigenstate.
 \toprule
 $ma$ & $mR$ & $l$ & rule~\eqref{eq:ms-l}: mean & max & ignoring $l$: mean\\
 \midrule
-$0.6$ & $24.3$ & $2$ & $0.10\%$ & $0.42\%$ & $1.3\%$\\
-$0.6$ & $24.3$ & $6$ & $0.87\%$ & $3.3\%$ & $6.7\%$\\
-$0.6$ & $24.3$ & $10^{\,\star}$ & $1.2\%$ & $3.2\%$ & $12.9\%$\\
-$0.3$ & $12.2$ & $4^{\,\star}$ & $1.0\%$ & $2.4\%$ & $9.8\%$\\
-$0.3$ & $12.2$ & $8^{\,\star}$ & $1.4\%$ & $3.0\%$ & $18.9\%$\\
+$0.6$ & $24.3$ & $2$ & $0.10\%$ & $0.42\%$ & $1.34\%$\\
+$0.6$ & $24.3$ & $6$ & $0.87\%$ & $3.29\%$ & $6.66\%$\\
+$0.6$ & $24.3$ & $10$ & $1.17\%$ & $3.23\%$ & $12.86\%$\\
+$0.3$ & $12.15$ & $4$ & $1.06\%$ & $2.80\%$ & $9.60\%$\\
+$0.3$ & $12.15$ & $8$ & $1.38\%$ & $3.17\%$ & $18.61\%$\\
 \bottomrule
 \end{tabular}
-\caption{Phase-averaged inverse temperature of a shell at angular momentum $l$: relative
-error of the trace rule~\eqref{eq:ms-l} and of the $l$-independent profile, for
-$0.2 < r/R < 0.85$. Free scalar, $3+1$ dimensions, $40$ sites in the ball, probe width $3$
-sites; $\star$ marks runs made for this chapter with the code of~\cite{HertaultMME}. Script
-\texttt{b2\_ch3\_trace\_weight.py}.}
+\caption{Relative errors for phase averages on the eleven common
+radii $0.247\lesssim r/R\lesssim0.741$. Free scalar in $3+1$
+dimensions, $40$ interior sites, $160$ total and $s=3$ sites.
+Both quadratures were recomputed for this comparison.
+Script \texttt{b2\_ch3\_trace\_weight.py}.}
 \label{tab:ms-test}
 \end{table}
 
-\paragraph{The crossover at $l = 0$$^\dag$.} The rule~\eqref{eq:ms-rule} describes the large-$mR$ limit. At $l = 0$
-the profile moves with $mR$ from the conformal form to the tangent-wedge weight. To map this crossover we ran the lattice at eleven
-masses, $ma$ from $0.001$ to $1$ ($mR$ from $0.04$ to $40$), with $40$ sites and $260$ digits. Write
+\paragraph{The crossover at $l=0$\texorpdfstring{$^\dag$}{†}.} Here we use the
+\emph{momentum quadrature alone}, with $s=3$ on the same radial grid.
+The original runs cover eleven masses from $ma=0.001$ to $1$
+($mR=0.0405$ to $40.5$). Write
 $\phi(r) = (\beta_m - \beta_0)/(\beta_{\rm tw} - \beta_0)$, where $\beta_{\rm tw} = 2\pi(R-r)$ and $\beta_0$ is the near-massless lattice profile; subtracting
 it removes the lattice deviation of the massless profile from the conformal one, $2$ to $5$ per cent. Three facts come out.
 First, $\phi$ is not the trace fraction $m^2/E_0^2$ of the probe: at $mR = 2$ it is already $0.3$ to $0.7$, where the
-trace fraction is $0.04$. Second, at fixed mass $\phi$ \emph{increases} towards the edge, so the crossover is not a function of
-$m(R-r)$. The edge is where the ball looks like a Rindler wedge, whose modular Hamiltonian is the boost for every
-mass~\cite{BisognanoWichmann1975}; the tangent-wedge weight is reached there first. Third, for $2\le mR\le8$ the data are described within
-$0.06$ by one parameter,
+trace fraction is $0.04$. Second, for $ma=0.02$ to $0.10$ in this
+sample, $\phi$ increases outwards. That rules out an increasing
+function of $m(R-r)$ alone in this range. It does not determine an
+edge limit, where the denominator itself becomes small. Third, on the five
+sampled masses $2.025\le mR\le8.10$, a minimax grid fit has a
+maximum absolute residual of about $0.060$,
 \begin{equation}
-  \phi(r) \simeq 1 - \exp\!\Big[-c\,\frac{mR^2}{R-r}\Big],\qquad c = 0.16 ,
+  \phi(r)\simeq1-\exp\!\Big[-c\,\frac{mR^2}{R-r}\Big],\qquad c=0.164 ,
   \label{eq:ms-crossover}
 \end{equation}
-so that at the centre $\phi$ reaches $0.5$ at $mR\simeq4$ and $0.9$ at $mR\simeq14$. Above $ma\simeq0.3$ the Compton
-wavelength approaches the lattice spacing and $\phi$ falls again near the edge, a lattice effect. Form~\eqref{eq:ms-crossover}
-is a fit, not a derivation; a proof would need the massive modular Hamiltonian of a ball, which is not known. Script
+Extrapolating to the unsampled centre gives $0.5$ at $mR\simeq4.2$
+and $0.9$ at $mR\simeq14$. The latter lies beyond the fit range.
+At the highest lattice masses the radial trend reverses. The data
+do not isolate the continuum behaviour. Script
 \texttt{b2\_ch3\_l0\_crossover.py}, data in \texttt{lattice\_runs/l0\_crossover.json}.
 
 \paragraph{What the rule does not cover.} The test uses one free field and spherical shells, and the
-rule~\eqref{eq:ms-rule} is a statement about the limit $mR\gg1$, which~\eqref{eq:ms-crossover} says is reached in the bulk
-of the ball only for $mR\gtrsim15$. For the Hubble diamond and any massive species of the Standard Model, $mR > 10^{30}$.
+rule~\eqref{eq:ms-rule} is proposed for $mR\gg1$. The fit gives no
+universal threshold for that regime.
 For packets localised in three dimensions the deficit with respect to the tangent-wedge weight found
 in~\cite{HertaultMME} is $0.36$ to $0.46$ times $\langle p^2\rangle/m^2$ in units of the gap between the two weights,
 where the rule would give a coefficient close to one: the rule is tested on shells, and it overestimates the deficit of
 packets.
 
-\paragraph{Consequence: the factor for any equation of state.} For a uniform gas with
-equation of state $w$, $-T^\mu{}_\mu = (1-3w)\rho$, and the uniform moments
-of~\eqref{eq:ms-split} are in the ratio $1/D$ (checked for $D = 3$ to $7$). Applied
-additively, the rule gives
+\paragraph{A uniform gas.} In $D$ spacetime dimensions,
+$-T^\mu{}_\mu=[1-(D-1)w]\rho$. The ratio of the two radial moments
+in~\eqref{eq:ms-split} is $1/D$. The additive trace ansatz thus gives
 \begin{equation}
-  f(w) = 1 + \frac{1-3w}{D}, \qquad f(0) = \frac{D+1}{D}, \quad f(1/3) = 1 .
+  f(w)=1+\frac{1-(D-1)w}{D},\quad f(0)=\frac{D+1}{D},\quad f\big(\tfrac{1}{D-1}\big)=1 .
   \label{eq:ms-fw}
 \end{equation}
 The rule applies to excitations, not to the vacuum. A cosmological constant has
@@ -273,19 +281,17 @@ nothing about it.
 noted that the large-diamond factor $(D+1)/D$ equals the small-ball factor
 $1 + 1/(2\Delta - D)$ at $\Delta = D$. The rule~\eqref{eq:ms-rule} shows where the $1/D$
 comes from: it is the ratio of the uniform moments of two weight functions. Pointwise the
-two regimes differ (the excess is twice the conformal weight at the centre of the ball, and
-vanishes at the edge), so the coincidence of the uniform values is a property of moments,
+two regimes differ (at the centre the \emph{total} cold weight is twice the
+conformal weight and the excess equals it), so the coincidence of the uniform values is a property of moments,
 not of operator dimensions. It is a coincidence$^\ast$.
 
 % -----------------------------------------------------------------------------
 \section{When is a species cold?}\label{sec:ms-species}
 
-With~\eqref{eq:ms-fw}, the modular weight of each component of the universe follows
-from its equation of state, under the additivity hypothesis. Photons and all massless
-species have $f = 1$. Baryons and cold dark matter have $f = 5/4$ at every epoch after
-they become non-relativistic,
-which for the baryons is before nucleosynthesis. The neutrinos are the only Standard Model
-species that change category in the late universe. For a Fermi--Dirac relic of temperature
+With $D=4$ and the full interpolation hypothesis,
+$f=1+(1-3w)/4$. A traceless gas gives unity, and cold baryons and
+cold dark matter approach $5/4$. Relic neutrinos interpolate between
+these values. For a decoupled Fermi--Dirac relic of temperature
 $T_\nu = 1.68\times10^{-4}\,{\rm eV}\,(1+z)$, the script computes
 $f = 1 + (\rho - 3p)/4\rho$:
 
@@ -305,12 +311,12 @@ massless & $1$ & $1$ & $1$ & $1$\\
 
 \noindent
 The rows are the heaviest and the middle mass states for normal ordering with a massless
-lightest state. The heaviest neutrino crosses half-way between the two weights at
-$z \simeq 90$. Its contribution to the variant $\mathcal{I}_f$ today is
-$(f-1)\,\Omega_\nu/10$ with $\Omega_\nu \simeq 10^{-3}$, a correction of a few times
-$10^{-5}$, below any current test. The point is structural: matter enters the trace ratio
-through its trace, and the neutrinos are the one species whose trace switches on after
-recombination.
+lightest state, together with the massless reference. The $0.05$~eV
+state passes the midpoint of the proposed weights at $z\simeq92$.
+In the dust approximation today its correction to $\mathcal I_f$ would
+be $(f-1)\Omega_\nu/10$, a few times $10^{-5}$ for $\Omega_\nu$
+of order $10^{-3}$. During the transition the derivative of the
+weight matters. The midpoint characterises this particular ansatz.
 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:ms-next}
@@ -326,8 +332,8 @@ direction; Part~II then asks what, in the Standard Model, the trace contains.
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
 \textbf{Established} & the half-space modular Hamiltonian for any mass; the bound
-$0\le\Delta\langle K\rangle \le 2\pi(RE-|\mathbf{M}|)$ for any quantum field theory; the
-exact de~Sitter minimum $m(R-r)$ \cite{HertaultMME}.\\
+$0\le\Delta\langle K\rangle\le2\pi(RE-|\mathbf M|)$ for the stated
+local unitaries and the de Sitter minimum of $L E_P$~\cite{HertaultMME}.\\
 \textbf{Computed} & for a free scalar on a lattice: spherical probes follow the
 tangent-wedge weight, up to an identified lattice factor in flat spacetime and within two
 per cent for a Hubble-sized ball in de~Sitter space; the whole ball responds with $1.249$
@@ -336,9 +342,9 @@ and $1.248$ times the conformal value \cite{HertaultMME}.\\
 then weighs $5/4$ times its conformal value.\\
 \textbf{This book$^\dag$} & the excess over the conformal weight written as a term in the
 trace, with weight $(R-r)^2/2R$ (rule~\eqref{eq:ms-rule}), tested on the angular-momentum
-dependence of the lattice profiles; under additivity, the factor $f(w) = 1 + (1-3w)/D$;
-the neutrinos become cold in the modular sense at $z \simeq 90$; the $l = 0$ crossover,
-reached first at the edge, $\phi\simeq1-\exp[-0.16\,mR^2/(R-r)]$ (lattice fit).\\
+dependence of shell data. In four dimensions the ansatz gives
+$f(w)=1+(1-3w)/4$, with a midpoint near $z=92$ for $0.05$~eV.
+The $l=0$ momentum crossover is a finite-grid fit.\\
 \textbf{Coincidence$^\ast$} & $(D+1)/D$ equals the small-ball factor at $\Delta = D$.\\
 \textbf{Open} & a derivation of the crossover~\eqref{eq:ms-crossover}; a derivation of the
 additive weight for general states and on an evolving background.\\

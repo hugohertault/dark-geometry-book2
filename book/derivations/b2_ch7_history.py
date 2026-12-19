@@ -39,14 +39,14 @@ ws=np.array([state(T) for T in Ts])
 k=ws.argmin()
 print('   e+e-: w_min = %.4f at T = %.3f MeV (m_e/T = %.2f) -> I_peak = %.4f'%(ws[k],Ts[k]*1e3,me/Ts[k],I(ws[k])))
 ok(abs(I(ws[k])-0.0100)<0.0003,'e+e- peak of I = 0.0100 with neutrinos decoupled (photons heated)')
-# the same with neutrinos kept at the photon temperature (the approximation of Book One, now corrected)
+# the same with neutrinos kept at the photon temperature (a cruder approximation, for comparison)
 w_same=min((4*fd(me/T,1)[1]+2*math.pi**2/90+6*7/8*math.pi**2/90)/(4*fd(me/T,1)[0]+2*math.pi**2/30+6*7/8*math.pi**2/30) for T in Ts)
 print('   neutrinos at the photon temperature: I_peak = %.4f (underestimate)'%I(w_same))
 # --- table of the history
 wq=min(SS,key=lambda r:r[1]); print('   QCD:  w_min = %.4f at T = %.0f MeV -> I_peak = %.4f'%(wq[1],wq[0]*1e3,I(wq[1])))
 ew=[r for r in SS if r[0]>10]; we=min(ew,key=lambda r:r[1]); print('   EW :  w_min = %.4f at T = %.0f GeV -> I_peak = %.4f'%(we[1],we[0],I(we[1])))
 lo=[r for r in SS if 0.03<r[0]<0.11]; wl=min(lo,key=lambda r:r[1]); print('   muon/pion shoulder: w = %.4f at T = %.0f MeV -> I = %.4f'%(wl[1],wl[0]*1e3,I(wl[1])))
-ok(abs(I(wq[1])-0.0313)<0.0005,'QCD crossover: I_peak = 0.031, four times the e+e- peak')
+ok(abs(I(wq[1])-0.0313)<0.0005,'QCD crossover: I_peak = 0.031, about three times the e+e- peak')
 # decreases of I (violations of dI/dt >= 0) along decreasing T
 seq=[(r[0],I(r[1])) for r in sorted(SS,key=lambda r:-r[0])]+[(T,I(w)) for T,w in sorted(zip(Ts,ws),key=lambda r:-r[0]) if T<0.01]
 drops=0; tot=0; prev=seq[0][1]; peak=prev
@@ -57,12 +57,16 @@ print('   total decrease of I in the radiation era (sum of falls): %.4f'%tot)
 # --- the f(w) weight of Chapter 3 for a free species: I_f = f(w_e) * Theta_e / (10 rho_tot), f = 1 + (1-3w)/4
 x=me/Ts[k]; re,pe=fd(x,1); we_=pe/re
 f=1+(1-3*we_)/4
-print('   at the e+e- peak: w(e+-) = %.3f, f = %.3f -> I_peak with the weight = %.4f'%(we_,f,f*I(ws[k])))
+print('   at the e+e- peak: w(e+-) = %.3f, f = %.3f -> instantaneous multiplier only (no derivative or exchange) = %.4f'%(we_,f,f*I(ws[k])))
 # --- the electron-mass coupling of the tensions paper: X = max(0, 3 w_tot), delta(T) = delta* (X/X*)^(1/2)
 Orh2,Omh2,zrec=4.15e-5,0.1430,1090
 rr=Orh2*(1+zrec)/Omh2; Xstar=3*(rr/3)/(1+rr)
 print('   X* = 3 w_tot(z=1090) = %.4f'%Xstar)
-ok(abs((1/Xstar)**0.5-2.03)<0.015,'ratio BBN/recombination 2.03 corresponds to X = 1 at BBN')
+ok(abs((1/Xstar)**0.5-2.03)<0.015,'idealized radiation ratio near 2.03 for the matter-radiation background')
 for Tm in (1.0,0.8,0.5,0.3,0.2,0.1,0.07,0.05):
     w=state(Tm*1e-3); print('   T = %4.2f MeV: X = %.4f, ratio = %.3f'%(Tm,3*w,(3*w/Xstar)**0.5))
 w08=state(0.8e-3); ok(abs((3*w08/Xstar)**0.5-(1/Xstar)**0.5)/(1/Xstar)**0.5<0.01,'at n/p freeze-out (0.8 MeV) the ratio is within 1% of its X = 1 value')
+
+xf=0.243
+print('   Alternative X*=0.243: ideal %.4f and at 0.8 MeV %.4f'%(xf**-0.5,(3*w08/xf)**0.5))
+ok(abs((3*w08/xf)**0.5-2.0124)<0.0002,'alternative normalization at 0.8 MeV')

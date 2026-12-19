@@ -17,19 +17,17 @@ It is inherited from the states.''
 \bigskip
 
 \noindent
-This book is about matter as the conformal mode sees it. \emph{Book Zero} built the
-dark clock, the mimetic conformal mode of the metric, and confronted it with the sky.
-\emph{Book One} showed that the conformal mode carries the trace of Einstein's
-equations and that the thermodynamics of horizons leaves exactly this trace free.
-It proved a \emph{trace identity}: along the cosmic expansion the weighted energy
-of a comoving causal diamond and the Bekenstein--Hawking entropy of its edge vary
-in a ratio fixed by the trace of the stress tensor, and for the Hubble diamond
-this \emph{trace ratio} is $\mathcal{I} = (1-3w_{\rm tot})/10$. It then stated, as
-a conjecture$^\dag$, the \emph{stationarity principle} that would make this ratio
-equal to the \emph{entanglement coefficient} $I = S_{\rm ent}/S_{\rm BH}$, the
-fraction of the horizon entropy carried by the entanglement of the fields. Two
-questions remain. What, in matter, does the trace actually contain? And what kind
-of object is $I$?
+This book is about matter as the conformal variation of the metric sees it.
+\emph{Book Zero} introduced a constrained mimetic clock. The clock is an
+additional assumption. A Weyl variation probes the trace of the stress tensor
+even in Einstein gravity, where it supplies no independent propagating scalar.
+\emph{Book One} examined the trace left undetermined by local null projections.
+It showed that for a comoving ball in a spatially flat Friedmann universe
+the changes of a weighted energy and of the area entropy are related.
+Evaluated at the Hubble radius \emph{after} differentiation, their ratio is
+$\mathcal I=(1-3w_{\rm tot})/10$. A stationarity conjecture$^\dag$ links
+this to $I=S_{\rm ent}/S_{\rm BH}$ under additional assumptions about the
+entropy variation. What does the trace contain? What kind of object is $I$?
 
 The second question comes first, because it decides the language. A quantity such
 as $I$ is a property of a \emph{state}, and the natural geometry of states is
@@ -39,17 +37,17 @@ states can be told apart. This chapter sets out that geometry. Almost all of it 
 established mathematics, and we present it as such, with its one genuine uniqueness
 theorem and the reasons why its quantum version has no such theorem. Two sections are
 specific to this book. Section~\ref{sec:ig-old} examines a tempting shortcut, a metric posed
-directly on the values of $I$, and shows why it fails and what it encodes. Section~\ref{sec:ig-cr}$^\dag$ derives a bound: the entanglement coefficient
-of a horizon, if it has one, is a classical variable, defined up to one part in
-$10^{61}$.
+directly on the values of $I$.
+Section~\ref{sec:ig-cr}$^\dag$ asks how well one could estimate $I$ along
+a specified family of states.
 
 % -----------------------------------------------------------------------------
 \section{Distinguishability and the Fisher metric}\label{sec:ig-fisher}
 
 Let $p(x|\theta)$ be a family of probability distributions labelled by parameters
 $\theta = (\theta^1,\dots,\theta^n)$. How different are $p(\cdot|\theta)$ and
-$p(\cdot|\theta + d\theta)$? The answer that does not depend on how the
-parameters are named is the \emph{Fisher information metric}~\cite{Fisher1925,Rao1945}
+$p(\cdot|\theta+d\theta)$? For a regular model with fixed support, a coordinate-independent
+measure of this local difference is the \emph{Fisher information metric}~\cite{Fisher1925,Rao1945}
 \begin{equation}
   g_{ij}(\theta) = \sum_x p(x|\theta)\,\partial_i \ln p(x|\theta)\,\partial_j \ln p(x|\theta),
   \label{eq:fisher}
@@ -64,13 +62,13 @@ expansion to second order is the Fisher metric,
   D\big(p_\theta\,\|\,p_{\theta+d\theta}\big) = \tfrac12\, g_{ij}\,d\theta^i d\theta^j + O(d\theta^3).
   \label{eq:kl-fisher}
 \end{equation}
-The relative entropy is the finite version of the distance; the Fisher metric is its
-infinitesimal form. Since \emph{Book One} reads its trace ratio through relative
-entropy (the first law of entanglement is its first order), the Fisher metric is
-the next order of the same object.
+Relative entropy is an asymmetric divergence. Its local quadratic form
+is the Fisher metric. In the quantum problem we must specify which
+divergence or estimation problem defines the metric.
 
-\paragraph{The limit of estimation.} For any unbiased estimator $\hat\theta$ built
-from $N$ independent samples, the Cram\'er--Rao inequality~\cite{Rao1945} reads
+\paragraph{The limit of estimation.} For a locally unbiased estimator $\hat\theta$
+based on $N$ independent samples with nonsingular Fisher matrix, the
+Cram\'er--Rao inequality~\cite{Rao1945} reads
 \begin{equation}
   \mathrm{Cov}(\hat\theta) \;\ge\; \frac{1}{N}\, g^{-1}(\theta).
   \label{eq:cramer-rao}
@@ -88,10 +86,10 @@ distance between two coins is
   d_{\rm FR}(p_1,p_2) = 2 \arccos\!\Big(\sqrt{p_1p_2} + \sqrt{(1-p_1)(1-p_2)}\Big),
   \label{eq:bhattacharyya}
 \end{equation}
-twice the Bhattacharyya angle~\cite{Bhattacharyya1943}. Wootters noticed that this is
-the angle between the two state vectors in Hilbert space: statistical
-distinguishability and the geometry of quantum amplitudes are the same
-thing~\cite{Wootters1981}. For the normal family $\mathcal N(\mu,\varsigma^2)$ the Fisher
+twice the Bhattacharyya angle~\cite{Bhattacharyya1943}. The angle between
+the positive square-root vectors is \emph{half} this distance, in the
+normalisation of the Fisher metric used here~\cite{Wootters1981}.
+For the normal family $\mathcal N(\mu,\varsigma^2)$ the Fisher
 metric is $(d\mu^2 + 2\,d\varsigma^2)/\varsigma^2$, a hyperbolic plane of constant negative
 curvature. Information geometry is therefore genuinely curved in general; a
 one-parameter family, by contrast, is always flat, because every one-dimensional
@@ -108,9 +106,10 @@ therefore not increase under Markov maps, and must stay unchanged under the maps
 that lose nothing, the \emph{sufficient statistics}.
 
 \begin{theorem}[\v{C}encov~\cite{Cencov1982}, Campbell~\cite{Campbell1986}]
-On the simplex of probability distributions over a finite set, the Fisher metric is,
-up to an overall constant, the only Riemannian metric that is invariant under
-sufficient statistics (equivalently, monotone under all Markov maps).
+On the interiors of finite probability simplexes, a family of smooth
+Riemannian metrics invariant under congruent Markov embeddings across
+sample spaces must be the Fisher metric up to a common positive factor.
+Monotonicity under all stochastic maps between these interiors suffices.
 \end{theorem}
 
 The theorem has been extended to infinite sample spaces~\cite{AyJostLe2015} and to
@@ -144,7 +143,7 @@ For them the Fisher metric is the Hessian of the log-partition function,
 $g_{ij} = \partial_i\partial_j \psi = \mathrm{Cov}(F_i,F_j)$. The parameters
 $\theta^i$ (the \emph{natural}, or $e$-, coordinates) and the expectation values
 $\eta_i = \langle F_i\rangle = \partial_i\psi$ (the $m$-coordinates) are Legendre
-duals, and the entropy is the Legendre transform of $\psi$. Amari and Nagaoka
+duals, and the entropy is $S=\psi-\theta^i\eta_i$. Amari and Nagaoka
 built on this duality the full structure of dually flat
 manifolds~\cite{AmariNagaoka2000}.
 
@@ -156,15 +155,15 @@ $p \propto e^{-\beta E}$ is an exponential family in $\theta = -\beta$, and
   \frac{dS}{d\beta} = -\beta\, g_{\beta\beta}.
   \label{eq:gibbs-fisher}
 \end{equation}
-The Fisher metric along the temperature is the energy variance, that is the heat
-capacity up to a factor $\beta^2$. This is the thermodynamic metric of
-Weinhold and Ruppeiner~\cite{Weinhold1975,Ruppeiner1995}. It has an operational
-meaning: when a system is driven slowly through a sequence of equilibrium states, the
-dissipated work is bounded below by $\mathcal L^2/\tau$, where $\tau$ is the
-duration and $\mathcal L = \int \sqrt{g_{ij}\dot\theta^i\dot\theta^j}\,dt$ the
-\emph{thermodynamic length} of the path~\cite{SalamonBerry1983,Crooks2007}.
-Information geometry thus already contains a second law: the length of a path in the
-space of equilibrium states sets the minimal entropy production.
+For $k_B=1$ the heat capacity is $\beta^2g_{\beta\beta}$. This geometry
+is related to the thermodynamic metrics of Weinhold and
+Ruppeiner~\cite{Weinhold1975,Ruppeiner1995}. Thermodynamic length also
+enters finite-time thermodynamics~\cite{SalamonBerry1983,Crooks2007}.
+In slow linear response, if the excess work is approximated by
+$\int_0^\tau\zeta_{ij}\dot\theta^i\dot\theta^j\,dt$, Cauchy--Schwarz
+bounds that expression below by $\mathcal L_\zeta^2/\tau$. The length
+uses the friction tensor $\zeta$, which includes relaxation times.
+The equilibrium Fisher metric alone does not determine the dissipation~\cite{SivakCrooks2012}.
 
 The two kinds of coordinates should not be confused. In the canonical ensemble the
 temperature is a parameter, and the energy is an expectation value. Writing a
@@ -182,7 +181,7 @@ is monotone under all of them~\cite{Lindblad1975,Uhlmann1977}, and one may ask a
 for all metrics that are monotone. The answer is different.
 
 \begin{theorem}[Morozova--\v{C}encov, Petz~\cite{MorozovaCencov1991,Petz1996}]
-The monotone Riemannian metrics on density matrices are in one-to-one correspondence
+Normalised monotone metrics on faithful finite-dimensional density matrices are in one-to-one correspondence
 with operator-monotone functions $f$ with $f(1) = 1$ and $f(t) = t f(1/t)$. In the
 eigenbasis of $\rho = \sum_k \lambda_k |k\rangle\langle k|$,
 \begin{equation}
@@ -213,9 +212,10 @@ identity between BKM and the Hessian of the relative entropy on a qubit.
 % -----------------------------------------------------------------------------
 \section{The modular family and the capacity of entanglement}\label{sec:ig-modular}
 
-Every state of a quantum field restricted to a region $A$ can be written
-$\rho_A = e^{-K_A}/Z$, with $K_A$ the modular Hamiltonian (\emph{Book One},
-Chapter~3). This defines, for free, a one-parameter exponential family
+With a regulator, let $\rho_A=e^{-K_A}/Z$ on its support. We assume
+$\mathrm{Tr}\,\rho_A^n$ is finite and twice differentiable near one.
+The density-matrix notation requires care in continuum field theory
+(Chapter~\ref{ch:relent}). Consider the family
 \begin{equation}
   \rho_A^{(n)} = \frac{\rho_A^{\,n}}{\mathrm{Tr}\,\rho_A^{\,n}} = \frac{e^{-nK_A}}{Z(n)},
   \label{eq:modular-family}
@@ -230,42 +230,42 @@ Section~\ref{sec:ig-exp} apply. The Fisher metric along $n$, at $n = 1$, is
 the \emph{capacity of entanglement}, introduced in condensed matter~\cite{YaoQi2010}
 and studied in field theory and holography by de~Boer, J\"arvel\"a and
 Keski-Vakkuri~\cite{deBoer2019}. Like the entanglement entropy it is divergent and
-scheme dependent, but ratios are meaningful. Two results are known for spherical
+scheme dependent. Even a ratio requires a common prescription. Consider spherical
 regions in conformal field theories with an Einstein-gravity dual.
 \begin{itemize}
-  \item The capacity equals the entanglement entropy, $C_A = S_A$, in four
-  dimensions~\cite{deBoer2019}; the equality follows from the R\'enyi entropies of
-  hyperbolic black holes~\cite{Hung2011}.
-  \item Verlinde and Zurek showed that the modular fluctuations of a finite region
-  are $\langle \Delta K^2\rangle = A/4G$, the same value as the mean
-  $\langle K\rangle$~\cite{VerlindeZurek2020}, and Banks and Zurek conjectured that the
+  \item With matched cutoffs the leading Einstein-dual calculation
+  gives $C_A=S_A$ for the vacuum ball~\cite{deBoer2019,Hung2011}.
+  \item Verlinde and Zurek obtained $\langle\Delta K^2\rangle=A/(4G)$
+  for the AdS Rindler wedge at this order~\cite{VerlindeZurek2020}.
+  For $K=-\ln\rho$ its mean is the entropy. Banks and Zurek conjectured that the
   same relation holds for causal diamonds in flat space and for the cosmological
   horizon of de Sitter space~\cite{BanksZurek2021}.
 \end{itemize}
-In words: for a horizon, the modular energy fluctuates by the square root of its own
-mean. This is the statement that will be used in Section~\ref{sec:ig-cr}.
+Applying that equality to a cosmological ball will be an extra hypothesis.
 
 % -----------------------------------------------------------------------------
 \section{A metric that cannot be posed}\label{sec:ig-old}
 
 The most direct way to give the coefficient $I$ a geometry is to take the space of
 its values, an ``informational manifold'' $\mathcal F = (0,1]$, and to endow it
-with a metric, for instance $ds^2 = dI^2/[I^2(1-I)^2]$, calling it Fisher--Rao on
+with a metric on its interior, for instance $ds^2=dI^2/[I^2(1-I)^2]$, calling it Fisher--Rao on
 the strength of \v{C}encov's theorem. This construction fails in three ways, and
 contains one correct instinct.
 
 \begin{enumerate}
   \item \emph{No family is given.} $I$ is a ratio of entropies, not the
   probability of an event, so \v{C}encov's theorem has nothing to act on.
-  \item \emph{The metric is not a Fisher metric.} If $I$ were a Bernoulli
+  \item \emph{This is not the Bernoulli metric.} If $I$ were a Bernoulli
   probability, its Fisher metric would be $dI^2/[I(1-I)]$; the metric above differs
   from it by the non-constant factor $1/[I(1-I)]$. It is obtained by declaring the
   log-odds $u = \ln[I/(1-I)]$ flat, $ds^2 = du^2$. But the Fisher metric in the
   log-odds chart is $I(1-I)\,du^2$, the variance, as for every exponential family
   (Section~\ref{sec:ig-exp}).
-  \item \emph{The geometry carries no information.} A one-dimensional metric is
-  always flat. Its ``geodesics'' (the logistic curves) and its ``divergences at the
-  boundary'' are properties of the coordinate, not of any physics.
+  \item \emph{Flatness does not settle the comparison.} Both metrics are
+  locally flat. The log-odds line puts both ends at infinite distance,
+  whereas the Bernoulli arc has finite length $\pi$. This distinction
+  is invariant. A unit-variance Gaussian with mean $u$ would indeed
+  have metric $du^2$, but no such experiment has been specified.
 \end{enumerate}
 
 The correct instinct is that $I$ should live in information geometry, and there is a
@@ -282,69 +282,56 @@ support numerical predictions built on $\theta_H$; it explains why the angle loo
 natural.
 
 % -----------------------------------------------------------------------------
-\section{A Cram\'er--Rao floor on the entanglement coefficient$^\dag$}\label{sec:ig-cr}
+\section{A Cram\'er--Rao floor on the entanglement coefficient\texorpdfstring{$^\dag$}{†}}\label{sec:ig-cr}
 
-We now use the modular family to say what kind of variable the entanglement
-coefficient is. The result is elementary, and we have not found it stated.
-
-Take the Hubble diamond, whose modular Hamiltonian $K$ generates the flow of its
-horizon, and the family~\eqref{eq:modular-family}. Along this family the entanglement
-entropy changes as $dS/dn = -n\,C$ by~\eqref{eq:gibbs-fisher}, so at $n = 1$ a
-change $\delta n$ of the parameter is a change $\delta S = C\,\delta n$ of the
-entropy. The quantum Cram\'er--Rao bound, with a single copy of the state (there is
-only one universe), gives $\delta n \ge C^{-1/2}$, hence $\delta S \ge C^{1/2}$. With
-the holographic value $C = S$ of Section~\ref{sec:ig-modular} and $I = S/S_{\rm BH}$,
+Keep the region, regulator and $S_{\rm BH}$ fixed. Suppose one copy of
+$\rho^{(n)}$ in~\eqref{eq:modular-family} is supplied, with $n$ unknown
+near one. Let $I(n)=S(\rho^{(n)})/S_{\rm BH}$ and $C=\mathrm{Var}_{\rho}(K)>0$.
+At $n=1$ the entropy slope is $-C$ and the SLD information is $C$.
+A locally unbiased estimator of $I(n)$ therefore satisfies
+$\mathrm{Var}(\widehat I)\ge [I'(1)]^2/C=C/S_{\rm BH}^2$.
+Writing $\delta I$ for its standard deviation, and assuming in addition
+$C=S_{\rm ent}$, gives
 \begin{equation}
   \boxed{\;\delta I \;\ge\; \sqrt{\frac{I}{S_{\rm BH}}}\;}
   \label{eq:cr-floor}
 \end{equation}
-No measurement made on the state of the diamond can locate its entanglement
-coefficient more precisely than this.
+The sign of the entropy change is negative for increasing $n$.
+The inequality is about the spread of repeated estimates in this model.
 
 \paragraph{Numbers.} For the Hubble diamond, $S_{\rm BH} = \pi R_H^2/\ell_P^2
-= 2.3\times 10^{122}$ (with $H_0 = 67.4$~km\,s$^{-1}$\,Mpc$^{-1}$). If the
-stationarity principle$^\dag$ holds there, $I$ equals the trace ratio, which today
-is $\mathcal{I} = (1-3w_{\rm tot})/10 = 0.31$, and the floor is
-$\delta I \ge 3.7\times10^{-62}$. For a diamond of one metre it is $10^{-35}$.
+=2.3\times10^{122}$ at $H_0=67.4$~km\,s$^{-1}$\,Mpc$^{-1}$.
+For illustration take $I=0.3055$, the present trace ratio in a flat
+matter--vacuum reference model with $\Omega_\Lambda=0.685$, subject
+to the stationarity assumptions. The right hand side is
+$3.7\times10^{-62}$. For a radius of one metre and $I$ of order unity
+it is of order $10^{-35}$.
 
-\paragraph{What it means.} The entanglement coefficient of a horizon is a classical
-variable to sixty-one digits. Three consequences follow for the rest of the series.
-\begin{itemize}
-  \item The trace ratio $\mathcal{I} = (1-3w_{\rm tot})/10$ is a classical quantity
-  by construction, a function of the expansion rate and of its derivative. The
-  floor says that the conjectured equality $I = \mathcal{I}$ would be a relation
-  between classical quantities too: its corrections of statistical origin are of
-  relative size $S_{\rm BH}^{-1/2}$.
-  \item The monotonicity conjecture $d\mathcal{I}/dt \ge 0$ (\emph{Book One},
-  Chapter~7) cannot be evaded by fluctuations. The decreases of $\mathcal{I}$ that
-  the reconstructions of the expansion from DESI allow, of the order of a per cent
-  or more, are sixty orders of magnitude above the floor: if one of them is
-  confirmed, it is a failure of the conjecture, not a fluctuation.
-  \item The floor scales as $S^{-1/2}$, as the modular fluctuations of
-  Verlinde and Zurek. For small diamonds these fluctuations are the object of
-  interferometric proposals~\cite{VerlindeZurek2020}; at every scale where the
-  trace ratio is used they are irrelevant.
-\end{itemize}
+\paragraph{What it means.} A small lower bound cannot establish
+sixty-one digits of actual precision. In the ideal modular family one
+can measure $K$ and use
+$\widehat I=I(1)+(K-\langle K\rangle_1)/S_{\rm BH}$.
+Its expectation and slope are correct at one and its variance saturates
+the local bound. This presupposes a known reference state and access to
+the observable. It is no prescription for observing the cosmic horizon.
 
-\paragraph{Caveats.} The bound uses $C = S$, which is proved for spheres in
-holographic conformal theories and only conjectured for the de Sitter
-horizon~\cite{BanksZurek2021}. Any $C$ of order $S$ gives the same conclusion. It
-also treats the R\'enyi index as the parameter that moves $I$. Along the cosmic
-expansion the trace ratio changes because the content of the universe changes, not
-because the R\'enyi index does; but the bound holds for any one-parameter family through the physical state
-whose Fisher information is at most $C$, and an estimate of $I$ from the state of
-the diamond cannot do better than the most informative such family. Making this
-statement precise for the family that the cosmological evolution actually traces is
-the subject of Chapter~\ref{ch:confmetric}.
+\paragraph{Which direction?} For a general smooth family $\rho(t)$
+the one-parameter bound is $(dI/dt)^2/F_{\rm SLD}$ on the variance
+when $F_{\rm SLD}>0$. For example, a unitary orbit at fixed area can
+have positive Fisher information and constant entropy. Cosmic evolution
+can also change the region and its area. Neither the amplitude of cosmic
+fluctuations, the monotonicity of $\mathcal I$, nor corrections to quantum
+evolution follow from~\eqref{eq:cr-floor}. Chapter~\ref{ch:confmetric}
+examines a different variation of the state.
 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:ig-next}
 
 The chapter fixes the method for the rest of the book. A metric on a space of states
-is computed from a family of states, never posed; the families that physics provides
-are exponential, and the modular family is the one every region carries.
-Chapter~\ref{ch:relent} takes the next order of the relative entropy for quantum
-fields, where the Fisher metric becomes the canonical energy of gravitational
+is computed from a family of states. The modular family gives a useful
+example. Chapter~\ref{ch:relent} takes the next order of relative entropy
+in field theory. In an Einstein holographic dual the BKM metric of a
+vacuum ball measures the canonical energy of the corresponding
 perturbations. Chapter~\ref{ch:massive} asks how massive matter enters the modular
 Hamiltonian, the question that decides whether the weighted energy of the trace
 identity is a modular energy. Chapter~\ref{ch:confmetric} builds the family along
@@ -358,12 +345,10 @@ the conformal direction itself.
 uniqueness theorem and its scope; the thermodynamic metric and length; the
 Petz classification of quantum metrics; the modular family and the capacity of
 entanglement; $C = S$ for holographic spheres.\\
-\textbf{This book$^\dag$} & the Cram\'er--Rao floor $\delta I \ge \sqrt{I/S_{\rm BH}}$
-on the entanglement coefficient of a horizon, and its consequence that the
-equality $I = \mathcal{I}$, if it holds, is a relation between classical
-quantities.\\
-\textbf{Clarified} & a metric posed on the values of $I$ is not a Fisher
-metric.\\
+\textbf{This book$^\dag$} & conditional precision bound along the modular
+family at fixed area, with $C=S$ for the stated numerical example.\\
+\textbf{Clarified} & a choice of metric on the values of $I$ requires a
+statistical model.\\
 \textbf{Coincidence$^\ast$} & $\theta_H$ as the Bhattacharyya angle of $p = 2/3$.\\
 \bottomrule
 \end{tabular}}

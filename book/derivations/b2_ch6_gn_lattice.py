@@ -61,11 +61,11 @@ for key,res in allr.items():
 res=allr[max(allr,key=lambda k: allr[k]['R']*allr[k]['m'])]; B=res['baryon']
 ok(all(abs(b['omega_over_m']-b['cos_theta'])<0.01 for b in B),'DHN bound state at omega = m cos(pi nu/2) on the lattice')
 ok(all(abs(b['identity']-1)<0.01 for b in B),'identity E_frozen - int (sigma-m)^2/2g^2 = M_B, to 1% with the lattice cutoff')
-ok(all(abs(f['sat']-1)<0.05 for f in res['free'] if f['r0']>0),'free particle at rest: Delta K = 2 pi (R - r) E within 5% (1+1 fermion)')
-ok(all(abs(b['sat_val']-1)<0.04 for b in B),'valence part of the baryon saturates the bound (within 4%)')
-sea=[b['sat_sea'] for b in B if b['r0']==0]; ok(np.ptp(sea)<0.06 and max(sea)<0.85,'sea part: %.2f of the tangent-wedge weight at the centre, independent of the binding'%np.mean(sea))
-# consequence: if the collective part carries the weight of the sea it cancels (required: the log-divergent parts must cancel,
-# since Delta S <= Delta K <= Delta K_wedge are finite), the baryon weight is 1 + (1 - alpha)(E_val - M_B)/M_B of the tangent-wedge weight
+ok(all(abs(f['sat']-1)<0.05 for f in res['free'] if f['r0']>0),'off-centre packet within 5% of site-weighted reference at mR=6')
+ok(all(abs(b['sat_val']-1)<0.04 for b in B),'valence part within 4% of site-weighted reference at mR=6')
+sea=[b['sat_sea'] for b in B if b['r0']==0]; ok(np.ptp(sea)<0.06 and max(sea)<0.85,'sea part: %.2f of the tangent-wedge weight at the centre, spread below 0.06 in three samples'%np.mean(sea))
+# Conditional estimate with a common effective centroid and the same
+# effective ratio for the nonvalence energy as for the Gaussian sea.
 for b in B:
     if b['r0']==0:
         al=b['sat_sea']; f=b['E_val_over_MB']*b['sat_val']+al*(1-b['E_val_over_MB'])

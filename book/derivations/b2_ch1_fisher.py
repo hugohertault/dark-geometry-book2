@@ -19,7 +19,7 @@ thH=math.acos(math.sqrt(2/3))
 print('   theta_H = arccos sqrt(2/3) = %.6f rad = %.4f deg ; cos^2 = %.6f'%(thH,math.degrees(thH),math.cos(thH)**2))
 dFR=lambda a,b: 2*math.acos(math.sqrt(a*b)+math.sqrt((1-a)*(1-b)))
 ok(abs(dFR(1.0,2/3)-2*thH)<1e-12,'Fisher-Rao distance(p=1, p=2/3) = 2 theta_H')
-# 3. The metric of the old Ch.1, dI^2/(I^2(1-I)^2), is NOT the Bernoulli Fisher metric in any chart
+# 3. A metric posed on the values of I, dI^2/(I^2(1-I)^2), is NOT the Bernoulli Fisher metric in any chart
 I,u=sp.symbols('I u',real=True)
 old=1/(I**2*(1-I)**2)
 print('   ratio old/Fisher =',sp.simplify(old/(1/(I*(1-I)))),' (not constant)')
@@ -71,8 +71,8 @@ OL=0.685; Or=9.1e-5; wtot=(Or/3-OL)/1.0
 Isat=(1-3*wtot)/10
 print('   S_BH(Hubble) = %.3e ; I_today = (1-3w_tot)/10 = %.4f'%(S_BH,Isat))
 dI=math.sqrt(Isat/S_BH)
-print('   Cramer-Rao floor on I: sqrt(I/S_BH) = %.2e'%dI)
-ok(dI<1e-60,'I is classical to ~61 digits')
+print('   modular-family Cramer-Rao lower bound at C=S: sqrt(I/S_BH) = %.2e'%dI)
+ok(dI<1e-60,'conditional lower bound below 1e-60 for this modular model only')
 # lab-scale diamond (1 m): S ~ pi R^2/lP^2
 S1=math.pi*1.0**2/lP2; print('   1 m diamond: S = %.2e, floor on I ~ S^-1/2 = %.1e'%(S1,S1**-0.5))
 # Interferometer scale modular fluctuation (Verlinde-Zurek): dK/K = 1/sqrt(K)

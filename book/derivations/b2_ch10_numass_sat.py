@@ -1,7 +1,7 @@
 # (c) Hugo Hertault 2026, MIT License
 """Book 2, ch.10: neutrino masses that follow the trace ratio, m_nu(a) = m_nu0 I(a)/I_0, fitted at the background level.
-I(a) = (1 - 3 w_tot)/10 from the background itself (neutrino feedback on I neglected, below 1%). The exchange of energy with
-the clock is absorbed in the free dark-energy history (models free/clock) or ignored (lcdm: Lambda + coupled neutrinos).
+I(a) is evaluated once on a reference background. No self-consistent
+energy transfer or perturbation equations are solved in this test.
 Likelihood: DESI DR2 BAO + Pantheon+ + Planck 2018 distance priors, from the code of 'Closing the dark clock'
 (github.com/hugohertault/dark-clock-closure; pip install -e .; python data/fetch_data.py).
 Neutrinos: three degenerate species, Fermi-Dirac; effective mass extended to negative values as in Elbers et al. (2024):
@@ -87,8 +87,8 @@ F=json.load(open(os.path.join(here,'results','ch10_numass_fit_lcdm.json')))
 ten=lambda d: (0.059-d['meff_median'])/((d['meff_84']-d['meff_16'])/2)
 cost=lambda d: d['chi2min_phys']-d['chi2min']
 if all(k in r for k in ('lcdm','clock')):
-    print('constant masses, LCDM: tension %.1f sigma, cost of 0.059 eV %.2f'%(ten(F),cost(F)))
-    for k in r: print('m_nu ~ I, %-5s: tension %.1f sigma, cost of 0.059 eV %.2f'%(k,ten(r[k]),cost(r[k])))
-    ok(cost(r['lcdm'])<0.5*cost(F),'LCDM with trace-ratio-following masses: the cost of the oscillation minimum falls from %.1f to %.1f'%(cost(F),cost(r['lcdm'])))
-    ok(cost(r['clock'])<1.0 and ten(r['clock'])<1.0,'dark clock with trace-ratio-following masses: below 1 sigma (%.1f)'%ten(r['clock']))
-    ok(0.3<I[3]/I[0]<0.6,'cosmology at z = 1-2 sees between one third and one half of today\'s mass')
+    print('constant masses, LCDM: D %.1f, cost of 0.059 eV %.2f'%(ten(F),cost(F)))
+    for k in r: print('m_nu ~ I, %-5s: D %.1f, cost of 0.059 eV %.2f'%(k,ten(r[k]),cost(r[k])))
+    ok(cost(r['lcdm'])<0.5*cost(F),'LCDM with trace-ratio-following masses: the best sampled cost for m_eff >= 0.059 eV falls from %.1f to %.1f'%(cost(F),cost(r['lcdm'])))
+    ok(cost(r['clock'])<1.0 and ten(r['clock'])<1.0,'dark clock with trace-ratio-following masses: D below one (%.1f)'%ten(r['clock']))
+    ok(0.3<I[3]/I[0]<0.6,'reference ratio at the tested redshift lies between 0.3 and 0.6')

@@ -17,24 +17,21 @@ Relative entropy counts what you could tell apart.''
 \bigskip
 
 \noindent
-Chapter~\ref{ch:infogeo} found that the Fisher metric is the second order of the
-relative entropy. This chapter takes relative entropy to quantum fields, where it is
-the best-behaved measure of information that exists: finite where entanglement entropy
-diverges, positive, and monotone under every physical operation. Its first order is the
-\emph{first law of entanglement}, from which the linearised Einstein equations follow;
-its second order is the Fisher information, which in holography equals the canonical
-energy of gravitational perturbations. These are established results, and the first
-four sections review them.
+Classically, relative entropy gives the Fisher metric to second order.
+In quantum field theory relative entropy often remains finite when
+individual entropies diverge. Its first variation at the reference
+state vanishes, giving the first law of entanglement. The second
+variation gives the BKM metric, which has a gravitational interpretation
+in holographic theories with an Einstein dual.
 
 The last three sections apply them to the trace identity of \emph{Book One} and to
 the stationarity principle$^\dag$ that would read it as a statement about
 entanglement. The result is a clean separation of what enters them. The vacuum energy
 and the vacuum entanglement are numbers that relative entropy cannot see; they enter
 through the normalisation of the weighted energy and through the area law, and they
-are what the principle balances. Matter enters only through its relative entropy to
-the vacuum, which is positive. Thermal radiation drops out to all orders. Massive
-matter carries a term in the trace whose coefficient changes with the size of the
-diamond.
+are what the principle balances in a pure vacuum. In the modular description
+the state-dependent term is a relative entropy. An ideal conformal thermal
+state has a useful scaling property. Massive matter requires separate analysis.
 
 % -----------------------------------------------------------------------------
 \section{Relative entropy in quantum field theory}\label{sec:re-qft}
@@ -53,24 +50,25 @@ region can only make them harder to distinguish.
 
 In quantum field theory the reduced density matrix of a region does not exist as a
 trace-class operator, and the entanglement entropy diverges with the ultraviolet cutoff.
-The relative entropy survives: Araki defined it for any two states of a von Neumann
-algebra through the relative modular operator~\cite{Araki1976}, and it is finite and
-cutoff-independent whenever the two states have the same short-distance structure. For
-the region $A$ and the vacuum $\sigma_A = e^{-K_A}/Z$, the definition~\eqref{eq:relent}
-reads
+Araki defined relative entropy for normal states via the relative modular
+operator~\cite{Araki1976}. Its value can be infinite. Finiteness requires
+control of the states and region. With a common regulator and the vacuum
+$\sigma_A=e^{-K_A}/Z$, the identity is
 \begin{equation}
   S(\rho_A\|\sigma_A) = \Delta\langle K_A\rangle - \Delta S_A ,
   \label{eq:relent-dk-ds}
 \end{equation}
-where $\Delta$ denotes the difference with the vacuum. The divergences of the two
-entropies cancel in $\Delta S_A$, and an additive constant in $K_A$ cancels in
-$\Delta\langle K_A\rangle$. Witten's review gives the algebraic background~\cite{Witten2018}.
+where $\Delta$ denotes a vacuum subtraction. An additive constant cancels
+in $\Delta\langle K_A\rangle$. Passing to the continuum requires a finite
+combination and does not automatically make each difference finite.
+See Witten~\cite{Witten2018} for the algebraic formulation.
 
 % -----------------------------------------------------------------------------
 \section{The ball and the first law}\label{sec:re-ball}
 
-The modular Hamiltonian is known in closed form in two cases. For the vacuum of any
-quantum field theory restricted to a half-space it is $2\pi$ times the boost
+Two local formulae are especially useful. For a relativistic Minkowski
+vacuum satisfying the hypotheses of the wedge theorem, the half-space
+modular Hamiltonian is $2\pi$ times the boost
 generator~\cite{BisognanoWichmann1975}. For the vacuum of a conformal field theory
 restricted to a ball of radius $R$ it is, by a conformal map of the half-space,
 \begin{equation}
@@ -101,24 +99,23 @@ gravitational perturbation in the entanglement wedge~\cite{LashkariVanRaamsdonk2
 the quantity whose positivity Hollands and Wald had identified with the dynamical
 stability of black holes~\cite{HollandsWald2013}. Positivity of relative entropy then
 implies positive-energy theorems for asymptotically AdS spacetimes~\cite{Lashkari2016}.
-At second order the first law also yields the Einstein equations with their
-gravitational self-interaction~\cite{Faulkner2017}.
+In the holographic setting, matching relative entropy to second order also
+probes the nonlinear Einstein equations~\cite{Faulkner2017}.
 
-A related statement concerns the shape rather than the state. Deforming the region along
-a null direction, the second derivative of the relative entropy is non-negative; this
-is equivalent to the quantum null energy condition~\cite{Bousso2016,CeyhanFaulkner2020}.
-Relative entropy thus carries, order by order, the positivity conditions that classical
-gravity has to assume.
+For appropriate null cuts and states, convexity of relative entropy
+under local null deformations is related to the quantum null energy
+condition~\cite{Bousso2016,CeyhanFaulkner2020}. This uses a particular
+shape derivative and the form of the vacuum modular Hamiltonian.
 
 % -----------------------------------------------------------------------------
 \section{Gravity from the first law, and the trace}\label{sec:re-gravity}
 
 Applied to small balls, the first law~\eqref{eq:firstlaw} with the area-law
 entanglement of the dual geometry gives the linearised Einstein equations in
-holography~\cite{Faulkner2014}. Jacobson's entanglement equilibrium gives the full
-equations without holography, from the assumption that the entanglement of a small
-diamond is maximal at fixed volume~\cite{Jacobson2016}. Both use~\eqref{eq:kball},
-which holds only for conformal fields.
+holography~\cite{Faulkner2014}. Jacobson's small-diamond argument
+uses stationarity at fixed volume about a locally maximally symmetric
+vacuum, an area term and a hypothesis on matter~\cite{Jacobson2016}.
+The local ball formula~\eqref{eq:kball} is available for the conformal vacuum.
 
 For a field theory deformed by a relevant operator $\mathcal O_\Delta$ of dimension
 $\Delta$, the first law of a small ball was computed by Casini, Galante and Myers in
@@ -130,40 +127,47 @@ theory~\cite{Speranza2016}. For a uniform perturbation,
   + O\big(R^{2\Delta}\big),
   \label{eq:cgm}
 \end{equation}
-for $D/2 < \Delta < D$ and to first order in the state. Three features matter for this book. The correction is a term in
-the \emph{trace} of the stress tensor. Its coefficient depends on the operator that
-breaks conformal invariance. And for $\Delta \le D/2$ the last term, which is not of
-first-law type, dominates at small $R$; at $\Delta = D/2$ the coefficient diverges and is
-replaced by a logarithm of $R$. The free massive scalar, whose mass term $\phi^2$ has
-$\Delta = D - 2 = D/2$ in four dimensions, is exactly this marginal case; so is the mass
-term of the Higgs doublet. A fermion mass $\bar\psi\psi$ has $\Delta = 3$ and gives the
-coefficient $1/2$. In Jacobson's argument the trace term can be absorbed into a local
-cosmological constant~\cite{Jacobson2016,CGM2016}: matter in the trace is precisely
-what the thermodynamic derivations cannot fix.
+for $D/2<\Delta<D$, displaying the leading homogeneous contribution
+and the indicated operator correction, with other higher-order terms
+suppressed. The trace coefficient depends on the deformation. For
+$\Delta<D/2$ a nonzero $R^{2\Delta}$ term can dominate at small radius.
+Its order in the state perturbation must be kept distinct from its order
+in radius. At $\Delta=D/2$ logarithms occur. The free scalar mass
+operator has this dimension in four dimensions, as does $H^\dagger H$
+at the Gaussian fixed point. A free fermion mass operator has
+$\Delta=3$ and gives $1/2$. Interactions can change these dimensions.
+Scalar contributions matter to the effective cosmological term in
+entanglement equilibrium~\cite{Jacobson2016,CGM2016}.
 
 % -----------------------------------------------------------------------------
-\section{The modular free energy of a diamond$^\dag$}\label{sec:re-free}
+\section{The modular free energy of a diamond\texorpdfstring{$^\dag$}{†}}\label{sec:re-free}
 
-\emph{Book One} (Chapter~6) proves the trace identity~\cite{HertaultTrace}: along the
-flow of a comoving ball of radius $\ell$ in a Friedmann universe, the weighted
-energy $K$, defined by~\eqref{eq:kball} with the total energy density, and the
-Bekenstein--Hawking entropy of the edge vary in the ratio
+In $D>2$ Einstein gravity on a spatially flat expanding Friedmann
+background, use the homogeneous total density including vacuum in
+the flat-ball weight~\eqref{eq:kball}. For a fixed comoving ball,
+$\ell=a\,r_{\rm com}$, conservation and the traced Einstein equation
+give the identity of \emph{Book One}~\cite{HertaultTrace}
 \begin{equation}
   \mathcal{I}\equiv\frac{dK}{dS_{\rm BH}} = \frac{R\,\ell^2}{2(D^2-1)} ,
   \label{eq:re-identity}
 \end{equation}
-which is $R\ell^2/30$ in four dimensions and $(1-3w_{\rm tot})/10$ at the Hubble radius.
-The identity is a theorem of general relativity and involves no entropy of matter. The
-stationarity principle$^\dag$ is the conjecture that links it to entanglement: with
-an area-law entropy $S_{\rm ent} = I\,A/4G$ of constant coefficient, the modular free
-energy $\Phi = \langle K\rangle - S_{\rm ent}$ is stationary along the flow, which is
-equivalent to $I = \mathcal{I}$. It is tempting to read $\Phi$ as a relative entropy,
-since~\eqref{eq:relent-dk-ds} has the same shape. This reading is wrong, and correcting
-it clarifies what the identity measures and what the principle adds.
+which gives $R\ell^2/30$ in four dimensions. Here $R$ is the Ricci
+scalar. At $\ell=H^{-1}$ it gives $(1-3w_{\rm tot})/10$ in four
+dimensions. This substitution follows the derivative. Following the
+moving Hubble radius throughout would give $K=S_{\rm BH}/5$ by the
+flat Friedmann equation and a slope of $1/5$ wherever defined.
+
+Stationarity$^\dag$ of $\Phi=K-S_{\rm ent}$ would equate $\mathcal I$
+to the \emph{slope} of the entropy. For $S_{\rm ent}=I S_{\rm BH}$
+this is $I+S_{\rm BH}\,dI/dS_{\rm BH}$ along the chosen flow. The
+identification with the ratio $I$ requires zero coefficient variation
+there and control of any additional entropy terms. A difference of
+energy and entropy need not be a relative entropy.
 
 \begin{proposition}[Decomposition]\label{prop:decomp}
-Let $\sigma_\ell$ be the vacuum of a ball of radius $\ell$, $\hat K_\ell$ its normal-ordered
-modular Hamiltonian~\eqref{eq:kball} (so that $\langle \hat K_\ell\rangle_\sigma = 0$),
+Let $\sigma_\ell$ be a faithful regulated vacuum restriction with centred
+modular Hamiltonian $\hat K_\ell=-\ln\sigma_\ell-S(\sigma_\ell)$
+(given by the centred form of~\eqref{eq:kball} in the conformal case),
 and let the gravitating vacuum energy add the c-number $K_\Lambda(\ell) =
 2\pi\rho_\Lambda V\ell/(D+1)$. For any state $\rho_\ell$ of the ball,
 \begin{equation}
@@ -182,22 +186,23 @@ $\langle K\rangle_\rho - S(\rho) = S(\rho\|\sigma) - \ln Z$ for random states an
 arbitrary normalisations of $K$.
 \end{proof}
 
-Four consequences follow, each checked in \texttt{b2\_ch2\_relent.py}.
+The script \texttt{b2\_ch2\_relent.py} illustrates the algebra with matrices
+and checks specific scaling examples.
 
-\paragraph{1. $\Phi$ is a free energy, and it is negative.} The second bracket
+\paragraph{1. The pure area-law vacuum.} The second bracket
 of~\eqref{eq:decomp} contains the full area-law entropy of the vacuum, with the
 weight $D-2$ under dilatations, and it is this term that the stationarity principle
 balances against the vacuum energy, of weight $D$. For a pure vacuum the stationary
 point of \emph{Book One} has $\Phi_* = -(2/D)\,S_*$, that is $-S_*/2$ in four
 dimensions. The principle is not a statement of positivity of relative entropy; it is
 the stationarity of a free energy whose leading terms are both properties of the
-vacuum. The decomposition also gives the reading of the identity that needs no
-principle: if the expansion is adiabatic, so that the entropy of the content does not
-change, $\mathcal{I}\,dS_{\rm BH} = d\big[S(\rho_\ell\|\sigma_\ell) + K_\Lambda\big]$, the
-growth of the distinguishability of the content of the diamond from its vacuum, plus
-the growth of the vacuum term, per unit of horizon entropy~\cite{HertaultTrace}. This
-holds to the extent that the weighted energy is the modular energy, which is
-established for conformal fields only; Chapter~\ref{ch:massive} takes up the others.
+vacuum. To apply the decomposition to~\eqref{eq:re-identity} one must
+identify the weighted matter energy with the centred modular energy.
+Then, writing $\Delta S=S(\rho_\ell)-S(\sigma_\ell)$, one has
+$\mathcal I\,dS_{\rm BH}=d[S(\rho_\ell\|\sigma_\ell)+K_\Lambda+\Delta S]$.
+Dropping $d\Delta S$ requires a constant entropy \emph{difference}.
+Adiabaticity of a fluid alone does not prove this. For massive fields even
+the identification of the two energies is open (Chapter~\ref{ch:massive}).
 
 \paragraph{2. Relative entropy cannot see the cosmological constant.} A c-number added
 to $K$ leaves the state $\sigma = e^{-K}/Z$ unchanged and drops out of
@@ -206,31 +211,31 @@ the modular Hamiltonian, that is, through the requirement that $K$ be $2\pi$ tim
 \emph{gravitating} Killing energy of the diamond, as in the first law of causal diamonds
 of Jacobson and Visser~\cite{JacobsonVisser2019}. This is the modular form of the
 statement of \emph{Book One}, Chapter~5, that vacuum energy carries no heat across a
-horizon. It also says where the vacuum term can and cannot be seen: no measurement of
-the state of matter alone, however precise, constrains it; only gravity does.
+horizon. This insensitivity concerns a constant offset on a fixed geometry.
 
-\paragraph{3. Classical matter enters through its relative entropy.} A state created
+\paragraph{3. Local unitary excitations.} A state created
 from the vacuum by a unitary localised in the ball has the same spectrum as the
 vacuum, so $\Delta S = 0$ and $S(\rho\|\sigma) = \Delta\langle K\rangle$ exactly. A
-coherent lump of matter is of this kind, and this is the setting of the bound
-$0\le\Delta\langle K\rangle \le 2\pi(RE - |\mathbf{M}|)$ of~\cite{HertaultMME}, with $E$
-the energy of the excitation and $\mathbf{M}$ its first moment
-(Chapter~\ref{ch:massive}). The dust of the dark clock therefore enters through a
-positive, monotone quantity. In the identity it has the weight $1$ under the
-dilatation, that of a density that dilutes as the volume grows.
+coherent excitation generated by a local Weyl unitary provides an example.
+The bound $0\le\Delta\langle K\rangle\le 2\pi(RE-|\mathbf M|)$
+of~\cite{HertaultMME} uses precisely this type of localisation
+(Chapter~\ref{ch:massive}). A separately conserved dust term has
+dilatation weight one in the weighted-energy identity. Representing
+a cosmological dust component as such a local unitary requires more input.
 
-\paragraph{4. Radiation drops out to all orders.} For a conformal field in a thermal
+\paragraph{4. Conformal thermal scaling.} For a conformal field in a thermal
 state at temperature $T$, the relative entropy to the vacuum on a ball of radius $\ell$
 depends only on $T\ell$. Along the cosmic flow radiation redshifts
 adiabatically, $T \propto e^{-\sigma}$, so $T\ell$ is constant and $S(\rho\|\sigma)$ is
 exactly invariant, not only its first-order part $\langle K\rangle$. The script
 verifies it on the two-dimensional example, where
-$S(\rho\|\sigma) = \pi^2 c\,x^2/18 - (c/3)\ln[\sinh(\pi x)/\pi x]$ with $x = \ell T$:
-it is positive, of order $x^4$ (the first law removes the $x^2$ term), and a function
+$S(\rho\|\sigma)=\pi^2 c\,x^2/18-(c/3)\ln[\sinh(\pi x)/(\pi x)]$
+with $x=LT$ and $L$ the \emph{full} length of the interval on the infinite line.
+It is positive, of order $x^4$ (the first law removes the $x^2$ term), and a function
 of $x$ only. The statement of \emph{Book One} that conserved radiation does not
 contribute to the trace identity thus extends, for thermal radiation, from the weighted
-energy to the relative entropy. It is conditional on adiabatic transport, which the
-expansion provides.
+energy to the relative entropy in this scaling problem. Mass thresholds,
+entropy transfer and curvature effects require separate treatment.
 
 % -----------------------------------------------------------------------------
 \section{Two regimes, one trace}\label{sec:re-regimes}
@@ -256,40 +261,34 @@ in the trace with a weight function of its own, and shows that the factor $1/D$ 
 ratio of uniform moments of two weights. The match with $\Delta = D$ is therefore a
 coincidence$^\ast$ of moments, not a statement about operator dimensions.
 
-Two remarks bound the claim. First, the coefficient $1/D$ has the opposite sign to the
-one Jacobson first suggested for $X$ in his argument~\cite{CGM2016}: the large-diamond
-term adds to the energy density rather than removing its trace. Second, the formula
-is written for matter at rest; for relativistic matter $f \to 1$ and~\eqref{eq:ir-trace}
-reduces to the conformal result, consistently with $T^a{}_a \to 0$. Third, it concerns
-the modular energy. The trace identity~\eqref{eq:re-identity} is written with the
-conformal weight for all matter, and is exact as it stands.
+The formula concerns matter at rest. Extending its trace dependence
+to arbitrary states would be a further ansatz, with the conformal
+answer when the trace vanishes. The original identity~\eqref{eq:re-identity}
+always uses the conformal weight for all matter.
 
 % -----------------------------------------------------------------------------
-\section{The vacuum entanglement of matter keeps the area weight$^\dag$}\label{sec:re-weight}
+\section{Corrections to the area weight\texorpdfstring{$^\dag$}{†}}\label{sec:re-weight}
 
-The stationarity principle treats the vacuum entanglement as a pure area term, of
-weight $D-2$. For the matter of the Standard Model, and at fixed cutoff, the weight is
-that of the area to an accuracy that can be estimated.
+Take a fixed physical cutoff and a leading area term of weight $D-2$.
+Two estimates give an idea of the scales involved.
 \begin{itemize}
   \item \emph{Massless fields} add the universal term $-4a\ln(\ell/\epsilon)$ in four
   dimensions, where $a$ is the coefficient of the Euler density in the trace
-  anomaly~\cite{Solodukhin2008}. Its weight is zero, and relative to the area term
-  it changes $dS/d\sigma$ by $4a/(2S)$. With the Standard Model value $a \simeq 2.8$
-  (four real scalars, 45 Weyl fermions, 12 gauge bosons) and the Hubble diamond, this
-  is $8\times10^{-122}$.
+  anomaly~\cite{Solodukhin2008}. Its derivative with respect to $\ln\ell$
+  is $-4a$. Using the entire \emph{free} Standard Model count $a\simeq2.8$
+  as a benchmark, the absolute correction relative to $2I S_{\rm BH}$
+  at $I=0.31$ is about $8\times10^{-122}$. The infrared spectrum
+  is different.
   \item \emph{Massive fields} modify the area coefficient by terms in $m^2\ln(m\epsilon)$
   \cite{HertzbergWilczek2011}, which still scale as the area at fixed physical mass.
-  Departures from the area weight come from the finite size of the diamond and are
-  suppressed by $(m\ell)^{-2}$. For the lightest massive neutrino
-  ($m \simeq 0.05$~eV) and the Hubble diamond, $m\ell \simeq 3\times10^{31}$.
+  In a gapped large-radius expansion $(m\ell)^{-2}$ is a possible
+  suppression factor. For a neutrino mass scale of $0.05$~eV one
+  has $m\ell\simeq3.5\times10^{31}$ today. This is not a lower
+  bound on every neutrino mass.
 \end{itemize}
-The vacuum side of~\eqref{eq:decomp} is therefore fixed by two numbers, the vacuum
-energy and the area coefficient, to better than one part in $10^{60}$. Everything else
-that matter puts into $\Phi$ goes through the relative entropy. Whether the area
-coefficient itself can vary along the flow, as the equality $I = \mathcal{I}$ would
-require on the Hubble diamond, is a separate question, taken up in
-Chapter~\ref{ch:anomaly}. The anomaly coefficient $a$ returns there, where it enters the
-trace directly.
+These estimates do not control all finite terms, interactions or
+cutoff dependence. Chapter~\ref{ch:anomaly} examines the separate
+question of a varying area coefficient and the role of $a$ in the trace.
 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:re-next}
@@ -304,17 +303,15 @@ than its Compton wavelength.
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
 \textbf{Established} & relative entropy in quantum field theory, its positivity and
-monotonicity; the ball modular Hamiltonian and the first law; Fisher information as
-canonical energy; the trace correction of Casini--Galante--Myers and Speranza for small
-balls.\\
-\textbf{Book One} & the trace identity~\eqref{eq:re-identity} (theorem); the
-stationarity principle$^\dag$, equivalent to $I = \mathcal{I}$ (conjecture).\\
-\textbf{This book$^\dag$} & the decomposition~\eqref{eq:decomp} of the modular free energy
-into relative entropy and vacuum terms; thermal radiation drops out to all
-orders, entropy included; the vacuum entanglement of Standard Model
-fields keeps the area weight to $10^{-60}$.\\
-\textbf{Clarified} & $\Phi$ is a free energy, negative at its stationary point, and not
-a relative entropy.\\
+monotonicity, the conformal vacuum ball and first law, holographic
+canonical energy and small-ball corrections.\\
+\textbf{Book One} & the weighted-energy identity~\eqref{eq:re-identity}
+and the distinct hypothesis of stationarity at fixed area coefficient.\\
+\textbf{This book$^\dag$} & application of the standard decomposition
+to the vacuum term, conformal thermal scaling and estimates of two
+corrections to an area law.\\
+\textbf{Clarified} & $\Phi$ is negative at the stationary pure-vacuum
+point of the two-term model.\\
 \textbf{Conditional} & the factor $(D+1)/D$ for cold matter in a large diamond, under
 the additive tangent-wedge hypothesis (Chapter~\ref{ch:massive}).\\
 \textbf{Coincidence$^\ast$} & the large-diamond trace coefficient $1/D$ equals the

@@ -23,7 +23,7 @@ yQ,yu,yd,yL,ye=sp.symbols('yQ yu yd yL ye')
 eqs=[2*yQ+yu+yd, 3*yQ+yL, 6*yQ**3+3*yu**3+3*yd**3+2*yL**3+ye**3, 6*yQ+3*yu+3*yd+2*yL+ye]
 sols=sp.solve(eqs,[yu,yd,yL,ye],dict=True)
 print('   solutions (normalised to yQ):',[{k:sp.simplify(v/yQ) for k,v in s.items()} for s in sols])
-ok(any(all(sp.simplify(s[k]/yQ-v)==0 for k,v in {yu:-4,yd:2,yL:-3,ye:6}.items()) for s in sols),'anomaly cancellation fixes the hypercharges up to scale and the relabelling u^c <-> d^c')
+ok(any(all(sp.simplify(s[k]/yQ-v)==0 for k,v in {yu:-4,yd:2,yL:-3,ye:6}.items()) for s in sols),'the nonzero-yQ branch includes SM hypercharges up to scale and the relabelling u^c <-> d^c')
 # B-L: anomaly-free with nu^c (B = 1/3 for quarks, L = 1 for leptons; conjugates opposite)
 BL={'Q':F(1,3),'u^c':F(-1,3),'d^c':F(-1,3),'L':F(-1),'e^c':F(1),'nu^c':F(1)}
 fl=gen+[nuR]
@@ -35,13 +35,13 @@ Bq={'Q':F(1,3)}; mixB=sum(n3*Bq.get(nm,0) for nm,n3,n2,_ in gen if n2==2); mixL=
 ok(mixB==1 and mixL==1,'SU2^2-B = SU2^2-L = 1 per generation: B+L anomalous (sphalerons, Delta B = Delta L = 3 for 3 generations), B-L not')
 # clock coupled to an anomalous current: theta(t) = t/f.
 t0=4.35e17; hbar=6.582e-25  # s, GeV s
-# QCD: theta-bar < 1e-10 drift over 50 years (nEDM) -> 1/f < 1e-10/(50 yr)
+# QCD: theta-bar < 1e-10 drift over 50 years (nEDM) -> illustrative rate < 1e-10/(50 yr)
 yr=3.156e7
-inv_f_nedm=1e-10/(50*yr); print('   QCD: nEDM over 50 yr -> 1/f < %.1e s^-1 = %.1e GeV'%(inv_f_nedm,inv_f_nedm*hbar))
+inv_f_nedm=1e-10/(50*yr); print('   QCD: nEDM over 50 yr -> illustrative rate < %.1e s^-1 = %.1e GeV'%(inv_f_nedm,inv_f_nedm*hbar))
 # vacuum energy: V = chi (1-cos theta), chi^(1/4) = 75.5 MeV; variation over the Hubble time must stay << rho_Lambda
 chi=(0.0755)**4; rhoL=2.52e-47
-dth=math.sqrt(2*rhoL/chi); print('   QCD vacuum: chi/rho_L = %.1e -> Delta theta over cosmic history < %.1e -> 1/f < %.1e s^-1'%(chi/rhoL,dth,dth/t0))
-ok(dth/t0<inv_f_nedm,'the vacuum-energy bound on a clock-QCD theta coupling is stronger than the nEDM drift bound')
+dth=math.sqrt(2*rhoL/chi); print('   QCD vacuum: chi/rho_L = %.1e -> Delta theta over cosmic history < %.1e -> illustrative rate < %.1e s^-1'%(chi/rhoL,dth,dth/t0))
+ok(dth/t0<inv_f_nedm,'conditional physical theta estimate below the illustrative 50 yr rate')
 # baryogenesis estimate (Carroll-Shu / Shen et al.): n_B/s ~ mu/(g_* T_F), g_* = 106.75, T_F = 131.7 GeV (sphaleron freeze-out)
 for TF in (131.7,):
     mu=8.7e-11*106.75*TF

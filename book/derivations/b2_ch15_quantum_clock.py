@@ -2,10 +2,10 @@
 """Book 2, ch.15: the dark clock as the time of quantum cosmology (flat FRW minisuperspace, mimetic dust with potential).
 H_tot = N [ -(2 pi G/3) p_a^2/a + p_phi + a^3 V(phi) ]  (Brown-Kuchar form of a dust clock with a potential).
 Checks: (1) Hamilton's equations give phi = t, Friedmann with eps = p_phi/a^3, and the exchange law eps' + 3 H eps = -V'.
-(2) Quantum: i d_phi Psi = h(phi) Psi with h = (2 pi G/3) p_a^2/a - a^3 V(phi) (sign of the dust amount); for any state,
-    d<h>/dphi = <d h/d phi> = -<a^3> dV/dt: the exchange law holds for expectation values exactly (checked on a grid).
-(3) Mean-field closure: V is fixed by the closure through <rho>, <eps>; its relative fluctuation is bounded below by the
-    Cramer-Rao floor of Chapter 1, sqrt(I/S_BH) ~ 1e-61 today."""
+(2) Write C=p_phi-h with p_phi=-i d_phi. For t=phi the generator is -h.
+    The dust observable h obeys d<h>/dt = -<a^3> dV/dt for prescribed V.
+    Finite-volume grid with zero boundary values and p(1/a)p ordering.
+"""
 import numpy as np, sympy as sp
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)
 t,G=sp.symbols('t G',positive=True); a=sp.Function('a')(t); pa=sp.Function('p_a')(t); phi=sp.Function('phi')(t); pphi=sp.Function('p_phi')(t)
@@ -24,9 +24,9 @@ ok(sp.simplify(eqs['pphidot']+a**3*sp.diff(Vf(phi),phi))==0,'p_phi-dot = -a^3 V\
 # (2) quantum check on a grid: h(t) = K p^2 - x^3 V(t) on x = a in (0.2, 3); Crank-Nicolson evolution; compare d<h>/dt with <dh/dt>
 import scipy.sparse as sps, scipy.sparse.linalg as spl
 n=400; x=np.linspace(0.2,3.0,n); dx=x[1]-x[0]; K=0.05
-D2=sps.diags([np.ones(n-1),-2*np.ones(n),np.ones(n-1)],[-1,0,1])/dx**2
-X=sps.diags(1/x)
-kin=(-K*0.5*(X@D2+D2@X)).tocsc()          # symmetric ordering of p^2/a
+# Symmetric flux discretisation, exterior wave function zero.
+face=1/(np.r_[x-dx/2,x[-1]+dx/2])
+kin=(K/dx**2*sps.diags([-face[1:-1],face[:-1]+face[1:],-face[1:-1]],[-1,0,1])).tocsc()
 V=lambda s: 0.7+0.3*np.cos(2*s); dV=lambda s: -0.6*np.sin(2*s)
 hm=lambda s: (kin-sps.diags(x**3*V(s))).tocsc()
 psi=np.exp(-(x-1.2)**2/(2*0.08**2))*np.exp(1j*2*x); psi/=np.linalg.norm(psi)
@@ -35,11 +35,18 @@ s=0.0
 for k in range(1500):
     if k%50==0:
         Es.append(np.real(psi.conj()@(hm(s)@psi))); Ds.append(np.real(psi.conj()@(-x**3*dV(s)*psi))); ts.append(s)
-    Hm=hm(s+dt/2); psi=spl.spsolve(I1+0.5j*dt*Hm,(I1-0.5j*dt*Hm)@psi); s+=dt
+    Hm=-hm(s+dt/2); psi=spl.spsolve(I1+0.5j*dt*Hm,(I1-0.5j*dt*Hm)@psi); s+=dt
 Es=np.array(Es); Ds=np.array(Ds); ts=np.array(ts)
 lhs=np.gradient(Es,ts); err=np.max(np.abs(lhs[1:-1]-Ds[1:-1]))/np.max(np.abs(Ds))
-ok(err<2e-2,'quantum: d<h>/dt = <dh/dt> = -<a^3> dV/dt along a wave packet (relative error %.1e)'%err)
-# (3) size of the mean-field nonlinearity
-I=0.31; SBH=2.3e122
-print('   Cramer-Rao floor on the entanglement coefficient today: sqrt(I/S_BH) = %.1e'%np.sqrt(I/SBH))
-ok(np.sqrt(I/SBH)<1e-60,'the closure, a law for expectation values, departs from linear quantum evolution by less than 1e-60')
+ok(err<1e-3,'quantum: d<h>/dt = <dh/dt> = -<a^3> dV/dt along a wave packet (relative error %.1e)'%err)
+ok(abs(np.linalg.norm(psi)-1)<1e-10, 'Crank-Nicolson norm conservation')
+pp=sp.symbols('p', real=True)
+dust=2*sp.pi*G*PA**2/(3*A)-A**3*Vf(PH)
+ok(sp.simplify(H-(PP-dust))==0, 'C = p_phi - h and hence H_red = -h for t=phi')
+# Check the sign dynamically: initial positive phase gradient gives
+# a negative velocity under -h. The energy identity alone is sign blind.
+state0=np.exp(-(x-1.2)**2/(2*0.08**2))*np.exp(1j*2*x); state0/=np.linalg.norm(state0)
+dpsi=1j*(hm(0)@state0)
+velocity=2*np.real(np.vdot(state0,x*dpsi))
+print('   initial velocity %.8f'%velocity)
+ok(velocity<0,'negative grid velocity for a packet with positive p_a')

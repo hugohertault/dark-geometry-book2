@@ -21,7 +21,7 @@ for meff in (-0.132,):
         print('   destroyed at z=%.1f: Delta V = %.3f omega = %.1f %% of rho_Lambda'%(z,abs(dw)*(1+z)**3,100*abs(dw)*(1+z)**3/wL))
 # 3. monotonicity: a rising potential that destroys dust lowers w_tot (dark sector pressure -V) -> I rises; dust dilution
 #    total dark density obeys d(eps+V)/dt = -3H eps -> w_dark = -V/(eps+V) >= -1 (no phantom in the total)
-eps,V=np.linspace(0,1,5),0.7; ok(np.all(-V/(eps+V)>=-1),'w_dark = -V/(eps+V) >= -1 for eps >= 0: no phantom whatever V does')
+eps,V=np.linspace(0,1,5),0.7; ok(np.all(-V/(eps+V)>=-1),'w_dark = -V/(eps+V) >= -1 for eps >= 0: positive total density in this sample')
 # 4. neutrinos becoming non-relativistic: w_nu falls 1/3 -> 0 monotonically (no annihilation): d w_tot from neutrinos <= 0
 from scipy.integrate import quad
 def w_nu(x):  # x = m/T_nu, Fermi-Dirac frozen distribution
@@ -29,7 +29,7 @@ def w_nu(x):  # x = m/T_nu, Fermi-Dirac frozen distribution
     p=quad(lambda u: u**4/math.sqrt(u*u+x*x)/(math.exp(u)+1),0,60)[0]/3
     return p/rho
 xs=np.logspace(-2,2,60); ws=[w_nu(x) for x in xs]
-ok(np.all(np.diff(ws)<=1e-12),'w_nu decreases monotonically as neutrinos cool: no violation of monotonicity')
+ok(np.all(np.diff(ws)<=1e-12),'w_nu decreases monotonically as neutrinos cool: individual sampled species only')
 Tnu0=1.6765e-4  # eV
 for m in (0.0086,0.0501):
     z=np.logspace(0,4,400); wz=[w_nu(m/(Tnu0*(1+zz))) for zz in z]
@@ -42,6 +42,6 @@ cases=[('electron (Dirac)',me,1/(4*math.pi**2)),('nu_3, Majorana (2 states)',m3,
 for name,m,cf in cases:
     per=m**4*cf
     print('   %-26s Delta rho/delta = %.1e eV^4 = %.1e rho_Lambda ; delta for Delta rho = rho_Lambda: %.1e'%(name,per,per/rhoL,rhoL/per))
-ok(rhoL/(m3**4/(8*math.pi**2))>1e-5,'a clock coupling to neutrino masses costs rho_Lambda only for delta ~ 1e-4 (electron: 1e-33)')
+ok(rhoL/(m3**4/(8*math.pi**2))>1e-5,'indicative loop cost rho_Lambda at neutrino delta ~ 1e-4 (electron: 1.5e-32)')
 # 6. coincidence: rho_Lambda^(1/4) vs neutrino masses
 print('   rho_Lambda^(1/4) = %.2f meV ; sqrt(dm21) = %.1f meV ; sqrt(dm31) = %.1f meV'%(rhoL**0.25*1e3,m2*1e3,m3*1e3))

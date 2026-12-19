@@ -31,7 +31,7 @@ fb=Ob/tot
 print('   baryonic trace split: gluonic %.2f %%, light-quark masses %.3f %%, electrons %.4f %% of the cosmic trace'%(100*fb*(1-fl)*(1-f_e),100*fb*fl*(1-f_e),100*fb*f_e))
 ok(abs(tot-(4*OL+Oc+Ob+Onu))<1e-12 and 0.88<4*OL/tot<0.91,'vacuum energy is ~90% of the cosmic trace today')
 # Higgs-generated fraction of the visible trace
-print('   Higgs-generated share of the baryonic trace: %.1f %% (lattice f_l) / %.1f %% (pheno)'%(100*(fl+f_e),100*((sig_piN_phen+sig_s)/mN+f_e)))
+print('   light-quark sigma-term share of the nucleon trace: %.1f %% (lattice f_l) / %.1f %% (pheno)'%(100*(fl+f_e),100*((sig_piN_phen+sig_s)/mN+f_e)))
 # 3. vacuum energies of the SM against rho_Lambda
 rhoL=OL*rho_c
 V_EW=mH**2*v**2/8

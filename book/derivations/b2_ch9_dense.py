@@ -1,7 +1,7 @@
 # (c) Hugo Hertault 2026, MIT License
 # Book 2, ch.9: dense matter. TOV stars with piecewise-polytrope SLy (Read et al. 2009) and stiff variants;
 # sign of the trace Theta = eps - 3p, and the trace ratio of a centred diamond,
-# I_req(l) = (G/(2 l^3)) Int_{r<l} (l^2 - r^2) Theta dV   (flat form of the trace identity, Book One; I_star in the text)
+# I_req(l) = (G/(2 l^3)) Int_{r<l} (l^2 - r^2) Theta dV   (flat diagnostic inspired by the trace identity, Book One; I_star in the text)
 import math, numpy as np
 from scipy.integrate import solve_ivp
 ok=lambda c,msg: print(('PASS ' if c else 'FAIL ')+msg)
@@ -79,11 +79,22 @@ M2=np.array([x[0] for x in res2]); k2=M2.argmax(); s2=res2[k2]
 print('   causal-stiff above 300 MeV/fm^3: M_max = %.2f, C = %.3f, Theta_c/eps_c = %+.3f, max I_req = %.4f'%(s2[0],s2[2],s2[3],s2[5]))
 ok(s2[3]<0,'maximally stiff cores have Theta < 0 at the centre (p > eps/3)')
 # --- bounds
-ok(max(x[5] for x in res+res2)<2/9,'every star: max I_req < 2/9 (Buchdahl bound on G m/l)')
+ok(max(x[5] for x in res+res2)<2/9,'80 sampled stars: max I_req < 2/9 (Buchdahl bound on G m/l)')
 print('   uniform-density bound (sqrt5/9) C <= 4 sqrt5/81 = %.4f (Buchdahl); largest I_req found = %.4f'%(4*math.sqrt(5)/81,max(x[5] for x in res+res2)))
-ok(max(x[5] for x in res+res2)<0.1,'no star requires I >= 1/10: no stationary diamond around any neutron star at late times')
-# uniform star analytic: max I_req = C/5 at l = R
+ok(max(x[5] for x in res+res2)<0.1,'max flat diagnostic below 1/10 in the 80 samples')
+# constant density, dropping pressure: I_req(R) = C/5, maximum outside
 R=1.0; Cc=0.3; rho=3*Cc/(4*math.pi*R**3)   # G=1 units, M = C R
 ls=np.linspace(0.05,3,2000)
 Iu=[ (1/(2*l**3))*( (l*l*min(l,R)**3/3 - min(l,R)**5/5)*4*math.pi*rho ) for l in ls]
-ok(abs(max(Iu)-math.sqrt(5)/9*Cc)<1e-4 and abs(ls[int(np.argmax(Iu))]-math.sqrt(9/5))<0.01,'uniform star: max I_req = (sqrt5/9) C at l = (9/5)^(1/2) R')
+ok(abs(max(Iu)-math.sqrt(5)/9*Cc)<1e-4 and abs(ls[int(np.argmax(Iu))]-math.sqrt(9/5))<0.01,'uniform pressure-free envelope: max I_req = (sqrt5/9) C at l = (9/5)^(1/2) R')
+
+from scipy.optimize import brentq
+pc0=10**brentq(lambda logp: sly(10**logp)-3*10**logp,35,36.2)
+at=analyse(sly,pc0)
+def cs2(pc):
+    gam=next(g for K,g,r0,_ in reversed(SLY) if pc>=K*r0**g)
+    return gam*pc/(pc+sly(pc))
+print('   first central sign change in core range: M=%.8f, R=%.5f km, cs2=%.6f'%(at[0],at[1],cs2(pc0)))
+print('   SLy sampled mass maximum: M=%.6f, cs2=%.6f'%(Ms[k],cs2(pcs[k])))
+print('   stiff sampled mass maximum: M=%.6f, R=%.5f km, pc/epsc=%.6f'% (s2[0],s2[1],s2[4]))
+ok(1.93<at[0]<1.95 and cs2(pc0)<1 and cs2(pcs[k])>1,'central sign reversal precedes acausal sampled SLy maximum')

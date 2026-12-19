@@ -10,37 +10,32 @@
 \chapter{Dense Matter}\label{ch:dense}
 
 \begin{flushright}\itshape
-``In the core of a heavy neutron star the pressure may exceed\\
-a third of the energy: the one place where matter has a negative trace.''
+``Pressure can change the sign of the trace.\\
+What can an integral over the star tell us?''
 \end{flushright}
 
 \bigskip
 
 \noindent
-Everything the clock has read so far had a positive trace: dust, the QCD plasma at its
-transition, the vacuum energy. Dense nuclear matter may be the exception. When the pressure
-exceeds a third of the energy density, $\Theta = \varepsilon - 3p$ is negative. Nothing in
-thermodynamics forbids it; causality only requires $p\le\varepsilon$, so that $\Theta\ge-2\varepsilon$.
-Recent analyses of neutron-star data favour a negative trace in the cores of the heaviest
-stars.
+For an isotropic fluid we write $\Theta=\varepsilon-3p=-T^\mu{}_\mu$.
+It becomes negative when the pressure exceeds a third of the energy density.
+Causality constrains the local speed of sound, $dp/d\varepsilon\le1$
+for a barotrope in units $c=1$. The dominant energy condition
+$\varepsilon\ge |p|$ would still allow $\Theta$ as low as
+$-2\varepsilon$. Some neutron-star inferences favour a negative core.
 
-For this series the question is pointed. For a small diamond filled with uniform matter the
-trace ratio of \emph{Book One} is $\mathcal{I}\propto-T^\mu{}_\mu = \Theta$, and the
-stationarity principle$^\dag$ would equate it with an entanglement coefficient, which cannot
-be negative. Does the principle then forbid what the neutron stars seem to show? This chapter
-reviews the physics of the trace in dense matter, computes realistic stars, and answers the
-question: it does not, because the ratio that any static self-gravitating body can produce
-is bounded, and lies below the trace ratio of the Hubble diamond at every epoch since the
-matter era. If the coefficient is one number per cosmic time, no diamond around a star is
-stationary, and the principle is silent about their interiors. The bound that shows this is
-a result of this chapter.
+Could such a core contradict the proposed identification of the
+trace ratio with a positive area coefficient? We test a flat-space
+analogue of the cosmological variation on stellar profiles.
+The sign of the central trace and the value of a weighted integral
+over the star are different questions.
 
 % -----------------------------------------------------------------------------
 \section{The trace of dense matter}\label{sec:de-lit}
 
 At low density, nuclear matter is non-relativistic and $\Theta\simeq\varepsilon$. At asymptotically
 high density, perturbative QCD applies and the matter approaches conformality from below: $p<\varepsilon/3$,
-with a trace that falls as the coupling~\cite{KurkelaRomatschkeVuorinen2010,FragaKurkelaVuorinen2014}.
+with a relative trace $\Theta/\varepsilon$ tending to zero~\cite{KurkelaRomatschkeVuorinen2010,FragaKurkelaVuorinen2014}.
 In between, the equation of state is constrained by nuclear theory near saturation density
 $n_s = 0.16$~fm$^{-3}$, by perturbative QCD far above, and by astrophysics: masses of
 $2.08\pm0.07\,M_\odot$ for PSR~J0740+6620~\cite{Fonseca2021} and $2.35\pm0.17\,M_\odot$ for the black
@@ -49,15 +44,16 @@ GW170817.
 
 Two conjectures have been tested against these data. The first is the conformal bound on the
 speed of sound, $c_s^2\le1/3$, motivated by holography and by all known
-theories with a weakly coupled or conformal limit~\cite{ChermanCohenNellore2009}. Bedaque and
-Steiner~\cite{BedaqueSteiner2015} showed that it is hard to reconcile with two-solar-mass stars,
-and it is now considered violated: $c_s^2$ exceeds $1/3$ already at two to three times $n_s$. The
-second concerns the trace itself. Fujimoto, Fukushima, McLerran and Praszałowicz~\cite{Fujimoto2022}
+near-conformal theories~\cite{ChermanCohenNellore2009}. Bedaque and
+Steiner~\cite{BedaqueSteiner2015} found tension with two-solar-mass stars.
+Many reconstructions favour an excess over $1/3$ at intermediate densities.
+A slope above $1/3$ does not require $p/\varepsilon>1/3$.
+Fujimoto, Fukushima, McLerran and Prasza{\l}owicz~\cite{Fujimoto2022}
 proposed the normalised trace anomaly $\Delta = 1/3 - p/\varepsilon$ as a measure of conformality and
 conjectured $\Delta\ge0$, which would make the trace positive everywhere. Annala et
 al.~\cite{Annala2023} used a combined measure of conformality to argue that the cores of massive
-stars approach conformal behaviour. The most recent Bayesian analysis, by Brandes and
-Weise~\cite{BrandesWeise2025}, finds that $\Delta$ turns negative above energy densities of about
+stars approach conformal behaviour. A Bayesian analysis by Brandes and
+Weise~\cite{BrandesWeise2025} finds that $\Delta$ turns negative above energy densities of about
 $500$~MeV\,fm$^{-3}$, with Bayes factors of $5.6$ to $10.9$ for $\Delta<0$ over $\Delta\ge0$ in the
 heaviest stars. If confirmed, the cold QCD trace changes sign twice along the density axis:
 positive in nuclei, negative in heavy neutron-star cores, positive again in the perturbative
@@ -66,10 +62,12 @@ regime.
 % -----------------------------------------------------------------------------
 \section{Stars with a negative core}\label{sec:de-stars}
 
-To have definite numbers we integrated the Tolman--Oppenheimer--Volkoff equations for the SLy
-equation of state in the piecewise-polytropic form of Read et al.~\cite{Read2009}, which gives
-$M_{\rm max} = 2.05\,M_\odot$ and $R_{1.4} = 11.7$~km, and for a maximally stiff variant with
-$c_s^2 = 1$ above $300$~MeV\,fm$^{-3}$, which reaches $2.98\,M_\odot$.
+We integrated the Tolman--Oppenheimer--Volkoff equations using the
+piecewise-polytropic approximation to SLy of Read et al.~\cite{Read2009}.
+A second sequence sets $dp/d\varepsilon=1$ above
+$300$~MeV\,fm$^{-3}$. We use $G$ explicitly and $c=1$.
+Maxima below are sampled on the pressure and radius grids of
+\texttt{b2\_ch9\_dense.py}. Interpolation gives $R_{1.4}\simeq11.7$~km for SLy.
 
 \begin{center}
 {\renewcommand{\arraystretch}{1.2}
@@ -82,113 +80,116 @@ $1.17$ & $11.8$ & $0.146$ & $0.116$ & $+0.65$ & $0.036$ \\
 $1.59$ & $11.6$ & $0.204$ & $0.196$ & $+0.41$ & $0.041$ \\
 $1.91$ & $11.0$ & $0.257$ & $0.315$ & $+0.05$ & $0.037$ \\
 $2.05$ (max, SLy) & $9.9$ & $0.305$ & $0.555$ & $-0.67$ & $0.014$ \\
-$2.98$ (max, stiff) & & $0.340$ & & $-0.98$ & $0.003$ \\
+$2.98$ (max, stiff) & $12.9$ & $0.340$ & $0.661$ & $-0.98$ & $0.003$ \\
 \bottomrule
 \end{tabular}}
 \end{center}
 
 \noindent
-Even the soft SLy equation of state, which respects $c_s^2<1$ but not the conformal bound, has a
-negative trace at the centre of stars above about $1.93\,M_\odot$; a maximally stiff core has
-$\Theta\simeq-\varepsilon$. The last column is explained in the next section.
+Along the rising SLy mass branch the central trace changes sign near
+$1.94\,M_\odot$. The largest sampled mass is a formal result of
+the fit. Its central sound speed squared is
+$\Gamma p_c/(\varepsilon_c+p_c)\simeq1.018$ for $\Gamma=2.851$.
+The fit has already crossed the causal limit there. The trace
+changes sign earlier, where the same expression is about $0.713$.
+The stiff sequence illustrates a different high-density continuation.
 
 % -----------------------------------------------------------------------------
-\section{Does the principle forbid a negative trace?$^\dag$}\label{sec:de-law}
+\section{Does the principle forbid a negative trace?\texorpdfstring{$^\dag$}{†}}\label{sec:de-law}
 
-The trace identity is a theorem for comoving balls in a Friedmann universe. For a diamond
-centred on a star the same two variations can be compared: under a homogeneous dilatation
-of a ball of radius $\ell$ in which the matter is transported adiabatically, the weighted
-energy changes by $d\langle K\rangle/d\omega = (\pi/\ell)\int(\ell^2-r^2)\,\Theta\,dV$ in
-the flat approximation (\emph{Book One}, Chapter~6), and the entropy of the edge by
-$2S_{\rm BH}$. Their ratio is
+The trace identity concerns a comoving ball in flat FLRW. For a
+static star we define a separate diagnostic. Dilate all radii by
+$e^\omega$ and transport each shell adiabatically in Euclidean
+volume, $d\varepsilon/d\omega=-3(\varepsilon+p)$. The conformal
+weight scales with one power of length and $dV$ with three. Thus
+$dK/d\omega=(\pi/\ell)\int(\ell^2-r^2)\Theta\,dV$.
+Dividing by $dS_{\rm BH}/d\omega=2S_{\rm BH}$ gives
 \begin{equation}
   \mathcal{I}_\star(\ell) = \frac{1}{2S_{\rm BH}}\frac{d\langle K\rangle}{d\omega}
   = \frac{G}{2\ell^3}\int_{r<\ell}(\ell^2-r^2)\,\Theta\,dV .
   \label{eq:de-Ireq}
 \end{equation}
-For a uniform density it reduces to $8\pi G\ell^2\Theta/30$, the trace ratio of a small
-ball. Under the stationarity principle, $\mathcal{I}_\star(\ell)$ is the entanglement
-coefficient that the matter inside would require for the diamond to be stationary. Read as
-a constraint on every diamond, with $I\ge0$, the principle would impose $\Theta\ge0$
-everywhere, in tension with the analysis of Brandes and Weise. But the principle is a
-condition of stationarity: for a given coefficient it selects the diamonds that satisfy
-it, and says nothing about the others. The right question is whether any diamond around a
-neutron star can satisfy it at all.
+For a uniform trace this reduces to $8\pi G\ell^2\Theta/30$.
+A negative core therefore makes the diagnostic negative on
+sufficiently small balls. If stationarity selects only some balls,
+those with a negative value cannot match a positive coefficient.
+We now bound the positive values.
 
-\begin{proposition}[No stationary diamond around a static star$^\dag$]\label{prop:de-bound}
-For a static star with $p\ge0$ and a diamond centred on it, in the flat approximation,
+\begin{proposition}[Bound on the centred flat-space diagnostic]\label{prop:de-bound}
+Use spherical profiles with $\varepsilon,p\ge0$, $dV=4\pi r^2dr$
+and $m(\ell)=\int_{r<\ell}\varepsilon\,dV$. Then
 \begin{equation}
-  \mathcal{I}_\star(\ell)\;\le\;\frac{G\,m_\Theta(\ell)}{2\ell}\;\le\;\frac{G\,m(\ell)}{2\ell}\;<\;\frac29 ,
-  \label{eq:de-bound}
+ \mathcal I_\star(\ell)\le \frac{Gm(\ell)}{2\ell}.
+ \label{eq:de-bound}
 \end{equation}
-where $m_\Theta(\ell) = \int_{r<\ell}\Theta\,dV\le m(\ell)$ and the last step is Buchdahl's bound
-$2Gm/r<8/9$~\cite{Buchdahl1959}. For a uniform star of compactness $C$, the maximum is
-$\mathcal{I}_\star = (\sqrt5/9)\,C$, reached at $\ell = (9/5)^{1/2}R$, and at most
-$4\sqrt5/81 = 0.110$.
+If $2Gm(r)/r\le8/9$ throughout, the right hand side is at most $2/9$.
 \end{proposition}
+\begin{proof}
+The kernel is nonnegative. First replace $\Theta$ by the larger
+$\varepsilon$. Only then bound the kernel by $\ell^2$.
+For a signed trace one cannot pull out $\ell^2$ as an upper
+bound against $\Theta\,dV$. A constant negative trace in a small
+ball would reverse that step.
+\end{proof}
 
-\noindent
-The first inequality uses $\ell^2-r^2\le\ell^2$, the second $\Theta\le\varepsilon$ for $p\ge0$. For
-realistic stars the bound is far from reached: the largest value we found is $0.041$, for a
-$1.6\,M_\odot$ SLy star, and the heaviest stars give \emph{less}, because their negative cores
-subtract from the integral. On the Hubble diamond, the trace ratio has been at least $1/10$
-since the matter era and is $0.31$ today (Chapter~\ref{ch:history}). If the entanglement
-coefficient is one number per cosmic time, equal under the principle to the trace ratio of
-the Hubble diamond, no diamond centred on a neutron star is stationary, and the principle
-makes no statement about their interiors. A negative trace in their cores is allowed. The
-same holds a fortiori for ordinary stars, planets and galaxies, whose compactness is
-$10^{-6}$ or less.
+The surface bound is Buchdahl's~\cite{Buchdahl1959}. The interior
+bound used here holds for regular static spherical perfect fluids
+with nonincreasing mean density~\cite{MartinVisser2003}.
+For $\ell$ outside the surface use the total mass.
+This argument combines the flat diagnostic with an areal mass
+profile. It does not compute the modular energy in a stellar metric.
 
-\paragraph{Why this matters for the framework.} The uses of the trace ratio in cosmology
-assume that it is one number per cosmic time, attached to the Hubble diamond, without
-sub-horizon fluctuations; this is a working assumption of~\cite{HertaultTensions}, not a
-result, since the identity holds for a ball of any size. The proposition shows that the
-assumption is at least self-consistent: no static self-gravitating body produces, in a
-diamond centred on it, a ratio as large as the cosmological one. The ratio that such a body
-can produce is bounded by $2/9$, and by about $0.04$ for real neutron stars. Under reading B
-of Chapter~\ref{ch:anomaly}, where $I = 1$, the conclusion is stronger still.
+For uniform energy density one can integrate the upper envelope
+obtained by dropping $3p$. With $u=\ell/R$ and $C=GM/R$ it is
+$Cu^2/5$ inside and $(C/2)(u^{-1}-3u^{-3}/5)$ outside. Its maximum
+is $\sqrt5\,C/9$ at $u=3/\sqrt5$, at most $4\sqrt5/81\simeq0.1104$.
+A static fluid sphere requires pressure, so this is an envelope.
+
+The general bound $2/9$ lies above the matter value $1/10$ and below
+today's reference value near $0.31$. The two numerical sequences
+reach only about $0.0413$. Thus no sampled centred ball matches
+$0.1$ or $0.31$. This comparison assumes a common, fixed area
+coefficient equal to the chosen cosmological value and the
+stationarity prescription of \emph{Book One}. It gives no exclusion
+for every stellar geometry or every epoch.
 
 \section{The clock around a compact star}\label{sec:de-clock}
 
-The mimetic constraint $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1$ makes $\nabla\varphi$ the
-velocity of a congruence of free-falling observers. Around a static star the clock cannot be the
-static time, whose observers are accelerated; it is the proper time of a geodesic congruence, for
-instance the Painlevé--Gullstrand time of observers falling from rest at infinity, which satisfies
-the constraint exactly outside the star. With no mimetic dust in the star, the metric is the
-general-relativistic one and the stars of Section~\ref{sec:de-stars} are solutions of the dark clock.
-This differs from the ``mimetic compact stars'' of the
-literature~\cite{Astashenok2015,Noshad2022}, which take a mimetic field that depends on the radius
-with a spacelike gradient and change the structure of the star; that branch is not the dark clock.
-The congruence of the clock focuses at the centre of the star after a free-fall time, as it does in
-every collapsed halo; the caustics of the clock and their status are discussed in \emph{Book Zero},
-Chapter~6.
+On the future branch $u_\mu=-\nabla_\mu\varphi$ is a unit
+geodesic velocity. Static observers are generally accelerated.
+In a Schwarzschild exterior, Painlev\'e--Gullstrand time satisfies
+the clock constraint. The general-relativistic stellar metric
+is recovered locally where the clock has a regular solution,
+zero dust and zero net vacuum term with no exchange. A varying
+potential or a nonzero dust stress changes that conclusion.
+Some compact-star models use a different radial branch or a
+modified constraint~\cite{Astashenok2015,Noshad2022}.
+An ingoing geodesic clock can develop a caustic at the centre.
+No global smooth time through that caustic has been constructed here.
 
 % -----------------------------------------------------------------------------
-\section{Negative trace in the cosmic budget$^\dag$}\label{sec:de-budget}
+\section{Negative trace in the cosmic budget\texorpdfstring{$^\dag$}{†}}\label{sec:de-budget}
 
-Neutron stars are a few percent of the stellar mass and stars about $0.3\%$ of the critical density.
-The negative-trace cores of the heaviest of them are therefore below $10^{-6}$ of the cosmic trace,
-and cannot be seen in the budget of Chapter~\ref{ch:smtrace}. They are nonetheless the only matter
-known, or suspected, to have $\Theta<0$. In the language of the clock they play the role of a local
-well, $V<0$, whose trace $4V$ is also negative; the transient negative potentials tested
-in~\cite{HertaultTensions} as an analogue of anti-de Sitter early dark energy are their cosmological
-counterpart. Hot QCD at its
-transition and cold QCD in heavy stars thus bracket the trace from both sides: the first adds a
-positive anomaly to radiation, the second a negative trace to matter.
+Even if stars contribute $0.003$ of the critical density and
+a few per cent of their mass is in neutron stars, the product
+is of order $10^{-4}$ of the critical density. An estimate of
+the negative part alone would also need the mass function,
+the core fractions and a prescription for averaging bound objects.
+A negative value of $\varepsilon-3p$ in cold matter does not imply
+a negative local clock potential. The two sources have different
+equations of state.
 
 % -----------------------------------------------------------------------------
 \section{Limits}\label{sec:de-limits}
 
 \begin{itemize}
-\item The proposition uses the flat approximation and coordinate volumes. At compactness $0.2$--$0.3$
-  the general-relativistic corrections are of order $C$; they change the numbers, not the margin
-  between $0.04$ and $0.1$.
-\item Only diamonds centred on the star were considered. Off-centre diamonds contain less of the star
-  and require less.
-\item The conclusion uses an entanglement coefficient common to all diamonds at a given cosmic
-  time. If the coefficient of a local diamond could be much smaller than the trace ratio of the
-  Hubble diamond, stationary diamonds with $I\sim0.04$ would become possible around neutron
-  stars; nothing in the present framework suggests it.
+\item The flat kernel and coordinate volume are approximations.
+At compactness $0.2$--$0.3$ we have no controlled error bound for
+a curved-space replacement.
+\item The sign change prevents a simple ordering of centred and
+off-centre integrals. Only centred balls were tested.
+\item A scale-dependent entanglement coefficient would require its
+derivative in the stationarity condition.
 \item The star is static, and the dilatation of its diamond is a variation, not a flow that the
   solution performs. The ratio~\eqref{eq:de-Ireq} is the analogue of the trace ratio, not an
   instance of the theorem.
@@ -202,12 +203,11 @@ positive anomaly to radiation, the second a negative trace to matter.
 \toprule
 Result & Status \\
 \midrule
-Conformal bound $c_s^2\le1/3$ violated; $\Delta<0$ favoured in heavy cores & established / data-driven \\
-SLy: $\Theta_c<0$ above $1.93\,M_\odot$ & computed (known for stiff EoS) \\
-$\mathcal{I}_\star\le Gm/2\ell<2/9$; uniform star $(\sqrt5/9)C$ & $\dag$ \\
-No stationary diamond around any static star at late times; negative trace allowed & $\dag$ (under the principle) \\
-One trace ratio per cosmic time: self-consistent, not derived & $\dag$ \\
-Clock around a star: geodesic (Painlevé--Gullstrand) time, stars unchanged & reading of known results \\
-Negative-trace cores $<10^{-6}$ of the cosmic trace & $\dag$ estimate \\
+Sound speed and central trace & EoS-dependent inferences \\
+SLy fit, $\Theta_c=0$ near $1.94\,M_\odot$ & grid and root check \\
+$\mathcal I_\star\le Gm/(2\ell)$ & flat diagnostic, $p,\varepsilon\ge0$ \\
+No match to $I\ge0.1$ on the two grids & conditional comparison \\
+Free-fall clock & local solution up to caustics \\
+Cosmic weight of negative cores & undetermined \\
 \bottomrule
 \end{longtable}}}
