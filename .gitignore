@@ -3,3 +3,4 @@
 *.out
 *.toc
 __pycache__/
+book/main.pdf
