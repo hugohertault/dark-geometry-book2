@@ -1,5 +1,7 @@
 # Dark Geometry, Book Two: Informational Geometry
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25547332.svg)](https://doi.org/10.5281/zenodo.25547332)
+
 This repository holds the third volume of the **Dark Geometry** series by Hugo Hertault: *Informational Geometry. Matter in the Trace*.
 
 What does a change of scale reveal about matter? The conformal variation of the metric probes the trace of the stress-energy, $\Theta=\rho-3p$, which vanishes for ideal radiation and is set by masses and by the trace anomaly otherwise. This volume relates the geometry of quantum states to that trace. It follows massive fields inside a ball, the hot plasma of the early universe, dense stars and the dark clock of the series, through the trace ratio of the Hubble diamond, $\mathcal{I}=(1-3w_{\rm tot})/10$.
@@ -54,6 +56,7 @@ The monotonicity tests on posterior chains quoted in Chapter 14 are those of *Bo
 ## Links
 
 * Author: [github.com/hugohertault](https://github.com/hugohertault)
+* This book on Zenodo: [doi:10.5281/zenodo.25547332](https://doi.org/10.5281/zenodo.25547332) (DOI of all versions)
 * The Dark Geometry series on Zenodo: [zenodo.org/communities/dark_geometry](https://zenodo.org/communities/dark_geometry)
 
 ## Licence
